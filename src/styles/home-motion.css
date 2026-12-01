@@ -1,0 +1,538 @@
+/* ==========================================================================
+   Live motion — imported from main.jsx after enhancements.css.
+
+   enhancements.css (section 3) is about arriving: things fade and sharpen
+   into place once, and then the page is still. This file is what keeps it
+   alive afterwards — motion that loops quietly, and motion that answers the
+   pointer. Most of it is on the home page; the card and button effects apply
+   wherever those cards and buttons appear.
+
+   Ground rules, so none of it costs a visitor anything:
+     - only `transform`, `opacity` and the individual `translate` / `rotate` /
+       `scale` properties are animated on anything large, so the work stays on
+       the compositor and scrolling is never held up;
+     - everything decorative is `pointer-events: none` and sits inside a box
+       that clips it, so nothing here can widen the page on a phone;
+     - pointer effects are behind `(hover: hover) and (pointer: fine)` — a
+       touchscreen gets the looping motion and none of the hover machinery;
+     - the global prefers-reduced-motion rule in global.css stops the loops.
+       Scroll-driven animations ignore that rule (they have no duration to
+       shorten), so they are switched off by name at the end of this file.
+
+     1. Hero: pointer tilt, per-slide copy, headline glint, button pulse
+     2. Ticker
+     3. Cards that answer the pointer
+     4. Ambient colour behind sections
+     5. Small things that keep moving
+     6. Depth on scroll
+     7. Reduced motion
+   ========================================================================== */
+
+
+/* ==========================================================================
+   1. HERO
+   ========================================================================== */
+
+/* --- The picture leans toward the pointer ---------------------------------
+   Its idle float (enhancements.css) moves `translate`, which leaves
+   `transform` free for this. --px / --py run from -1 to 1 across the hero and
+   are written by SiteEffects.jsx as the pointer moves.
+
+   (There were two rotating rings behind the picture here — a dial of tick
+   marks and a sweeping arc. Removed at the owner's request: around a product
+   shot they read as clutter, not polish. Leave the picture clean.) */
+@media (hover: hover) and (pointer: fine) {
+  .hero-image-stage {
+    transform:
+      perspective(1100px)
+      rotateX(calc(var(--py, 0) * -4deg))
+      rotateY(calc(var(--px, 0) * 5deg));
+    transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
+
+/* --- Each slide's copy steps in, line by line -----------------------------
+   HeroCarousel puts .is-fading on the copy for the half-second a slide takes
+   to change. An animation restarts when its name goes from `none` back to a
+   name, so switching it off for that half-second is all it takes to replay
+   the entrance for every slide. `backwards`: afterwards each line is back on
+   its own styles.
+
+   The delays are short on purpose. With the old ones (up to half a second,
+   on top of a class that stayed on for the whole crossfade) the headline area
+   was completely empty for 0.4s of every slide change — long enough to look
+   like the page had broken, with only the dots left on screen. */
+.hero-copy.is-fading > *,
+.hero-copy.is-fading .spec-pill {
+  animation: none;
+}
+
+.hero-copy:not(.is-fading) > * {
+  animation: liveLineIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+.hero-copy:not(.is-fading) > :nth-child(2) { animation-delay: 0.04s; }
+.hero-copy:not(.is-fading) > :nth-child(3) { animation-delay: 0.08s; }
+.hero-copy:not(.is-fading) > :nth-child(4) { animation-delay: 0.12s; }
+
+.hero-copy:not(.is-fading) .spec-pill {
+  animation: livePillIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+.hero-copy:not(.is-fading) .spec-pill:nth-child(1) { animation-delay: 0.14s; }
+.hero-copy:not(.is-fading) .spec-pill:nth-child(2) { animation-delay: 0.19s; }
+.hero-copy:not(.is-fading) .spec-pill:nth-child(3) { animation-delay: 0.24s; }
+.hero-copy:not(.is-fading) .spec-pill:nth-child(n+4) { animation-delay: 0.29s; }
+
+@keyframes liveLineIn {
+  from { opacity: 0; transform: translate3d(0, 20px, 0); }
+}
+
+@keyframes livePillIn {
+  from { opacity: 0; transform: translate3d(-18px, 0, 0); }
+}
+
+/* The icon beside each feature breathes, one after the other. */
+.spec-pill-icon {
+  animation: liveBreathe 3.6s ease-in-out infinite;
+}
+
+.spec-pill:nth-child(2) .spec-pill-icon { animation-delay: 0.5s; }
+.spec-pill:nth-child(3) .spec-pill-icon { animation-delay: 1s; }
+
+@keyframes liveBreathe {
+  0%, 100% { scale: 1; }
+  50%      { scale: 1.12; }
+}
+
+/* --- A glint crosses the headline every few seconds -----------------------
+   The text is painted by the gradient, so only where clipping a background to
+   text is supported. The colour is the --accent-orange token, which the CMS
+   can change — the glint follows it. */
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .hero-left-content h1 .text-orange {
+    background-image: linear-gradient(
+      100deg,
+      var(--accent-orange) 0%,
+      var(--accent-orange) 40%,
+      #ffd9c6 50%,
+      var(--accent-orange) 60%,
+      var(--accent-orange) 100%
+    );
+    background-size: 280% 100%;
+    background-position: 100% 0;
+    -webkit-background-clip: text;
+            background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: liveGlint 5.5s ease-in-out 1.2s infinite;
+  }
+}
+
+/* The sweep takes the first two fifths of the cycle; the rest is rest. */
+@keyframes liveGlint {
+  0%        { background-position: 100% 0; }
+  40%, 100% { background-position: 0 0; }
+}
+
+/* --- The quote button gives off a slow pulse ------------------------------ */
+.hero-bottom-bar .btn-primary {
+  animation: livePulse 2.8s ease-out infinite;
+}
+
+.hero-bottom-bar .btn-primary:hover {
+  animation: none;
+}
+
+@keyframes livePulse {
+  0%        { box-shadow: var(--shadow-glow), 0 0 0 0 rgba(217, 101, 59, 0.5); }
+  70%, 100% { box-shadow: var(--shadow-glow), 0 0 0 16px rgba(217, 101, 59, 0); }
+}
+
+
+/* ==========================================================================
+   2. TICKER — components/site/HomeTicker.jsx
+   The range and the brands, always moving. Two rows running in opposite
+   directions. Each row holds two identical tracks; a track is at least as
+   wide as the row and slides by exactly its own width, at which point the
+   second has taken its place and the loop restarts unseen.
+   ========================================================================== */
+.ticker {
+  position: relative;
+  overflow: hidden;
+  padding: 0.85rem 0;
+  background: var(--bg-ink);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* The rows run off into the dark at both ends rather than being cut. */
+.ticker::before,
+.ticker::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 2;
+  width: min(140px, 14vw);
+  pointer-events: none;
+}
+
+.ticker::before { left: 0;  background: linear-gradient(90deg, var(--bg-ink), rgba(14, 26, 43, 0)); }
+.ticker::after  { right: 0; background: linear-gradient(270deg, var(--bg-ink), rgba(14, 26, 43, 0)); }
+
+.ticker-row {
+  display: flex;
+  overflow: hidden;
+}
+
+.ticker-row + .ticker-row {
+  margin-top: 0.35rem;
+}
+
+.ticker-track {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  min-width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  animation: tickerLeft 42s linear infinite;
+}
+
+.ticker-row-reverse .ticker-track {
+  animation-name: tickerRight;
+  animation-duration: 54s;
+}
+
+/* Hovering holds both rows still, so a name can be read — or clicked. */
+.ticker:hover .ticker-track {
+  animation-play-state: paused;
+}
+
+@keyframes tickerLeft {
+  to { transform: translate3d(-100%, 0, 0); }
+}
+
+@keyframes tickerRight {
+  from { transform: translate3d(-100%, 0, 0); }
+  to   { transform: translate3d(0, 0, 0); }
+}
+
+.ticker-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 0.2rem 0 0.2rem 1.5rem;
+  white-space: nowrap;
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 2.3vw, 1.9rem);
+  line-height: 1.15;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.ticker-item a {
+  color: inherit;
+  transition: color var(--transition-fast);
+}
+
+.ticker-item a:hover {
+  color: var(--accent-orange-bright);
+}
+
+.ticker-item svg {
+  flex: none;
+  color: var(--accent-orange);
+}
+
+/* The brands row is quieter: smaller, and drawn in outline. */
+.ticker-row-reverse .ticker-item {
+  font-size: clamp(1.05rem, 1.8vw, 1.45rem);
+  color: rgba(255, 255, 255, 0.5);
+}
+
+@supports (-webkit-text-stroke: 1px #fff) {
+  .ticker-row-reverse .ticker-item {
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(255, 255, 255, 0.62);
+  }
+}
+
+.ticker-row-reverse .ticker-item svg {
+  color: #3aa7c9;
+}
+
+@media (max-width: 767px) {
+  .ticker { padding: 0.65rem 0; }
+  .ticker-item { gap: 1rem; padding-left: 1rem; }
+  .ticker-track { animation-duration: 30s; }
+  .ticker-row-reverse .ticker-track { animation-duration: 38s; }
+}
+
+
+/* ==========================================================================
+   3. CARDS THAT ANSWER THE POINTER
+   A pool of light follows the cursor across a card, and the card leans a few
+   degrees toward it. SiteEffects.jsx writes --mx / --my (where the pointer is
+   inside the card, in px) and --rx / --ry (the lean, in degrees) on whichever
+   card is under the pointer.
+   ========================================================================== */
+@media (hover: hover) and (pointer: fine) {
+  .product-card::after,
+  .achv-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 11;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.35s ease;
+  }
+
+  .product-card::after {
+    background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 0%), rgba(217, 101, 59, 0.16), rgba(217, 101, 59, 0) 62%);
+  }
+
+  .achv-card::after {
+    background: radial-gradient(340px circle at var(--mx, 50%) var(--my, 0%), rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0) 62%);
+  }
+
+  .product-card:hover::after,
+  .achv-card:hover::after {
+    opacity: 1;
+  }
+
+  /* The same lift each card already had, plus the lean. The transform follows
+     the pointer on a short leash here; leaving the card it goes back on the
+     card's own, slower transition. */
+  .product-card:hover {
+    transform: perspective(1000px) translate3d(0, -8px, 0) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    transition: transform 0.2s ease-out, border-color var(--transition-normal), box-shadow var(--transition-normal);
+  }
+
+  .achv-card:hover {
+    transform: perspective(1000px) translate3d(0, -4px, 0) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    transition: transform 0.2s ease-out, border-color 0.35s ease, background-color 0.35s ease;
+  }
+
+  .app-card:hover {
+    transform: perspective(900px) scale(1.02) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    transition: transform 0.2s ease-out, box-shadow var(--transition-fast);
+  }
+}
+
+
+/* ==========================================================================
+   4. AMBIENT COLOUR BEHIND SECTIONS
+   Slow colour drifting behind the catalogue and the applications. Soft radial
+   gradients, not blurred boxes — a blur that size would be repainted every
+   frame. They sit under the content and inside the section's own clip.
+   ========================================================================== */
+#products,
+#applications {
+  overflow: hidden;
+  overflow: clip;
+}
+
+#products > .container,
+#applications > .container {
+  position: relative;
+  z-index: 1;
+}
+
+#products::before,
+#products::after,
+#applications::before {
+  content: '';
+  position: absolute;
+  z-index: 0;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+#products::before {
+  top: 2%;
+  left: -8%;
+  width: min(540px, 62vw);
+  background: radial-gradient(circle, rgba(217, 101, 59, 0.13) 0%, rgba(217, 101, 59, 0) 68%);
+  animation: liveDrift 18s ease-in-out infinite alternate;
+}
+
+#products::after {
+  right: -9%;
+  bottom: 0;
+  width: min(600px, 66vw);
+  background: radial-gradient(circle, rgba(20, 96, 122, 0.12) 0%, rgba(20, 96, 122, 0) 68%);
+  animation: liveDrift 23s ease-in-out infinite alternate-reverse;
+}
+
+#applications::before {
+  top: 8%;
+  right: -6%;
+  width: min(520px, 60vw);
+  background: radial-gradient(circle, rgba(217, 101, 59, 0.11) 0%, rgba(217, 101, 59, 0) 68%);
+  animation: liveDrift 20s ease-in-out infinite alternate;
+}
+
+@keyframes liveDrift {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to   { transform: translate3d(7%, 9%, 0) scale(1.16); }
+}
+
+
+/* ==========================================================================
+   5. SMALL THINGS THAT KEEP MOVING
+   ========================================================================== */
+
+/* Light runs along the rule under every section title. */
+.section-header h2::after {
+  background: linear-gradient(
+    90deg,
+    var(--accent-orange-deep) 0%,
+    var(--accent-orange) 30%,
+    #ffe3d6 50%,
+    var(--accent-orange) 70%,
+    var(--accent-orange-deep) 100%
+  );
+  background-size: 220% 100%;
+  animation: liveFlow 2.6s linear infinite;
+}
+
+@keyframes liveFlow {
+  from { background-position: 100% 0; }
+  to   { background-position: -120% 0; }
+}
+
+/* A glint crosses each product badge now and then. It is laid over the
+   badge's own colour (background-image only — the colour is left alone). */
+.product-badge {
+  background-image: linear-gradient(110deg, rgba(255, 255, 255, 0) 35%, rgba(255, 255, 255, 0.4) 50%, rgba(255, 255, 255, 0) 65%);
+  background-repeat: no-repeat;
+  background-size: 260% 100%;
+  background-position: 130% 0;
+  animation: liveBadge 4.4s ease-in-out infinite;
+}
+
+.product-card:nth-child(2n) .product-badge { animation-delay: 0.9s; }
+.product-card:nth-child(3n) .product-badge { animation-delay: 1.8s; }
+
+@keyframes liveBadge {
+  0%, 62% { background-position: 130% 0; }
+  100%    { background-position: -130% 0; }
+}
+
+/* Brand logos bob, out of step with each other. fxFloat (enhancements.css)
+   moves `translate`, so each chip's hover lift — a transform — still works on
+   top of it. */
+.brands-strip .brand-chip {
+  animation: fxFloat 6s ease-in-out infinite;
+}
+
+/* All chips bob together. Staggered delays left neighbours at different
+   heights, so each row looked crooked at any moment. */
+
+/* The trophy, medal and handshake tip from side to side, one after another. */
+.achv-icon svg {
+  animation: liveTip 4.8s ease-in-out infinite;
+}
+
+.achv-card:nth-child(2) .achv-icon svg { animation-delay: 0.6s; }
+.achv-card:nth-child(3) .achv-icon svg { animation-delay: 1.2s; }
+
+@keyframes liveTip {
+  0%, 70%, 100% { rotate: 0deg; }
+  78%           { rotate: -12deg; }
+  88%           { rotate: 9deg; }
+  95%           { rotate: -4deg; }
+}
+
+/* Switching a tab in the feature panel brings the new panel into focus. */
+.f108-content-card [role='tabpanel'][data-state='active'] {
+  animation: fxBlurIn 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* WhatsApp: two rings spread out from the button, turn about. They stop at
+   1.6x so that, 16px from the edge of a phone screen, they stay on it. */
+.whatsapp-btn {
+  position: relative;
+  isolation: isolate;
+}
+
+.whatsapp-btn::before,
+.whatsapp-btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 50%;
+  background: #25d366;
+  opacity: 0;
+  pointer-events: none;
+  animation: livePing 2.6s cubic-bezier(0.2, 0.7, 0.3, 1) infinite;
+}
+
+.whatsapp-btn::after {
+  animation-delay: 1.3s;
+}
+
+@keyframes livePing {
+  0%        { transform: scale(1);   opacity: 0.5; }
+  80%, 100% { transform: scale(1.6); opacity: 0; }
+}
+
+
+/* ==========================================================================
+   6. DEPTH ON SCROLL
+   Tied to the scroll position itself rather than to a clock, where the
+   browser can do that natively (Chrome and Edge today). Elsewhere these
+   elements simply stay put.
+   ========================================================================== */
+@supports (animation-timeline: view()) {
+  /* The award photograph slides a little inside its frame as it passes. */
+  .achv-photo img {
+    animation: liveParallax linear both;
+    animation-timeline: view();
+    animation-range: entry 0% exit 100%;
+  }
+
+  /* The blueprint grid behind the hero is left behind as the page moves on. */
+  .hero-section::before {
+    animation: liveGridDrift linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0px 900px;
+  }
+}
+
+@keyframes liveParallax {
+  from { transform: translate3d(0, -5%, 0) scale(1.13); }
+  to   { transform: translate3d(0, 5%, 0) scale(1.13); }
+}
+
+@keyframes liveGridDrift {
+  to { transform: translate3d(0, 110px, 0); }
+}
+
+
+/* ==========================================================================
+   7. REDUCED MOTION
+   global.css already cuts every animation to a single instant frame. Three
+   things need saying on top of that: a scroll-driven animation has no duration
+   to cut, a marquee stopped at its last frame is shifted a full width over,
+   and the headline should not be left painted mid-glint.
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .achv-photo img,
+  .hero-section::before,
+  .ticker-track,
+  .hero-left-content h1 .text-orange {
+    animation: none !important;
+  }
+
+  .hero-image-stage {
+    transform: none;
+  }
+}

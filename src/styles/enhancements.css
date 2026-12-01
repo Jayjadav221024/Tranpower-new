@@ -1,0 +1,1969 @@
+/* ==========================================================================
+   Site enhancements — imported last from main.jsx, so it wins source-order
+   ties against global.css.
+
+     1. Mobile overflow fixes        (pages that were cut off sideways)
+     2. Route loading indicator      (the Suspense fallback)
+     3. Motion: scroll reveal, hero entrance, micro-interactions
+     4. Achievements section         (home page)
+     4a. Award photographs           (home + About achievements sections)
+     4b. Hero statistics             (the four counter tiles in the hero)
+     5. Global search               (home page bar + header overlay)
+
+   The first-visit intro curtain is NOT here: it has to be on screen before
+   this stylesheet has downloaded, so its CSS is inlined in index.html.
+   ========================================================================== */
+
+
+/* ==========================================================================
+   1. MOBILE OVERFLOW FIXES
+   ========================================================================== */
+
+/* --- A colour token that was never defined ---------------------------------
+   Sixty-odd inline styles on the product, contact, city and policy pages draw
+   their borders with `var(--border)`. Only admin.css defines it, and that
+   stylesheet is not loaded on the public site — so every one of those borders
+   was invalid and silently dropped. The visible casualty was the Contact form:
+   white fields with no outline on a white card, i.e. nowhere to type.
+   Same value admin.css uses, taken from the token the rest of the site has. */
+:root {
+  --border: var(--border-color);
+}
+
+/* --- Navigation drawer ----------------------------------------------------
+   It was parked at `right: -100%`, i.e. a full-width box sitting just outside
+   the viewport. iOS Safari lets a page be dragged sideways toward a fixed box
+   like that, and its links stayed reachable with Tab while invisible.
+   Parked with a transform instead, and hidden outright while closed. */
+.mobile-nav-drawer {
+  right: 0;
+  transform: translate3d(100%, 0, 0);
+  visibility: hidden;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), visibility 0s linear 0.4s;
+}
+
+.mobile-nav-drawer.open {
+  transform: none;
+  visibility: visible;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), visibility 0s;
+}
+
+/* --- Comparison table: the frame ------------------------------------------
+   Three things were stacked on the wrapper, and between them the table never
+   lined up with anything:
+
+     - an 850px minimum on the wrapper itself, so from 768 to 900px the wrapper
+       — not the table inside it — grew wider than the page and the last column
+       was cut off by the edge of the screen;
+     - 24px of right padding with a grey "scroll this way" gradient in it,
+       shown at every width, including the ones where nothing scrolls;
+     - a 50px right margin meant to clear the brochure tab on the screen edge.
+
+   The first is fixed by putting the minimum on the table. The other two left
+   the table 74px short of the container on one side only: visibly off-centre
+   under its own heading, with a pale strip beside it. Both are gone — the tab
+   overlaps the last column's padding by a few pixels on a narrow laptop and
+   never reaches its text, which is how every other section already behaves.
+
+   The wrapper is now the card (border, radius, shadow) and the table inside
+   is plain, so the rounded corners clip the header row cleanly. 660px is the
+   widest the table can ask for and still fit, unscrolled, in the narrowest
+   viewport that shows it; below 768px the stacked cards take over. */
+.table-responsive.comparison-table-desktop {
+  width: auto;
+  min-width: 0;
+  max-width: 100%;
+  margin-right: 0;
+  padding-right: 0;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  background: var(--bg-card);
+  box-shadow: var(--shadow-card);
+}
+
+.table-responsive.comparison-table-desktop::after {
+  content: none;
+}
+
+.comparison-table-desktop > .comparison-table {
+  min-width: 660px;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* --- Comparison table: the contents ---------------------------------------
+   Header: the display face ships one weight, and a <th> is bold by default,
+   so the browser was faking a bold — the smeared lettering. Set to the weight
+   the font actually has, and opened up a little.
+
+   The Transpower column is the one the table exists to make a case for, so it
+   is the one that is marked: its heading in the deep brand orange (white on
+   it passes contrast, which the lighter orange does not at this size) and a
+   faint tint down its cells. */
+.comparison-table th {
+  padding: 1.15rem 1.4rem;
+  font-size: 1.3rem;
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: 0.06em;
+  border-bottom: none;
+}
+
+.comparison-table td {
+  padding: 1.05rem 1.4rem;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  vertical-align: middle;
+}
+
+.comparison-table th:first-child { width: 19%; }
+.comparison-table th:nth-child(2) { width: 31%; }
+
+/* Below about 1340px the page gutter is narrower than the brochure tab fixed
+   to the screen edge, so the tab sits over the table's right-hand border. The
+   last column keeps its text clear of it. */
+@media (max-width: 1340px) {
+  .comparison-table th:last-child,
+  .comparison-table td:last-child {
+    padding-right: 2.6rem;
+  }
+}
+
+.comparison-table th:nth-child(2) {
+  background: var(--accent-orange-deep);
+}
+
+.comparison-table td:nth-child(2) {
+  background: rgba(217, 101, 59, 0.06);
+  box-shadow: inset 1px 0 0 rgba(217, 101, 59, 0.22), inset -1px 0 0 rgba(217, 101, 59, 0.22);
+  font-weight: 600;
+}
+
+/* Verdict marks. They are text characters in the markup (✓ ✗ ⚠), which every
+   system draws in its own font — the cross came out as a hand-drawn X. The
+   character is kept for screen readers but not painted; a drawn icon in a
+   tinted disc stands in for it, identical everywhere. The margin overrides an
+   inline style on the element, hence !important. */
+.comparison-table .check-green,
+.comparison-table .cross-red,
+.comparison-table .warn-orange,
+.comparison-card .check-green,
+.comparison-card .cross-red,
+.comparison-card .warn-orange {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  margin: 1px 0.7rem 0 0 !important;
+  border-radius: 50%;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 12px 12px;
+  font-size: 0;
+  line-height: 0;
+}
+
+.comparison-table .check-green,
+.comparison-card .check-green {
+  background-color: rgba(16, 185, 129, 0.14);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23059669' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
+}
+
+.comparison-table .cross-red,
+.comparison-card .cross-red {
+  background-color: rgba(239, 68, 68, 0.12);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23dc2626' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 6 6 18M6 6l12 12'/%3E%3C/svg%3E");
+}
+
+.comparison-table .warn-orange,
+.comparison-card .warn-orange {
+  background-color: rgba(245, 158, 11, 0.16);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b45309' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 5v9M12 19h.01'/%3E%3C/svg%3E");
+}
+
+/* On phones the same comparison is three stacked cards; the Transpower one is
+   the first, and gets the same mark of emphasis as its column does above. */
+.comparison-cards-mobile .comparison-card:first-child {
+  border-top: 3px solid var(--accent-orange);
+}
+
+.comparison-card .spec-value {
+  align-items: flex-start;
+}
+
+/* --- Product detail page (/product/siemens-motor and the other 13) --------
+   A fixed two-column grid with no breakpoint: on a phone the whole right-hand
+   column — title, description, quote button — sat off-screen. */
+.product-page-container > * {
+  min-width: 0;
+}
+
+.pp-info > * {
+  max-width: 100%;
+}
+
+@media (max-width: 899px) {
+  .product-page-container {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 2rem !important;
+    margin-top: 0 !important;
+    padding: 5.5rem var(--gutter) 3rem !important;
+  }
+
+  /* Feature badges move from a side rail to a row under the picture. */
+  .pp-stage {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 1rem !important;
+  }
+
+  .pp-features {
+    order: 2;
+    flex-direction: row !important;
+    align-items: flex-start !important;
+    justify-content: space-between;
+    gap: 0.5rem !important;
+  }
+
+  .pp-features > div {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .pp-picture {
+    min-height: 0 !important;
+    aspect-ratio: 4 / 3;
+    padding: 1.25rem !important;
+  }
+
+  /* Both rows were indented 95px to line up with the old side rail. */
+  .pp-thumbs,
+  .pp-benefits {
+    margin-left: 0 !important;
+  }
+
+  .pp-benefits {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 0.6rem !important;
+    margin-top: 0 !important;
+  }
+
+  .pp-info h1 {
+    font-size: clamp(1.6rem, 6.5vw, 2.2rem) !important;
+  }
+}
+
+/* --- Contact page ---------------------------------------------------------
+   Same story: `1.2fr 0.8fr` at every width, with two more fixed two-column
+   grids nested inside it. */
+.contact-layout > *,
+.contact-dept-grid > *,
+.contact-form-row > * {
+  min-width: 0;
+}
+
+/* "Call: +91 … | name@transpower.net.in" is one unbreakable run of text. */
+.contact-dept-grid span {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 899px) {
+  .contact-layout {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 2.5rem !important;
+  }
+}
+
+@media (max-width: 599px) {
+  .contact-dept-grid,
+  .contact-form-row {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  /* The section and the .container inside it each added a side gutter. */
+  .contact-body {
+    padding: 2.5rem 0 !important;
+  }
+
+  .contact-hero {
+    padding: 6.5rem 0 2.5rem !important;
+  }
+
+  .contact-hero h1 {
+    font-size: 1.85rem !important;
+  }
+
+  .contact-form-card {
+    padding: 1.5rem 1.1rem !important;
+  }
+}
+
+
+/* ==========================================================================
+   2. ROUTE LOADING INDICATOR
+   `.route-fallback` is the Suspense placeholder shown while a page's chunk
+   downloads. It used to be an empty 70vh box — a blank screen on a slow
+   connection. Drawn entirely with pseudo-elements, so the markup is untouched.
+   Both appear after a short delay: a chunk that is already cached swaps in
+   before either one is seen, and nothing flashes.
+   ========================================================================== */
+.route-fallback {
+  display: grid;
+  place-items: center;
+}
+
+.route-fallback::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 1100;
+  background: linear-gradient(90deg, var(--accent-orange), var(--accent-orange-bright));
+  transform-origin: left center;
+  animation: routeBar 2.4s cubic-bezier(0.1, 0.7, 0.2, 1) 0.15s both;
+}
+
+.route-fallback::after {
+  content: '';
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 3px solid var(--border-color);
+  border-top-color: var(--accent-orange);
+  animation: routeSpin 0.8s linear infinite, fxFadeIn 0.3s ease 0.3s both;
+}
+
+@keyframes routeBar {
+  0%   { transform: scaleX(0); }
+  50%  { transform: scaleX(0.7); }
+  100% { transform: scaleX(0.94); }
+}
+
+@keyframes routeSpin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes fxFadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* The home page's sections below the catalogue load as a chunk of their own
+   (HomePage.jsx). Until it lands this stands in for them, tall enough that the
+   footer is not sitting directly under the catalogue and then jumping away. */
+.home-below-fold-fallback {
+  min-height: 100vh;
+}
+
+
+/* ==========================================================================
+   3. MOTION
+   Everything in this block is decoration. Content is never hidden unless the
+   script that reveals it is confirmed running (`html.fx-on`), and the global
+   prefers-reduced-motion rule in global.css flattens all of it.
+   ========================================================================== */
+
+/* --- Scroll progress + header that settles once the page moves ----------- */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 1001;
+  pointer-events: none;
+  background: linear-gradient(90deg, var(--accent-orange-deep), var(--accent-orange), var(--accent-orange-bright));
+  transform: scaleX(var(--scroll-progress, 0));
+  transform-origin: left center;
+}
+
+.site-header-new {
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.site-header-new.is-scrolled {
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 10px 30px -18px rgba(14, 26, 43, 0.45);
+}
+
+/* --- Scroll reveal --------------------------------------------------------
+   SiteEffects.jsx tags elements with [data-reveal] and adds [data-inview] when
+   they scroll into view: each one fades in as it moves into place. (No blur:
+   it was taken out on request.) Once the entrance has finished, data-reveal is
+   removed again, which
+   hands `transition` back to the element's own rules (a product card's hover
+   lift is 0.35s, not the 0.85s used here) and drops the will-change layer.
+
+   The waiting state is written as :not([data-inview]) rather than undone by a
+   second "arrived" rule. An element that has arrived is simply back on its own
+   styles — its own opacity, its own hover transform — and none of the variants
+   further down can out-rank the rule that is supposed to release them.
+
+   --reveal-settle is how long SiteEffects waits (ms, on top of any delay)
+   before removing data-reveal. An entrance that runs longer than the default
+   has to say so here, or its tail end is cut off.
+
+   Attributes, not classes: React rewrites className whenever a component's
+   own classes change, and would wipe a class added from outside. */
+html.fx-on [data-reveal] {
+  --reveal-settle: 1200;
+  transition:
+    opacity 0.9s cubic-bezier(0.33, 1, 0.68, 1),
+    transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+html.fx-on [data-reveal]:not([data-inview]) {
+  opacity: 0;
+  transform: translate3d(0, 36px, 0);
+}
+
+/* Directions a component can ask for in its markup. */
+html.fx-on [data-reveal='left']:not([data-inview])  { transform: translate3d(-48px, 0, 0); }
+html.fx-on [data-reveal='right']:not([data-inview]) { transform: translate3d(48px, 0, 0); }
+html.fx-on [data-reveal='zoom']:not([data-inview])  { transform: scale(0.92); }
+
+/* Cascade: the block itself holds still and its children arrive in turn —
+   badge, then title, then the line under it. */
+html.fx-on [data-reveal='cascade'] {
+  --reveal-settle: 1950;
+}
+
+html.fx-on [data-reveal='cascade']:not([data-inview]) {
+  opacity: 1;
+  transform: none;
+}
+
+html.fx-on [data-reveal='cascade'] > * {
+  transition:
+    opacity 0.85s cubic-bezier(0.33, 1, 0.68, 1),
+    transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: calc(var(--reveal-delay, 0ms) + var(--fx-i, 0) * var(--cascade-step, 120ms));
+  will-change: opacity, transform;
+}
+
+html.fx-on [data-reveal='cascade']:not([data-inview]) > * {
+  opacity: 0;
+  transform: translate3d(0, 24px, 0);
+}
+
+html.fx-on [data-reveal='cascade'] > :nth-child(2)   { --fx-i: 1; }
+html.fx-on [data-reveal='cascade'] > :nth-child(3)   { --fx-i: 2; }
+html.fx-on [data-reveal='cascade'] > :nth-child(4)   { --fx-i: 3; }
+html.fx-on [data-reveal='cascade'] > :nth-child(5)   { --fx-i: 4; }
+html.fx-on [data-reveal='cascade'] > :nth-child(6)   { --fx-i: 5; }
+html.fx-on [data-reveal='cascade'] > :nth-child(7)   { --fx-i: 6; }
+html.fx-on [data-reveal='cascade'] > :nth-child(n+8) { --fx-i: 7; }
+
+/* The product filter pills pop in quickly rather than drifting up. */
+html.fx-on .product-tabs[data-reveal='cascade'] {
+  --cascade-step: 70ms;
+}
+
+html.fx-on .product-tabs[data-reveal='cascade']:not([data-inview]) > * {
+  transform: translate3d(0, 14px, 0) scale(0.88);
+}
+
+/* --- Scroll reveal: what each kind of block does on the way in ------------
+   Chosen here by class, so the components themselves stay untouched. */
+
+/* Product cards rise and grow the last few percent. The photograph inside
+   starts over-zoomed and settles back, on a longer clock than the card. */
+html.fx-on .products-grid > [data-reveal] {
+  --reveal-settle: 1400;
+}
+
+html.fx-on .products-grid > [data-reveal]:not([data-inview]) {
+  transform: translate3d(0, 44px, 0) scale(0.96);
+}
+
+html.fx-on .products-grid > [data-reveal] .product-image-wrap img {
+  transition: transform 1.25s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms);
+}
+
+html.fx-on .products-grid > [data-reveal]:not([data-inview]) .product-image-wrap img {
+  transform: scale(1.22);
+}
+
+/* Application tiles zoom in; the caption follows once the picture is there. */
+html.fx-on .applications-grid > [data-reveal] {
+  --reveal-settle: 1400;
+}
+
+html.fx-on .applications-grid > [data-reveal]:not([data-inview]) {
+  transform: scale(0.9);
+}
+
+html.fx-on .applications-grid > [data-reveal] img {
+  transition: transform 1.25s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms);
+}
+
+html.fx-on .applications-grid > [data-reveal]:not([data-inview]) img {
+  transform: scale(1.28);
+}
+
+html.fx-on .applications-grid > [data-reveal] .app-card-overlay > * {
+  transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: calc(var(--reveal-delay, 0ms) + 0.35s);
+}
+
+html.fx-on .applications-grid > [data-reveal] .app-card-overlay > p {
+  transition-delay: calc(var(--reveal-delay, 0ms) + 0.45s);
+}
+
+html.fx-on .applications-grid > [data-reveal]:not([data-inview]) .app-card-overlay > * {
+  opacity: 0;
+  transform: translate3d(0, 14px, 0);
+}
+
+/* Brand logos pop: the third timing function is the transform's, and it
+   overshoots a little before it settles. */
+html.fx-on .brands-strip > [data-reveal] {
+  transition-timing-function:
+    cubic-bezier(0.33, 1, 0.68, 1),
+    cubic-bezier(0.33, 1, 0.68, 1),
+    cubic-bezier(0.34, 1.45, 0.64, 1);
+}
+
+html.fx-on .brands-strip > [data-reveal]:not([data-inview]) {
+  transform: translate3d(0, 20px, 0) scale(0.82);
+}
+
+/* Comparison table: the frame arrives, then the rows fill in from the top.
+   The cells move, not the rows — a transform on a <tr> is not something every
+   browser honours. */
+html.fx-on .comparison-table-desktop[data-reveal] {
+  --reveal-settle: 1900;
+}
+
+html.fx-on .comparison-table-desktop[data-reveal] tbody td {
+  transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: calc(var(--reveal-delay, 0ms) + 0.3s + var(--fx-row, 0) * 60ms);
+}
+
+html.fx-on .comparison-table-desktop[data-reveal]:not([data-inview]) tbody td {
+  opacity: 0;
+  transform: translate3d(-18px, 0, 0);
+}
+
+html.fx-on .comparison-table-desktop[data-reveal] tbody tr:nth-child(2)    { --fx-row: 1; }
+html.fx-on .comparison-table-desktop[data-reveal] tbody tr:nth-child(3)    { --fx-row: 2; }
+html.fx-on .comparison-table-desktop[data-reveal] tbody tr:nth-child(4)    { --fx-row: 3; }
+html.fx-on .comparison-table-desktop[data-reveal] tbody tr:nth-child(5)    { --fx-row: 4; }
+html.fx-on .comparison-table-desktop[data-reveal] tbody tr:nth-child(6)    { --fx-row: 5; }
+html.fx-on .comparison-table-desktop[data-reveal] tbody tr:nth-child(7)    { --fx-row: 6; }
+html.fx-on .comparison-table-desktop[data-reveal] tbody tr:nth-child(8)    { --fx-row: 7; }
+html.fx-on .comparison-table-desktop[data-reveal] tbody tr:nth-child(9)    { --fx-row: 8; }
+html.fx-on .comparison-table-desktop[data-reveal] tbody tr:nth-child(10)   { --fx-row: 9; }
+html.fx-on .comparison-table-desktop[data-reveal] tbody tr:nth-child(n+11) { --fx-row: 10; }
+
+/* Feature panel and testimonial: a short zoom toward the reader. */
+html.fx-on .f108-content-card[data-reveal]:not([data-inview]) {
+  transform: translate3d(0, 40px, 0) scale(0.96);
+}
+
+html.fx-on .testimonials-carousel-container[data-reveal]:not([data-inview]) {
+  transform: scale(0.94);
+}
+
+/* Brochure and quote blocks: the two columns close in from either side. Only
+   where they actually sit side by side — stacked, they rise like the rest. */
+@media (min-width: 768px) {
+  html.fx-on .brochure-grid > [data-reveal]:first-child:not([data-inview]),
+  html.fx-on .rfq-grid-new > [data-reveal]:first-child:not([data-inview]) {
+    transform: translate3d(-56px, 0, 0);
+  }
+
+  html.fx-on .brochure-grid > [data-reveal]:last-child:not([data-inview]),
+  html.fx-on .rfq-grid-new > [data-reveal]:last-child:not([data-inview]) {
+    transform: translate3d(56px, 0, 0);
+  }
+}
+
+/* A glint runs once across the highlighted words of a heading, just after it
+   has come into focus. The text is painted by the gradient from then on, so
+   this is only switched on where clipping a background to text works. */
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  html.fx-on [data-inview] h2 .text-orange {
+    background-image: linear-gradient(
+      100deg,
+      var(--accent-orange) 0%,
+      var(--accent-orange) 42%,
+      #ffd9c6 50%,
+      var(--accent-orange) 58%,
+      var(--accent-orange) 100%
+    );
+    background-size: 300% 100%;
+    background-position: 100% 0;
+    -webkit-background-clip: text;
+            background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: fxSheen 1.5s cubic-bezier(0.4, 0, 0.2, 1) 0.9s both;
+  }
+}
+
+@keyframes fxSheen {
+  from { background-position: 100% 0; }
+  to   { background-position: 0 0; }
+}
+
+/* Accent rule that draws itself under a section title as it arrives. Shown
+   outright when the reveal script is not running. */
+.section-header h2::after {
+  content: '';
+  display: block;
+  width: 64px;
+  height: 3px;
+  margin: 0.85rem auto 0;
+  border-radius: 3px;
+  background: var(--grad-orange);
+  transform: scaleX(1);
+  transform-origin: center;
+  transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.55s;
+}
+
+html.fx-on .section-header:not([data-inview]) h2::after {
+  transform: scaleX(0);
+}
+
+/* --- Page change ----------------------------------------------------------
+   `backwards`, not `both`: once it has run, the element goes back to its own
+   styles. A fill of `forwards` would leave a transform on <main>, and that
+   turns it into the containing block for every fixed-position child. */
+main.page-enter {
+  animation: pageEnter 0.45s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+@keyframes pageEnter {
+  from { opacity: 0; transform: translate3d(0, 10px, 0); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* --- Hero entrance --------------------------------------------------------
+   Held back while the intro curtain is down (`html.app-loading`) and released
+   the moment it lifts (`html.app-ready`), so the entrance plays where it can
+   be seen rather than behind the curtain.
+
+   `backwards` here too: .hero-copy cross-fades between slides with its own
+   opacity transition, and an animation left filling forwards would pin its
+   opacity at 1 and silently break that. */
+html.app-loading .hero-copy,
+html.app-loading .carousel-dots,
+html.app-loading .hero-inline-stats,
+html.app-loading .hero-center-product,
+html.app-loading .hero-bottom-bar,
+html.app-loading .home-search-inner {
+  opacity: 0;
+}
+
+html.app-ready .home-search-inner     { animation: fxRise 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.05s backwards; }
+html.app-ready .hero-copy             { animation: fxRise 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.15s backwards; }
+html.app-ready .carousel-dots         { animation: fxRise 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.3s backwards; }
+html.app-ready .hero-inline-stats     { animation: fxRise 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.4s backwards; }
+html.app-ready .hero-center-product   { animation: fxSlideIn 1s cubic-bezier(0.16, 1, 0.3, 1) 0.25s backwards; }
+html.app-ready .hero-bottom-bar       { animation: fxRise 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.55s backwards; }
+
+/* Out of a blur. Page-load only; the scroll reveal no longer blurs. */
+@keyframes fxRise {
+  from { opacity: 0; filter: blur(12px); transform: translate3d(0, 26px, 0); }
+  to   { opacity: 1; filter: none;       transform: none; }
+}
+
+@keyframes fxSlideIn {
+  from { opacity: 0; filter: blur(12px); transform: translate3d(48px, 0, 0) scale(0.96); }
+  to   { opacity: 1; filter: none;       transform: none; }
+}
+
+/* --- Hero backdrop: blueprint grid and a slow warm glow -------------------
+   Both sit under the content (the hero grid is z-index 10) and inside the
+   section's own overflow clip, so neither can widen the page. */
+.hero-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(14, 26, 43, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(14, 26, 43, 0.05) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: radial-gradient(ellipse 75% 70% at 72% 38%, #000 0%, transparent 78%);
+          mask-image: radial-gradient(ellipse 75% 70% at 72% 38%, #000 0%, transparent 78%);
+}
+
+.hero-section::after {
+  content: '';
+  position: absolute;
+  z-index: 0;
+  top: 6%;
+  right: -6%;
+  width: min(640px, 70vw);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(217, 101, 59, 0.17) 0%, rgba(20, 96, 122, 0.09) 45%, transparent 70%);
+  animation: heroGlow 9s ease-in-out infinite alternate;
+}
+
+@keyframes heroGlow {
+  from { transform: translate3d(0, 0, 0) scale(1);        opacity: 0.85; }
+  to   { transform: translate3d(-4%, 5%, 0) scale(1.12);  opacity: 1; }
+}
+
+/* On a phone the hero copy is centred across the full width, so the glow would
+   sit directly behind the paragraph. Pushed to the corner and thinned out. */
+@media (max-width: 767px) {
+  .hero-section::after {
+    top: -4%;
+    right: -38%;
+    width: 110vw;
+    background: radial-gradient(circle, rgba(217, 101, 59, 0.1) 0%, rgba(20, 96, 122, 0.05) 45%, transparent 70%);
+  }
+}
+
+/* The product floats, barely — enough that the hero is never fully still.
+   `translate`, not `transform`: home-motion.css tilts the stage toward the
+   pointer, and that needs `transform` for itself. */
+.hero-image-stage {
+  animation: heroFloat 7s ease-in-out infinite;
+}
+
+@keyframes heroFloat {
+  0%, 100% { translate: 0 0; }
+  50%      { translate: 0 -10px; }
+}
+
+/* --- Micro-interactions --------------------------------------------------- */
+
+/* Light sweep across the primary buttons on hover. */
+.btn-primary,
+.btn-pill,
+.mobile-btn {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.btn-primary::after,
+.btn-pill::after,
+.mobile-btn::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 45%;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(100deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.38), rgba(255, 255, 255, 0));
+  transform: translateX(-180%) skewX(-20deg);
+  transition: transform 0.65s ease;
+}
+
+.btn-primary:hover::after,
+.btn-pill:hover::after,
+.mobile-btn:hover::after {
+  transform: translateX(340%) skewX(-20deg);
+}
+
+/* An accent bar wipes across the top of a product card as it lifts. */
+.product-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 11;
+  background: var(--grad-orange);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.product-card:hover::before {
+  transform: scaleX(1);
+}
+
+.app-card img {
+  transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.app-card:hover img {
+  transform: scale(1.07);
+}
+
+/* The filter tabs re-run the card entrance, so a tab change reads as a change. */
+.tab-btn {
+  transition: all var(--transition-fast), transform 0.2s ease;
+}
+
+.tab-btn:active {
+  transform: scale(0.96);
+}
+
+/* Each testimonial comes into focus as the carousel turns to it. (The card is
+   keyed by slide in Testimonials.jsx, which is what makes this run per slide
+   and not just once.) */
+.testimonials-carousel-container .testimonial-card.active-slide {
+  animation: fxBlurIn 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes fxBlurIn {
+  from { opacity: 0; filter: blur(12px); transform: translate3d(0, 14px, 0) scale(0.98); }
+  to   { opacity: 1; filter: none;       transform: none; }
+}
+
+/* The brochure floats, and its download arrow dips now and then. `translate`
+   rather than `transform`, so the book's hover tilt still has `transform` to
+   itself. */
+.brochure-mockup-book {
+  animation: fxFloat 5.5s ease-in-out infinite;
+}
+
+@keyframes fxFloat {
+  0%, 100% { translate: 0 0; }
+  50%      { translate: 0 -9px; }
+}
+
+.download-indicator-icon svg {
+  animation: fxNudge 2.6s ease-in-out infinite;
+}
+
+@keyframes fxNudge {
+  0%, 55%, 100% { transform: none; }
+  70%           { transform: translate3d(0, 4px, 0); }
+  85%           { transform: translate3d(0, -1px, 0); }
+}
+
+
+/* ==========================================================================
+   4. ACHIEVEMENTS (home page)
+   ========================================================================== */
+.achv-section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 5rem 0;
+  background: var(--bg-ink);
+  color: var(--text-on-dark);
+}
+
+.achv-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 52px 52px;
+  -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 0%, #000 0%, transparent 80%);
+          mask-image: radial-gradient(ellipse 85% 75% at 50% 0%, #000 0%, transparent 80%);
+}
+
+.achv-section::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: -22%;
+  right: -10%;
+  width: min(620px, 80vw);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(217, 101, 59, 0.26) 0%, rgba(20, 96, 122, 0.12) 48%, transparent 70%);
+  animation: heroGlow 10s ease-in-out infinite alternate;
+}
+
+.achv-section .section-header h2 {
+  color: #ffffff;
+}
+
+.achv-section .section-header p {
+  color: var(--text-on-dark-muted);
+}
+
+.achv-section .badge-tag {
+  color: #f3b093;
+}
+
+.achv-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: 1.75rem;
+  align-items: stretch;
+}
+
+.achv-layout > * {
+  min-width: 0;
+}
+
+/* --- Award photograph --- */
+.achv-photo {
+  position: relative;
+  overflow: hidden;
+  min-height: 340px;
+  margin: 0;
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: #0a1422;
+  box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.7);
+}
+
+.achv-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.achv-photo:hover img {
+  transform: scale(1.05);
+}
+
+.achv-photo figcaption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 3.5rem 1.35rem 1.2rem;
+  background: linear-gradient(to top, rgba(9, 14, 23, 0.95) 0%, rgba(9, 14, 23, 0.6) 55%, rgba(9, 14, 23, 0) 100%);
+}
+
+.achv-photo figcaption strong {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.achv-photo figcaption span {
+  font-size: 0.84rem;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+/* --- Recognition cards --- */
+.achv-list {
+  display: grid;
+  gap: 1rem;
+  align-content: stretch;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.achv-card {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 1.15rem;
+  align-items: center;
+  padding: 1.4rem 1.5rem;
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.045);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.35s ease, background-color 0.35s ease;
+}
+
+.achv-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 3px;
+  background: var(--grad-orange);
+  transform: scaleY(0);
+  transform-origin: center top;
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.achv-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(226, 138, 100, 0.6);
+  background: rgba(255, 255, 255, 0.075);
+}
+
+.achv-card:hover::before {
+  transform: scaleY(1);
+}
+
+.achv-icon {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  border: 1px solid rgba(226, 138, 100, 0.45);
+  background: linear-gradient(135deg, rgba(226, 138, 100, 0.28), rgba(217, 101, 59, 0.1));
+  color: #f3b093;
+  transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.achv-card:hover .achv-icon {
+  transform: rotate(-8deg) scale(1.08);
+}
+
+.achv-card h3 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.6rem;
+  font-size: 1.1rem;
+  font-weight: 800;
+  line-height: 1.25;
+  color: #ffffff;
+}
+
+.achv-year {
+  padding: 0.12rem 0.55rem;
+  border-radius: var(--radius-pill);
+  background: var(--accent-orange);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: #ffffff;
+}
+
+/* The global `p { hyphens: auto }` breaks words mid-line in a narrow card. */
+.achv-card p {
+  margin-top: 0.35rem;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--text-on-dark-muted);
+  hyphens: manual;
+}
+
+/* --- Figures --- */
+.achv-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  overflow: hidden;
+  margin: 1.75rem 0 0;
+  padding: 0;
+  list-style: none;
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  /* Shows through the 1px gaps as the dividers between cells. */
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.achv-stat {
+  padding: 1.6rem 1rem;
+  text-align: center;
+  background: #101d30;
+  transition: background-color 0.3s ease;
+}
+
+.achv-stat:hover {
+  background: #14243a;
+}
+
+.achv-stat strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(2.3rem, 4.6vw, 3.3rem);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  color: var(--accent-orange-bright);
+}
+
+.achv-stat span {
+  display: block;
+  margin-top: 0.5rem;
+  font-size: 0.74rem;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-on-dark-muted);
+}
+
+.achv-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.achv-partners {
+  flex: 1 1 320px;
+  min-width: 0;
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: var(--text-on-dark-muted);
+}
+
+.achv-partners strong {
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.achv-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent-orange-bright);
+}
+
+.achv-more svg {
+  transition: transform var(--transition-fast);
+}
+
+.achv-more:hover {
+  color: #ffffff;
+}
+
+.achv-more:hover svg {
+  transform: translateX(4px);
+}
+
+@media (max-width: 899px) {
+  .achv-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .achv-photo {
+    min-height: 0;
+    aspect-ratio: 16 / 10;
+  }
+}
+
+@media (max-width: 767px) {
+  .achv-section {
+    padding: 3rem 0;
+  }
+
+  .achv-photo {
+    aspect-ratio: 6 / 5;
+    border-radius: var(--radius-md);
+  }
+
+  .achv-card {
+    gap: 0.9rem;
+    padding: 1.1rem;
+    border-radius: var(--radius-md);
+    align-items: start;
+  }
+
+  .achv-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 13px;
+  }
+
+  .achv-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-radius: var(--radius-md);
+  }
+
+  .achv-stat {
+    padding: 1.25rem 0.6rem;
+  }
+
+  .achv-foot {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+
+/* ==========================================================================
+   4a. AWARD PHOTOGRAPHS  (components/site/AwardPhotos.jsx)
+
+   Seven medals, trophies and certificates, on the home page's Achievements
+   section (dark) and the About page's (light). Each sits on a white tile so
+   one set of rules reads on both backgrounds — several of the pictures have
+   transparent corners that would otherwise take the section colour.
+
+   A wrapping flex row rather than a grid: seven does not divide evenly, and
+   flex centres the short last row where a grid would leave it hanging left.
+   --cols is how many tiles share a row.
+   ========================================================================== */
+.award-photos-block {
+  margin-top: 2.25rem;
+}
+
+.award-photos-title {
+  margin-bottom: 1.1rem;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-align: center;
+  color: inherit;
+  opacity: 0.85;
+}
+
+.award-photos {
+  --cols: 2;
+  --gap: 0.85rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.award-photo {
+  flex: 0 0 calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols));
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 14px;
+  border: 1px solid var(--border-color);
+  background: #ffffff;
+  box-shadow: 0 14px 28px -18px rgba(14, 26, 43, 0.45);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease;
+}
+
+.award-photo:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 22px 36px -18px rgba(14, 26, 43, 0.55);
+}
+
+.award-photo figure {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  margin: 0;
+}
+
+.award-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+  padding: 0.6rem;
+  background: #ffffff;
+}
+
+/* Every caption is the same shape, so the row reads as one line of labels:
+   a title slot exactly two lines tall (a one-line title is centred in it),
+   then a note that never wraps. Before this the notes broke wherever they
+   ran out of room — "FY'22" alone on a line, "2004-" / "05" — and sat at a
+   different height in every tile. */
+.award-photo figcaption {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.75rem 0.5rem 0.85rem;
+  border-top: 1px solid var(--border-color);
+  background: #f7f9fc;
+  text-align: center;
+}
+
+.award-photo figcaption strong {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.5em;            /* two lines at the line-height below */
+  font-size: 0.8rem;
+  font-weight: 800;
+  line-height: 1.25;
+  color: var(--text-main);
+  text-wrap: balance;
+}
+
+.award-photo figcaption span {
+  max-width: 100%;
+  overflow: hidden;
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.02em;
+  color: var(--accent-orange-deep);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+@media (min-width: 640px) {
+  .award-photos { --cols: 4; --gap: 1rem; }
+}
+
+/* Seven across only once a tile is wide enough for a two-line title; at
+   1100px the tiles were 136px and "Best Performance," took a line by itself
+   and pushed the title to three. */
+@media (min-width: 1280px) {
+  .award-photos { --cols: 7; }
+}
+
+
+/* ==========================================================================
+   4b. HERO STATISTICS  (the four counters under the hero copy)
+
+   They were 27px orange numerals with 11px grey labels sitting straight on
+   the hero's grid-paper background, with nothing to separate them from it.
+   Each one is now a white tile with a larger numeral and a dark, bold label.
+
+   The markup in HeroCarousel.jsx is unchanged, so the count-up in
+   SiteEffects.jsx still finds `.hero-inline-stats strong`.
+   ========================================================================== */
+.hero-inline-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  /* Both rows the same height, even when only one label wraps. */
+  grid-auto-rows: 1fr;
+  gap: 0.75rem;
+  align-self: stretch;
+  width: 100%;
+  margin-top: 1.5rem;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.hero-inline-stats div {
+  position: relative;
+  align-items: center;
+  /* Numerals line up across the row even when a label wraps to two lines. */
+  justify-content: flex-start;
+  gap: 0.45rem;
+  min-width: 0;
+  padding: 1.05rem 0.6rem 0.95rem;
+  text-align: center;
+  background: #ffffff;
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  box-shadow:
+    0 12px 26px -14px rgba(14, 26, 43, 0.38),
+    0 1px 2px rgba(14, 26, 43, 0.06);
+  overflow: hidden;
+}
+
+/* Orange rule across the top of each tile. */
+.hero-inline-stats div::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent-orange), var(--accent-orange-bright));
+}
+
+.hero-inline-stats strong {
+  font-size: clamp(2.1rem, 8vw, 2.7rem);
+  line-height: 1;
+  letter-spacing: 0.01em;
+  color: var(--accent-orange);
+  /* Digits keep one width, so the tile does not jitter during the count-up. */
+  font-variant-numeric: tabular-nums;
+}
+
+.hero-inline-stats span {
+  font-size: 0.74rem;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: 0.06em;
+  color: var(--text-main);
+  text-wrap: balance;
+}
+
+/* Four across once the hero is two columns; the numeral scales with the
+   column so "10000+" still fits its tile at 1024px. */
+@media (min-width: 1024px) {
+  .hero-inline-stats {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .hero-inline-stats strong {
+    font-size: clamp(1.9rem, 2.6vw, 2.7rem);
+  }
+
+  .hero-inline-stats span {
+    font-size: 0.7rem;
+    letter-spacing: 0.05em;
+  }
+}
+
+
+/* ==========================================================================
+   5. GLOBAL SEARCH
+   ========================================================================== */
+
+/* --- Home page band -------------------------------------------------------
+   First thing under the fixed header. Above the hero in the stacking order so
+   its results panel opens over the carousel (the hero's children are z-index
+   10 and 20). */
+.home-search {
+  position: relative;
+  z-index: 30;
+  padding: calc(72px + 1.5rem) 0 0;
+  background: #ffffff;
+}
+
+.home-search-inner {
+  max-width: 820px;
+  margin: 0 auto;
+}
+
+/* The band now clears the header, so the hero no longer has to. */
+.home-search + .hero-section {
+  padding-top: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .home-search + .hero-section {
+    min-height: calc(92vh - 190px);
+  }
+}
+
+@media (max-width: 767px) {
+  .home-search {
+    padding-top: calc(56px + 1rem);
+  }
+
+  .home-search + .hero-section {
+    padding-top: 1.25rem;
+  }
+}
+
+/* --- Search field --- */
+.gs {
+  position: relative;
+}
+
+.gs-field {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 58px;
+  padding: 0 0.75rem 0 1.15rem;
+  border: 1.5px solid var(--border-strong);
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: var(--shadow-card);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.gs-field:hover {
+  border-color: var(--text-faint);
+}
+
+.gs-field:focus-within {
+  border-color: var(--accent-orange);
+  box-shadow: 0 0 0 4px rgba(217, 101, 59, 0.16), var(--shadow-card);
+}
+
+.gs-field-icon {
+  flex: none;
+  color: var(--accent-orange);
+}
+
+.gs-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 54px;
+  padding: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-main);
+  /* Long placeholders end in an ellipsis rather than being cut mid-letter. */
+  text-overflow: ellipsis;
+}
+
+.gs-input::placeholder {
+  color: var(--text-faint);
+  font-weight: 500;
+}
+
+/* The browser's own clear "x" would sit beside ours. */
+.gs-input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.gs-clear,
+.gs-close {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  background: var(--bg-secondary);
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.gs-clear:hover,
+.gs-close:hover {
+  background: var(--accent-orange-tint);
+  color: var(--accent-orange-deep);
+}
+
+.gs-kbd {
+  flex: none;
+  padding: 0.2rem 0.5rem;
+  border: 1px solid var(--border-color);
+  border-bottom-width: 2px;
+  border-radius: 6px;
+  background: var(--bg-primary);
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--text-muted);
+}
+
+/* --- Popular searches --- */
+.gs-popular {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 0.85rem;
+}
+
+.gs-popular-label {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+.gs-chip {
+  min-height: 34px;
+  padding: 0.3rem 0.85rem;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-pill);
+  background: var(--bg-primary);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.gs-chip:hover {
+  border-color: var(--accent-orange);
+  background: var(--accent-orange-tint);
+  color: var(--accent-orange-deep);
+  transform: translateY(-1px);
+}
+
+/* --- Results panel --- */
+.gs-panel {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  z-index: 5;
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: var(--shadow-lift);
+  animation: gsPanelIn 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes gsPanelIn {
+  from { opacity: 0; transform: translate3d(0, -6px, 0); }
+  to   { opacity: 1; transform: none; }
+}
+
+.gs-results {
+  max-height: min(56vh, 460px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0.5rem;
+  -webkit-overflow-scrolling: touch;
+}
+
+.gs-group + .gs-group {
+  margin-top: 0.35rem;
+  padding-top: 0.35rem;
+  border-top: 1px solid var(--border-color);
+}
+
+.gs-group-title {
+  padding: 0.5rem 0.75rem 0.3rem;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+.gs-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gs-option {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 0.85rem;
+  align-items: center;
+  padding: 0.6rem 0.75rem;
+  border-radius: 12px;
+  color: var(--text-main);
+  cursor: pointer;
+  text-align: left;
+}
+
+.gs-option.is-active {
+  background: var(--accent-orange-tint);
+}
+
+.gs-option-icon {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: var(--bg-secondary);
+  color: var(--text-muted);
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.gs-option.is-active .gs-option-icon {
+  background: var(--accent-orange);
+  color: #ffffff;
+}
+
+.gs-option-text {
+  min-width: 0;
+}
+
+.gs-option-title {
+  display: block;
+  overflow: hidden;
+  font-size: 0.94rem;
+  font-weight: 700;
+  line-height: 1.3;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.gs-option-title mark {
+  background: none;
+  color: var(--accent-orange-deep);
+}
+
+.gs-option-sub {
+  display: block;
+  overflow: hidden;
+  margin-top: 0.1rem;
+  font-size: 0.8rem;
+  line-height: 1.35;
+  color: var(--text-muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.gs-option-go {
+  color: var(--text-faint);
+  opacity: 0;
+  transform: translateX(-4px);
+  transition: opacity var(--transition-fast), transform var(--transition-fast);
+}
+
+.gs-option.is-active .gs-option-go {
+  opacity: 1;
+  transform: none;
+  color: var(--accent-orange-deep);
+}
+
+.gs-empty {
+  padding: 1.75rem 1rem;
+  text-align: center;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+.gs-empty strong {
+  color: var(--text-main);
+}
+
+.gs-empty a {
+  font-weight: 700;
+  color: var(--accent-orange-deep);
+  text-decoration: underline;
+}
+
+.gs-hints {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 1.1rem;
+  padding: 0.6rem 1rem;
+  border-top: 1px solid var(--border-color);
+  background: var(--bg-primary);
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.gs-hints span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+/* Arrow-key hints mean nothing on a touchscreen. */
+@media (hover: none), (max-width: 767px) {
+  .gs-hints,
+  .gs-kbd {
+    display: none;
+  }
+}
+
+/* --- Overlay (opened from the header, "/" or Ctrl+K on any page) --- */
+.gs-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 9vh 1.25rem 1.25rem;
+  background: rgba(9, 14, 23, 0.6);
+  -webkit-backdrop-filter: blur(6px);
+          backdrop-filter: blur(6px);
+  overscroll-behavior: contain;
+  animation: fxFadeIn 0.2s ease;
+}
+
+.gs-dialog {
+  width: 100%;
+  max-width: 720px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #ffffff;
+  box-shadow: 0 40px 90px -30px rgba(0, 0, 0, 0.6);
+  animation: gsDialogIn 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes gsDialogIn {
+  from { opacity: 0; transform: translate3d(0, -14px, 0) scale(0.98); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* Inside the dialog the field and its results are one surface, so the panel
+   drops its own border, shadow and absolute positioning. */
+.gs-dialog .gs-field {
+  min-height: 64px;
+  border: none;
+  border-bottom: 1px solid var(--border-color);
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.gs-dialog .gs-panel {
+  position: static;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  animation: none;
+}
+
+.gs-dialog .gs-results {
+  max-height: min(62vh, 520px);
+}
+
+.gs-dialog .gs-popular {
+  justify-content: flex-start;
+  margin: 0;
+  padding: 1rem 1.15rem 1.15rem;
+}
+
+@media (max-width: 639px) {
+  .gs-overlay {
+    padding: 0;
+  }
+
+  .gs-dialog {
+    max-width: none;
+    height: 100%;
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    border-radius: 0;
+  }
+
+  .gs-dialog .gs-panel {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .gs-dialog .gs-results {
+    flex: 1 1 auto;
+    max-height: none;
+  }
+
+  .gs-field {
+    min-height: 54px;
+    padding-left: 0.95rem;
+    border-radius: 14px;
+  }
+
+  .gs-input {
+    height: 50px;
+  }
+
+  /* One row, no label: however many shortcuts fit are shown and the rest wrap
+     onto a second line that is clipped away. Wrapping-then-clipping is what
+     keeps a chip from being cut in half, and nothing here scrolls sideways. */
+  .gs-popular {
+    justify-content: flex-start;
+    gap: 0.4rem;
+    max-height: 34px;
+    overflow: hidden;
+  }
+
+  .gs-popular-label {
+    display: none;
+  }
+
+  /* Room in the dialog for all of them — it is the whole screen there. */
+  .gs-dialog .gs-popular {
+    max-height: none;
+    overflow: visible;
+  }
+}
+
+/* --- Header trigger --- */
+.header-search-btn {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--border-color);
+  border-radius: 50%;
+  background: #ffffff;
+  color: var(--text-main);
+  cursor: pointer;
+  transition: border-color var(--transition-fast), color var(--transition-fast), box-shadow var(--transition-fast), transform var(--transition-fast);
+}
+
+.header-search-btn:hover {
+  border-color: var(--accent-orange);
+  color: var(--accent-orange-deep);
+  box-shadow: var(--shadow-glow);
+  transform: translateY(-1px);
+}
+
+/* On phones it sits beside the hamburger. The auto margin takes the free space
+   that `justify-content: space-between` would otherwise put either side of it. */
+.header-search-mobile {
+  width: 44px;
+  height: 44px;
+  margin-left: auto;
+  margin-right: -0.6rem;
+  border-color: transparent;
+  background: transparent;
+}
+
+@media (min-width: 1024px) {
+  .header-search-mobile {
+    display: none;
+  }
+}
+
+/* --- Small laptops and tablets held sideways (1024–1279px) ----------------
+   The desktop header needs about 1170px: logo, eight links, Contact and the
+   quote button. From 1024px — where it replaces the hamburger — up to that
+   width it ran off the right-hand edge and the quote button was cut in half.
+   (global.css has a comment promising to "tighten the pills a step before
+   collapsing to the hamburger", but no rule under it.) The search button added
+   another 44px, so the row is tightened here: at 1024 it now fits with room to
+   spare, and nothing changes from 1280 up. */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .header-container-new {
+    gap: 0.5rem;
+    padding: 0 1rem;
+  }
+
+  .nav-links-new {
+    gap: 0;
+  }
+
+  .nav-link-new,
+  .active-pill {
+    padding: 0.45rem 0.45rem;
+    font-size: 0.78rem;
+  }
+
+  .header-actions-new {
+    gap: 0.2rem;
+  }
+
+  .btn-pill {
+    padding: 0.45rem 0.8rem;
+    font-size: 0.78rem;
+  }
+
+  .header-search-btn {
+    width: 34px;
+    height: 34px;
+  }
+}
+
+/* Product page key features (ProductPage.jsx): line icon + label. Desktop is
+   a 112px side rail; under 900px it becomes a row (rules above). */
+.pp-features {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+  align-items: center;
+  text-align: center;
+}
+.pp-features > li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+}
+.pp-feature-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: var(--accent-orange-tint);
+  color: var(--accent-orange);
+  border: 1px solid rgba(217, 101, 59, 0.18);
+}
+.pp-feature-label {
+  font-size: 0.74rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--text-main);
+  overflow-wrap: anywhere;
+  hyphens: manual;
+}

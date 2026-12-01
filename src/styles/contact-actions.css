@@ -1,0 +1,147 @@
+/* Per-division WhatsApp buttons: in the quote form (RfqForm.jsx) and in the
+   floating WhatsApp menu (StickyActions.jsx). */
+
+.rfq-contact-details .rfq-wa-buttons {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.35rem;
+}
+.rfq-wa-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  padding: 0 1rem;
+  border-radius: 999px;
+  background: #1f9d55;
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.15s, transform 0.15s;
+}
+.rfq-wa-btn::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #b7f5cf;
+}
+.rfq-wa-btn:hover { background: #17813f; color: #fff; transform: translateY(-1px); }
+
+/* Floating WhatsApp menu */
+.wa-menu-wrap { position: relative; }
+.wa-menu {
+  position: absolute;
+  right: calc(100% + 0.6rem);
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  background: #fff;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 0.6rem;
+  box-shadow: 0 12px 28px rgba(14, 26, 43, 0.18);
+  min-width: 190px;
+}
+.wa-menu-title {
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  padding: 0.1rem 0.4rem 0.2rem;
+}
+.wa-menu .rfq-wa-btn { justify-content: flex-start; }
+
+/* Footer "WhatsApp Us" column (SiteFooter.jsx): one full-width row per
+   division, then a full-width quote button. The footer is dark. */
+.footer-wa-list {
+  list-style: none;
+  margin: 0 0 1rem;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+.footer-wa-item {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.7rem 0.9rem;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #fff;
+  text-decoration: none;
+  transition: background-color 0.15s, border-color 0.15s, transform 0.15s;
+}
+.footer-wa-item:hover {
+  background: rgba(37, 211, 102, 0.12);
+  border-color: rgba(37, 211, 102, 0.55);
+  transform: translateX(3px);
+  color: #fff;
+}
+.footer-wa-icon {
+  flex: 0 0 36px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #25d366;
+  color: #fff;
+}
+.footer-wa-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+  min-width: 0;
+}
+.footer-wa-text strong { font-size: 0.95rem; font-weight: 700; color: #fff; }
+.footer-wa-text small { font-size: 0.76rem; color: var(--text-on-dark-muted); }
+.footer-wa-arrow {
+  margin-left: auto;
+  color: var(--text-on-dark-muted);
+  transition: color 0.15s;
+}
+.footer-wa-item:hover .footer-wa-arrow { color: #25d366; }
+.footer-quote-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 46px;
+  text-decoration: none;
+}
+
+/* ── Footer: one top line, one bottom line (4 columns, 1024px and up) ─────
+   Every column fills the row's height. The headings share the top line; the
+   last thing in each column — the social icons, the bottom row of logos, the
+   quote button — sits on the same bottom line. */
+@media (min-width: 1024px) {
+  .footer-top-grid { align-items: stretch; }
+  .footer-top-grid > div {
+    display: flex;
+    flex-direction: column;
+  }
+  .footer-top-grid > div > h4 { flex: 0 0 auto; }
+
+  /* Contact: details at the top, social icons on the bottom line. */
+  .footer-contact-col .footer-social-icons { margin-top: auto; padding-top: 1.25rem; }
+
+  /* Group logos keep their fixed chip height; the grid sits at the bottom. */
+  .footer-frameworks-col .footer-group-grid { margin-top: auto; }
+
+  /* WhatsApp: the three rows share the spare height (each grows, the gaps
+     stay even), so the quote button lands on the bottom line. */
+  .footer-form-col .footer-wa-list { flex: 1; }
+  .footer-form-col .footer-wa-list li { flex: 1; display: flex; }
+  .footer-form-col .footer-wa-item { flex: 1; }
+
+  /* About: no trailing gap under the last paragraph. */
+  .footer-brand-col .footer-description:last-child { margin-bottom: 0; }
+}

@@ -1,0 +1,195 @@
+/* Our Teams page (pages/OurTeamsPage.jsx). The cards themselves are styled
+   inline in the page; only the grid lives here because it needs breakpoints. */
+
+/* "Messages from Our Leaders": one card per row on phones. */
+.team-leaders-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+/* Tablets: two across. With an odd number of leaders the last card would sit
+   alone at the left of its row, so it is centred under the pair instead. */
+@media (min-width: 768px) {
+  .team-leaders-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+
+  .team-leaders-grid > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc(50% - 0.75rem);   /* one column: half the row, less half the gap */
+  }
+}
+
+/* Desktop: all three leaders on one line. Starts where the section reaches its
+   full 1100px width; any narrower and the names beside the photos wrap. */
+@media (min-width: 1100px) {
+  .team-leaders-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .team-leaders-grid > :last-child:nth-child(odd) {
+    grid-column: auto;
+    justify-self: stretch;
+    width: auto;
+  }
+}
+
+/* Division heads with their teams (OurTeamsPage.jsx). */
+.team-divisions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  gap: 1.5rem;
+}
+.team-division {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 1.5rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.03);
+}
+.team-division-name {
+  margin: 0 0 1.25rem;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent-orange);
+}
+.team-person {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.team-person img,
+.team-person-initials {
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #e2e8f0;
+  margin-bottom: 0.75rem;
+}
+.team-person-head img,
+.team-person-head .team-person-initials { border-color: var(--accent-orange); }
+.team-person-initials {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f1f5f9;
+  color: #64748b;
+  font-weight: 700;
+}
+.team-person h3 { font-size: 1.05rem; font-weight: 800; margin: 0 0 0.25rem; color: var(--text-main); }
+.team-person p { font-size: 0.85rem; color: #64748b; margin: 0; font-weight: 600; }
+.team-division-members {
+  width: 100%;
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px dashed #e2e8f0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem 1.5rem;
+}
+.team-division-members .team-person h3 { font-size: 0.92rem; }
+.team-division-members .team-person p { font-size: 0.78rem; }
+.team-board-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(200px, 100%), 1fr));
+  gap: 1.5rem;
+}
+.team-board-grid .team-person {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 1.5rem 1rem;
+}
+
+/* ── "Messages from Our Leaders" cards (OurTeamsPage.jsx) ──────────────────
+   Big photo sitting on a tinted band, name and role, then the message under a
+   large orange quote mark. Hyphenation is off: the global `p { hyphens: auto }`
+   was splitting words mid-line ("ex-cellence") in these narrow columns. */
+.team-leaders-grid { align-items: stretch; }
+.leader-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 20px;
+  overflow: hidden;
+  padding: 0 1.75rem 2rem;
+  box-shadow: 0 8px 24px -14px rgba(14, 26, 43, 0.22);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.leader-card:hover { transform: translateY(-4px); box-shadow: 0 18px 36px -18px rgba(14, 26, 43, 0.3); }
+.leader-card-band {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 120px;
+  background: linear-gradient(135deg, var(--accent-orange-tint) 0%, #fde3d6 100%);
+}
+.leader-card-photo {
+  position: relative;
+  width: 200px;
+  height: 200px;
+  margin-top: 28px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center top;
+  background: #fff;
+  border: 6px solid #fff;
+  box-shadow: 0 0 0 3px var(--accent-orange), 0 12px 24px -10px rgba(14, 26, 43, 0.35);
+}
+.leader-card-name {
+  margin: 1.25rem 0 0.45rem;
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--text-main);
+}
+.leader-card-role {
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--accent-orange-deep);
+  background: var(--accent-orange-tint);
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+}
+.leader-card-quote {
+  margin: 1.5rem 0 0;
+  padding: 1.25rem 0 0;
+  border-top: 1px solid #e2e8f0;
+  text-align: left;
+  width: 100%;
+}
+.leader-card-mark {
+  display: block;
+  height: 2.2rem;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 4rem;
+  line-height: 1;
+  color: var(--accent-orange);
+}
+.leader-card-quote p {
+  margin: 0;
+  font-size: 0.98rem;
+  line-height: 1.75;
+  color: #475569;
+  hyphens: manual;
+  -webkit-hyphens: manual;
+  overflow-wrap: normal;
+}
+@media (max-width: 600px) {
+  .leader-card { padding: 0 1.25rem 1.6rem; }
+  .leader-card-band { height: 100px; }
+  .leader-card-photo { width: 170px; height: 170px; margin-top: 22px; }
+}

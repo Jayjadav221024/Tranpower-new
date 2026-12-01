@@ -1,0 +1,104 @@
+/* Siemens product-range grid on /product/control and /product/distribution. */
+.lvc-range {
+  padding: 1rem 1.5rem 4.5rem;
+}
+
+.lvc-range__head {
+  margin-bottom: 2rem;
+}
+
+.lvc-range__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-orange);
+  margin: 0 0 0.6rem;
+}
+
+.lvc-range__eyebrow::before {
+  content: '';
+  width: 2rem;
+  height: 2px;
+  background: var(--accent-orange);
+}
+
+.lvc-range__title {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: var(--text-main);
+  margin: 0;
+}
+
+.lvc-range__grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.25rem;
+}
+
+.lvc-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 1.4rem 1.4rem 1.2rem;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--accent-orange);
+  border-radius: 10px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.lvc-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px -12px rgba(0, 0, 0, 0.18);
+}
+
+.lvc-card__num {
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--text-muted);
+}
+
+.lvc-card__name {
+  font-size: 1.08rem;
+  font-weight: 800;
+  color: var(--text-main);
+  margin: 0;
+}
+
+.lvc-card__desc {
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: var(--text-muted);
+  margin: 0;
+  flex: 1;
+}
+
+.lvc-card__quote {
+  align-self: flex-start;
+  margin-top: 0.4rem;
+  padding: 0;
+  background: none;
+  border: none;
+  font: inherit;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--accent-orange);
+  cursor: pointer;
+}
+
+.lvc-card__quote:hover {
+  color: var(--accent-orange-deep);
+  text-decoration: underline;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lvc-card { transition: none; }
+  .lvc-card:hover { transform: none; }
+}

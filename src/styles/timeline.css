@@ -1,0 +1,784 @@
+/* ==========================================================================
+   Company Development Timeline — components/site/CompanyTimeline.jsx
+
+   1. Shared pieces
+   2. Vertical rail      (below 1024px)
+   3. Horizontal axis    (1024px and up)
+   4. Keyframes
+   5. Reduced motion
+
+   Two classes drive the motion, both set by the component:
+     .tl.is-visible   the timeline has scrolled into view
+     .tl-item.is-in   that one milestone has (used by the vertical rail only)
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Shared pieces
+   -------------------------------------------------------------------------- */
+.tl {
+  --tl-dot: 14px;
+  --tl-chip-w: 5.5rem;
+  --tl-chip-h: 3.25rem;
+  /* How long the axis takes to draw itself. Each dot, logo and year label is
+     delayed by its share of this, so they appear as the line reaches them. */
+  --tl-draw: 1500ms;
+  --tl-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --tl-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --tl-idle: #b3bfce;
+}
+
+.tl-items,
+.tl-years {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.tl-marker {
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  color: inherit;
+  font: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.tl-marker:focus-visible {
+  outline: none;
+}
+
+.tl-chip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--tl-chip-w);
+  height: var(--tl-chip-h);
+  padding: 0.4rem 0.55rem;
+  background: #ffffff;
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  box-shadow: 0 1px 2px rgba(14, 26, 43, 0.06);
+}
+
+.tl-chip img,
+.tl-card-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.tl-marker:focus-visible .tl-chip {
+  outline: 2px solid var(--accent-orange);
+  outline-offset: 3px;
+}
+
+.tl h3 {
+  font-family: var(--font-sans);
+  font-weight: 800;
+  line-height: 1.3;
+  color: var(--text-main);
+}
+
+.tl p {
+  hyphens: manual;
+  color: var(--text-muted);
+}
+
+/* --------------------------------------------------------------------------
+   2. Vertical rail (below 1024px)
+   A line down the left with a dot per milestone; each card slides in as it
+   scrolls into view.
+   -------------------------------------------------------------------------- */
+@media (max-width: 1023px) {
+  .tl {
+    --tl-chip-w: 7rem;
+    --tl-rail: 0.6rem;      /* rail's distance from the list's left edge */
+    --tl-indent: 2.25rem;   /* where the cards start */
+    max-width: 40rem;
+    margin: 0 auto;
+  }
+
+  .tl-line,
+  .tl-years,
+  .tl-end,
+  .tl-panel,
+  .tl-count,
+  .tl-stem,
+  .tl-dot {
+    display: none;
+  }
+
+  .tl-items {
+    position: relative;
+    display: grid;
+    gap: 0.9rem;
+    padding-left: var(--tl-indent);
+  }
+
+  /* The rail. */
+  .tl-items::before {
+    content: '';
+    position: absolute;
+    left: var(--tl-rail);
+    top: 0.5rem;
+    bottom: 0.5rem;
+    width: 2px;
+    border-radius: 2px;
+    background: linear-gradient(180deg, var(--accent-orange) 0%, var(--accent-orange-bright) 70%, var(--border-strong) 100%);
+    transform: scaleY(0);
+    transform-origin: top center;
+    transition: transform 1.6s var(--tl-ease);
+  }
+
+  .tl.is-visible .tl-items::before {
+    transform: scaleY(1);
+  }
+
+  .tl-item {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "year chip"
+      "text text";
+    align-items: center;
+    gap: 0.6rem 1rem;
+    padding: 1rem 1.1rem;
+    background: var(--bg-primary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    opacity: 0;
+    transform: translate3d(24px, 0, 0);
+    transition: opacity 0.6s var(--tl-ease), transform 0.6s var(--tl-ease);
+  }
+
+  .tl-item.is-in {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* The dot on the rail. It belongs to the card, so it is placed back out
+     over the rail: indent, minus the card's 1px border, to the rail's centre. */
+  .tl-item::before {
+    content: '';
+    position: absolute;
+    left: calc(var(--tl-rail) + 1px - var(--tl-indent) - 1px - var(--tl-dot) / 2);
+    top: 1.45rem;
+    width: var(--tl-dot);
+    height: var(--tl-dot);
+    border-radius: 50%;
+    background: var(--accent-orange);
+    box-shadow: 0 0 0 4px var(--bg-card);
+    transform: scale(0);
+    transition: transform 0.5s var(--tl-spring) 0.2s;
+  }
+
+  .tl-item.is-in::before {
+    transform: scale(1);
+  }
+
+  .tl-marker {
+    grid-area: chip;
+  }
+
+  .tl-body {
+    display: contents;
+  }
+
+  .tl-body-year {
+    grid-area: year;
+    font-family: var(--font-display);
+    font-size: 2.1rem;
+    line-height: 1;
+    letter-spacing: 0.03em;
+    color: var(--accent-orange);
+  }
+
+  .tl-body-text {
+    grid-area: text;
+  }
+
+  .tl-body-text h3 {
+    font-size: 1rem;
+    margin-bottom: 0.2rem;
+  }
+
+  .tl-body-text p {
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   3. Horizontal axis (1024px and up)
+
+   Top to bottom inside .tl-axis:
+     logo chips of the "up" milestones, a stem, then their dot
+     the line                          at --tl-line-y
+     the year labels                   in a --tl-label-h band
+     a short stem, then the logo chips of the "down" milestones
+   -------------------------------------------------------------------------- */
+@media (min-width: 1024px) {
+  .tl {
+    --tl-stem-up: 1.6rem;
+    --tl-stem-down: 0.8rem;
+    --tl-label-h: 1.7rem;
+    --tl-overhang: 2.75rem;   /* how far the line runs past the first and last year */
+    --tl-line-y: calc(0.75rem + var(--tl-far-up, 0rem) + var(--tl-chip-h) + var(--tl-stem-up) + var(--tl-dot) / 2);
+  }
+
+  /* Room for the chips that sit on the first and last years. */
+  .tl-track {
+    padding: 0 3.75rem;
+  }
+
+  .tl-axis {
+    position: relative;
+    height: calc(var(--tl-line-y) + var(--tl-dot) / 2 + var(--tl-label-h) + var(--tl-stem-down) + var(--tl-far-down, 0rem) + var(--tl-chip-h) + 0.75rem);
+  }
+
+  .tl-body {
+    display: none;
+  }
+
+  /* --- The line ---------------------------------------------------------- */
+  .tl-line {
+    position: absolute;
+    left: calc(var(--tl-overhang) * -1);
+    right: calc(var(--tl-overhang) * -1);
+    top: calc(var(--tl-line-y) - 1px);
+    height: 2px;
+    border-radius: 2px;
+    overflow: hidden;
+    /* Fades out at both ends rather than stopping dead. */
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 var(--tl-overhang), #000 calc(100% - var(--tl-overhang)), transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0, #000 var(--tl-overhang), #000 calc(100% - var(--tl-overhang)), transparent 100%);
+  }
+
+  /* The grey track, drawn left to right when the timeline arrives. */
+  .tl-line::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--border-strong);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform var(--tl-draw) cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .tl.is-visible .tl-line::before {
+    transform: scaleX(1);
+  }
+
+  /* The orange progress line, from the start up to the selected milestone. */
+  .tl-line-fill {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: calc(var(--tl-overhang) + (100% - var(--tl-overhang) * 2) * var(--tl-progress, 0));
+    background: linear-gradient(90deg, var(--accent-orange-bright), var(--accent-orange));
+    opacity: 0;
+    transition: width 0.9s var(--tl-ease), opacity 0.4s ease;
+  }
+
+  .tl.is-visible .tl-line-fill {
+    opacity: 1;
+    transition-delay: 0s, 0.5s;
+  }
+
+  /* --- Year labels -------------------------------------------------------
+     Each label (and each milestone, below) is a zero-width anchor at its
+     year, with its content centred across it. That keeps `transform` free
+     for the animations instead of spending it on translateX(-50%). */
+  .tl-years {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(var(--tl-line-y) + var(--tl-dot) / 2 + 0.3rem);
+    height: 1rem;
+  }
+
+  .tl-year {
+    position: absolute;
+    left: calc(var(--f) * 100%);
+    top: 0;
+    width: 0;
+    display: flex;
+    justify-content: center;
+    white-space: nowrap;
+    font-size: 0.66rem;
+    font-weight: 700;
+    line-height: 1rem;
+    letter-spacing: 0.02em;
+    font-variant-numeric: tabular-nums;
+    color: var(--text-faint);
+    transition: color 0.3s ease, transform 0.35s var(--tl-ease);
+  }
+
+  .tl-year.is-milestone,
+  .tl-year.is-now {
+    color: var(--text-main);
+  }
+
+  /* Kept small here: at 1024px the years are only ~31px apart, and a larger
+     selected label runs into its neighbours. */
+  .tl-year.is-active {
+    color: var(--accent-orange-deep);
+    transform: scale(1.1);
+  }
+
+  /* --- Milestones -------------------------------------------------------- */
+  .tl-items {
+    position: absolute;
+    inset: 0;
+  }
+
+  .tl-item {
+    position: absolute;
+    left: calc(var(--f) * 100%);
+    width: 0;
+    display: flex;
+    justify-content: center;
+    z-index: 1;
+  }
+
+  .tl-item.is-active {
+    z-index: 2;
+  }
+
+  /* Bottom edge (up) or top edge (down) lands half a dot past the line, which
+     puts the dot's centre exactly on it. */
+  .tl-item.is-up {
+    bottom: calc(100% - var(--tl-line-y) - var(--tl-dot) / 2);
+  }
+
+  .tl-item.is-down {
+    top: calc(var(--tl-line-y) - var(--tl-dot) / 2);
+  }
+
+  /* The button's own box would cover the neighbouring year's dot, so only its
+     visible parts take the pointer. */
+  .tl-marker {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: none;
+    pointer-events: none;
+  }
+
+  .tl-item.is-down .tl-marker {
+    flex-direction: column-reverse;
+  }
+
+  .tl-chip,
+  .tl-stem,
+  .tl-dot {
+    pointer-events: auto;
+    cursor: pointer;
+  }
+
+  .tl-chip {
+    transition: transform 0.35s var(--tl-ease), border-color 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  /* Milestones the progress line has not reached yet are held back in grey. */
+  .tl-chip img {
+    transition: filter 0.5s ease, opacity 0.5s ease;
+  }
+
+  .tl-item:not(.is-reached) .tl-chip img {
+    filter: grayscale(1);
+    opacity: 0.55;
+  }
+
+  .tl-item:not(.is-reached) .tl-marker:hover .tl-chip img {
+    filter: none;
+    opacity: 1;
+  }
+
+  .tl-item.is-up .tl-marker:hover .tl-chip {
+    transform: translate3d(0, -3px, 0);
+    border-color: var(--accent-orange-bright);
+    box-shadow: var(--shadow-card);
+  }
+
+  .tl-item.is-down .tl-marker:hover .tl-chip {
+    transform: translate3d(0, 3px, 0);
+    border-color: var(--accent-orange-bright);
+    box-shadow: var(--shadow-card);
+  }
+
+  .tl-item.is-active .tl-marker .tl-chip,
+  .tl-item.is-active .tl-marker:hover .tl-chip {
+    transform: scale(1.08);
+    border-color: var(--accent-orange);
+    box-shadow: 0 0 0 3px rgba(217, 101, 59, 0.16), var(--shadow-card);
+  }
+
+  .tl-stem {
+    width: 2px;
+    height: var(--tl-stem-up);
+    background: var(--tl-idle);
+    transform-origin: bottom center;
+    transition: background-color 0.4s ease;
+  }
+
+  /* The down stems start below the year label rather than cutting through it. */
+  .tl-item.is-down .tl-stem {
+    height: var(--tl-stem-down);
+    margin-top: var(--tl-label-h);
+    transform-origin: top center;
+  }
+
+  .tl-dot {
+    position: relative;
+    width: var(--tl-dot);
+    height: var(--tl-dot);
+    border-radius: 50%;
+    background: var(--tl-idle);
+    box-shadow: 0 0 0 4px var(--bg-card);
+    transition: background-color 0.4s ease, transform 0.35s var(--tl-spring);
+  }
+
+  .tl-item.is-reached .tl-stem,
+  .tl-item.is-reached .tl-dot {
+    background: var(--accent-orange);
+  }
+
+  .tl-item.is-active .tl-dot {
+    transform: scale(1.3);
+  }
+
+  /* A ring keeps pulsing out of the selected dot. */
+  .tl-item.is-active .tl-dot::after {
+    content: '';
+    position: absolute;
+    inset: -5px;
+    border-radius: 50%;
+    border: 2px solid var(--accent-orange);
+    animation: tl-ring 1.8s ease-out infinite;
+  }
+
+  /* --- "Today", at the far end of the axis -------------------------------- */
+  .tl-end {
+    position: absolute;
+    left: 100%;
+    top: var(--tl-line-y);
+    width: 0;
+    height: 0;
+    display: flex;
+    justify-content: center;
+  }
+
+  .tl-end-dot {
+    position: absolute;
+    top: -9px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--bg-ink);
+    box-shadow: 0 0 0 4px var(--bg-card);
+  }
+
+  .tl-end-dot::after {
+    content: '';
+    position: absolute;
+    inset: -5px;
+    border-radius: 50%;
+    border: 2px solid var(--bg-ink);
+    animation: tl-ring 2.6s ease-out infinite;
+  }
+
+  .tl-end-label {
+    position: absolute;
+    bottom: 1.1rem;
+    font-size: 0.62rem;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: var(--text-muted);
+  }
+
+  /* --- Arrival ------------------------------------------------------------
+     Hidden until the timeline scrolls into view, then each piece plays once.
+     `backwards` holds the first frame through the delay and then lets go, so
+     the hover and selected-state transforms above work afterwards. */
+  .tl:not(.is-visible) .tl-year,
+  .tl:not(.is-visible) .tl-chip,
+  .tl:not(.is-visible) .tl-stem,
+  .tl:not(.is-visible) .tl-dot,
+  .tl:not(.is-visible) .tl-end {
+    opacity: 0;
+  }
+
+  .tl.is-visible .tl-year {
+    animation: tl-fade-up 0.5s var(--tl-ease) backwards;
+    animation-delay: calc(var(--f) * var(--tl-draw) + 100ms);
+  }
+
+  .tl.is-visible .tl-dot {
+    animation: tl-pop 0.5s var(--tl-spring) backwards;
+    animation-delay: calc(var(--f) * var(--tl-draw) + 180ms);
+  }
+
+  .tl.is-visible .tl-stem {
+    animation: tl-grow 0.35s ease-out backwards;
+    animation-delay: calc(var(--f) * var(--tl-draw) + 360ms);
+  }
+
+  .tl.is-visible .tl-item.is-up .tl-chip {
+    animation: tl-rise 0.6s var(--tl-ease) backwards;
+    animation-delay: calc(var(--f) * var(--tl-draw) + 520ms);
+  }
+
+  .tl.is-visible .tl-item.is-down .tl-chip {
+    animation: tl-drop 0.6s var(--tl-ease) backwards;
+    animation-delay: calc(var(--f) * var(--tl-draw) + 520ms);
+  }
+
+  .tl.is-visible .tl-end {
+    animation: tl-pop 0.6s var(--tl-spring) backwards;
+    animation-delay: calc(var(--tl-draw) + 100ms);
+  }
+
+  /* --- Detail card ------------------------------------------------------- */
+  .tl-panel {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.1rem;
+    margin-top: 2.25rem;
+  }
+
+  .tl-panel,
+  .tl-count {
+    transition: opacity 0.7s var(--tl-ease) 0.5s, transform 0.7s var(--tl-ease) 0.5s;
+  }
+
+  .tl:not(.is-visible) .tl-panel,
+  .tl:not(.is-visible) .tl-count {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+
+  .tl-card {
+    position: relative;
+    flex: 0 1 46rem;
+    min-width: 0;
+    overflow: hidden;
+    background: var(--bg-primary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-card);
+  }
+
+  .tl-card::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    background: var(--grad-orange);
+  }
+
+  /* Re-mounted for each milestone (it is keyed), which replays this. */
+  .tl-card-inner {
+    display: grid;
+    grid-template-columns: auto auto minmax(0, 1fr);
+    align-items: center;
+    gap: 1.75rem;
+    padding: 1.5rem 2rem 1.5rem 2.25rem;
+    animation: tl-card-in 0.5s var(--tl-ease);
+  }
+
+  .tl-card-year {
+    min-width: 6.4rem;
+    font-family: var(--font-display);
+    font-size: 3.75rem;
+    line-height: 1;
+    letter-spacing: 0.03em;
+    font-variant-numeric: tabular-nums;
+    color: var(--accent-orange);
+  }
+
+  .tl-card-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 10.5rem;
+    height: 5rem;
+    padding: 0.7rem 0.9rem;
+    background: #ffffff;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+  }
+
+  .tl-card-text h3 {
+    font-size: 1.2rem;
+    margin-bottom: 0.3rem;
+  }
+
+  .tl-card-text p {
+    font-size: 0.95rem;
+    line-height: 1.55;
+  }
+
+  .tl-nav {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    border: 1px solid var(--border-strong);
+    background: #ffffff;
+    color: var(--text-main);
+    cursor: pointer;
+    transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease, transform 0.25s var(--tl-ease);
+  }
+
+  .tl-nav:hover {
+    background: var(--accent-orange);
+    border-color: var(--accent-orange);
+    color: #ffffff;
+    transform: scale(1.08);
+  }
+
+  .tl-nav:focus-visible {
+    outline: 2px solid var(--accent-orange);
+    outline-offset: 3px;
+  }
+
+  .tl-count {
+    margin-top: 0.9rem;
+    text-align: center;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    font-variant-numeric: tabular-nums;
+    color: var(--text-faint);
+  }
+}
+
+/* More room per year on wide screens, so the logos can be larger. */
+@media (min-width: 1280px) {
+  .tl {
+    --tl-chip-w: 6.5rem;
+    --tl-chip-h: 3.75rem;
+  }
+
+  .tl-year {
+    font-size: 0.72rem;
+  }
+
+  .tl-year.is-active {
+    transform: scale(1.22);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   4. Keyframes
+   Only a `from`: each one eases into whatever the element's own styles say,
+   so a selected chip arrives already at its larger size.
+   -------------------------------------------------------------------------- */
+@keyframes tl-fade-up {
+  from { opacity: 0; transform: translate3d(0, 6px, 0); }
+}
+
+@keyframes tl-pop {
+  from { opacity: 0; transform: scale(0); }
+}
+
+@keyframes tl-grow {
+  from { opacity: 0; transform: scaleY(0); }
+}
+
+@keyframes tl-rise {
+  from { opacity: 0; transform: translate3d(0, 14px, 0) scale(0.9); }
+}
+
+@keyframes tl-drop {
+  from { opacity: 0; transform: translate3d(0, -14px, 0) scale(0.9); }
+}
+
+@keyframes tl-card-in {
+  from { opacity: 0; transform: translate3d(0, 10px, 0); }
+}
+
+@keyframes tl-ring {
+  from { opacity: 0.85; transform: scale(0.7); }
+  to   { opacity: 0;    transform: scale(2); }
+}
+
+/* --------------------------------------------------------------------------
+   5. Reduced motion
+   Everything still appears when it scrolls into view, just without moving.
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .tl *,
+  .tl *::before,
+  .tl *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Certificate / award photo on a milestone (CompanyTimeline.jsx). */
+.tl-card-cert {
+  margin: 0;
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+}
+.tl-card-cert img {
+  width: 96px;
+  height: 96px;
+  object-fit: contain;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 4px;
+}
+.tl-card-cert figcaption {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #64748b;
+  max-width: 130px;
+  text-align: center;
+  line-height: 1.3;
+}
+.tl-cert-thumb {
+  display: block;
+  width: 84px;
+  height: 84px;
+  object-fit: contain;
+  margin-top: 0.6rem;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 3px;
+}
+@media (min-width: 1024px) {
+  .tl-card-inner:has(.tl-card-cert) {
+    grid-template-columns: auto auto minmax(0, 1fr) auto;
+  }
+}
+
+/* Second row of chips for crowded years (LAYOUT in CompanyTimeline.jsx):
+   the stem runs on past the first row. */
+@media (min-width: 1024px) {
+  .tl-item.is-up.is-far .tl-stem {
+    height: calc(var(--tl-stem-up) + var(--tl-far-up, 0rem));
+  }
+  .tl-item.is-down.is-far .tl-stem {
+    height: calc(var(--tl-stem-down) + var(--tl-far-down, 0rem));
+  }
+}

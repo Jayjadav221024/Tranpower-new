@@ -1,0 +1,321 @@
+/* About Page Styling */
+.about-hero {
+  position: relative;
+  min-height: 50vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 100px 20px;
+  background: linear-gradient(rgba(10, 14, 21, 0.75), rgba(10, 14, 21, 0.75)), 
+              url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1600&q=80');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  color: #ffffff;
+  margin-top: 72px;
+}
+
+.about-hero-content {
+  max-width: 850px;
+  margin: 0 auto;
+}
+
+.about-hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+  color: #ffffff;
+}
+
+.about-hero p {
+  font-size: clamp(0.95rem, 1.2vw, 1.15rem);
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.85);
+  font-weight: 500;
+}
+
+/* Leadership section */
+.leadership-section {
+  padding: 80px 0;
+  background: var(--bg-primary);
+}
+
+.leadership-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 3rem;
+  margin-top: 3rem;
+}
+
+/* Tablets: two across. With an odd number of leaders the last card would sit
+   alone at the left of its row, so it is centred under the pair instead. */
+@media (min-width: 768px) {
+  .leadership-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+  }
+
+  .leadership-card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc(50% - 1rem);   /* one column: half the row, less half the gap */
+  }
+}
+
+/* Desktop: all three leaders on one line. */
+@media (min-width: 1024px) {
+  .leadership-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .leadership-card:last-child:nth-child(odd) {
+    grid-column: auto;
+    justify-self: stretch;
+    width: auto;
+  }
+}
+
+.leadership-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 3rem 2.5rem;
+  box-shadow: var(--shadow-lift);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1.5rem;
+  transition: transform 0.3s ease;
+}
+
+.leadership-card:hover {
+  transform: translateY(-4px);
+}
+
+/* Three cards share the row from here up, so each gives back some padding to
+   keep the messages at a readable line length. */
+@media (min-width: 1024px) {
+  .leadership-card {
+    padding: 2.75rem 1.75rem;
+  }
+}
+
+.leader-photo {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid var(--accent-orange-tint);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.leader-info h3 {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--text-main);
+  margin-bottom: 0.25rem;
+}
+
+.leader-info .role {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--accent-orange);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.leader-quote {
+  font-style: italic;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+/* Timeline section. The timeline itself is components/site/CompanyTimeline.jsx,
+   styled in styles/timeline.css. */
+.timeline-section {
+  padding: 80px 0;
+  background: var(--bg-card);
+}
+
+/* Achievements Section */
+.achievements-section {
+  padding: 80px 0;
+  background: var(--bg-primary);
+  text-align: center;
+}
+
+.achievements-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+  margin-top: 3.5rem;
+}
+
+@media (min-width: 768px) {
+  .achievements-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3rem;
+  }
+}
+
+.achievement-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 2.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  box-shadow: var(--shadow-lift);
+}
+
+.achievement-icon {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  background: var(--accent-orange-tint);
+  color: var(--accent-orange-deep);
+  display: grid;
+  place-items: center;
+  font-size: 2rem;
+}
+
+.achievement-card h3 {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--text-main);
+}
+
+.achievement-card p {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+/* Brands Section */
+.brands-section {
+  padding: 80px 0;
+  background: var(--bg-card);
+  text-align: center;
+}
+
+.brands-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2rem;
+  margin-top: 3rem;
+}
+
+@media (min-width: 768px) {
+  .brands-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.brand-card {
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 900;
+  color: var(--text-muted);
+  letter-spacing: 0.05em;
+  transition: all 0.3s ease;
+}
+
+.brand-card:hover {
+  background: var(--accent-orange-tint);
+  color: var(--accent-orange-deep);
+  border-color: rgba(217, 101, 59, 0.2);
+}
+
+/* Testimonial */
+.testimonial-section {
+  padding: 80px 0;
+  background: var(--bg-primary);
+  text-align: center;
+}
+
+.testimonial-container {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.quote-bubble {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 3rem;
+  box-shadow: var(--shadow-lift);
+  position: relative;
+}
+
+.quote-bubble p {
+  font-size: 1.1rem;
+  line-height: 1.7;
+  color: var(--text-main);
+  font-style: italic;
+  margin-bottom: 1.5rem;
+}
+
+.quote-author {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--accent-orange);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* ── Leader cards: one fixed format ─────────────────────────────────────────
+   Photo, then name, then role, then message — each in the same place on every
+   card, whatever the length of the message. Photos are larger. */
+.leadership-card {
+  justify-content: flex-start;
+  gap: 1.25rem;
+}
+.leadership-card .leader-photo {
+  width: 200px;
+  height: 200px;
+  flex-shrink: 0;
+  border-width: 5px;
+  object-position: center top;
+}
+.leadership-card .leader-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 4.6rem;               /* name + role line up across cards */
+}
+.leadership-card .leader-info h3 { margin: 0; }
+.leadership-card .leader-info .role {
+  display: inline-block;
+  padding: 0.3rem 0.85rem;
+  border-radius: 999px;
+  background: var(--accent-orange-tint);
+}
+.leadership-card .leader-quote {
+  margin: 0;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border-color);
+  width: 100%;
+}
+@media (max-width: 767px) {
+  .leadership-card .leader-photo { width: 170px; height: 170px; }
+}
+
+/* No mid-word hyphenation in the leaders' messages ("ex-cellence"). */
+.leadership-card .leader-quote { hyphens: manual; -webkit-hyphens: manual; }

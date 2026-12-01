@@ -1,0 +1,608 @@
+/* ==========================================================================
+   Home page trust sections — Authorized Brands, Reputed Clients, Testimonials
+   ========================================================================== */
+
+/* ── Logo strips (brands + clients share the chip treatment) ────────────── */
+.brands-strip-section {
+  background: var(--bg-secondary);
+}
+
+.brands-strip,
+.clients-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.8rem;
+  align-items: stretch;
+}
+
+.brand-chip,
+.client-chip {
+  display: grid;
+  place-items: center;
+  min-height: 90px;
+  padding: 0.9rem 1.25rem;
+  background: #ffffff;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  transition: var(--transition-fast);
+}
+
+@media (min-width: 768px) {
+
+  .brands-strip,
+  .clients-grid {
+    grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr));
+    gap: 1.25rem;
+  }
+
+    .brand-chip {
+      min-height: 115px;
+      padding: 1.25rem 1.75rem;
+    }
+
+    .client-chip {
+      min-height: 105px;
+      padding: 1rem 1.35rem;
+    }
+  }
+
+  .brand-chip:hover,
+  .client-chip:hover {
+    transform: translateY(-3px);
+    border-color: var(--border-active);
+    box-shadow: var(--shadow-lift);
+  }
+
+  /* Logos are mixed-format artwork on white, so they are contained rather than
+   stretched — object-fit keeps every mark at its own aspect ratio. */
+  .brand-chip img {
+    width: 100%;
+    max-width: 160px;
+    height: 68px;
+    max-height: 68px;
+    object-fit: contain;
+    transition: transform var(--transition-fast);
+  }
+
+  .brand-chip:hover img {
+    transform: scale(1.04);
+  }
+
+  .client-chip img {
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    max-height: 68px;
+    object-fit: contain;
+    transition: transform var(--transition-fast);
+  }
+
+  .client-chip:hover img {
+    transform: scale(1.04);
+  }
+
+  /* ── Clients Autoscrolling Marquee ── */
+  .clients-marquee-container {
+    display: flex;
+    overflow: hidden;
+    width: 100%;
+    position: relative;
+    padding: 1.5rem 0;
+    /* Add smooth fade masks on left and right edges */
+    mask-image: linear-gradient(to right, transparent, white 15%, white 85%, transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, white 15%, white 85%, transparent);
+    gap: 1.5rem;
+  }
+
+  .clients-marquee-track {
+    display: flex;
+    flex-shrink: 0;
+    gap: 1.5rem;
+    min-width: 100%;
+    justify-content: space-around;
+    animation: scroll-marquee 40s linear infinite;
+  }
+
+  .clients-marquee-container:hover .clients-marquee-track {
+    animation-play-state: paused;
+  }
+
+  .clients-marquee-track .client-chip {
+    flex-shrink: 0;
+    width: 230px;
+    min-height: 100px;
+    height: 100px;
+    padding: 0.85rem 1.25rem;
+  }
+
+  @keyframes scroll-marquee {
+    0% {
+      transform: translateX(0);
+    }
+
+    100% {
+      transform: translateX(calc(-100% - 1.5rem));
+    }
+  }
+
+  /* ── Testimonials ───────────────────────────────────────────────────────── */
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+    gap: 1.5rem;
+  }
+
+  /* A single quote would stretch the full row width and read poorly, so it is
+   centred at a comfortable measure instead. */
+  .testimonials-grid.count-1 {
+    grid-template-columns: minmax(0, 720px);
+    justify-content: center;
+  }
+
+  .testimonial-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+    padding: 2rem 1.75rem 1.6rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-card);
+    transition: var(--transition-normal);
+  }
+
+  .testimonial-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--border-active);
+    box-shadow: var(--shadow-lift);
+  }
+
+  .testimonial-mark {
+    position: absolute;
+    top: 0.35rem;
+    left: 1.4rem;
+    font-family: var(--font-display);
+    font-size: 3.6rem;
+    line-height: 1;
+    color: var(--accent-orange);
+    opacity: 0.22;
+    pointer-events: none;
+  }
+
+  .testimonial-card blockquote {
+    position: relative;
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: var(--text-muted);
+  }
+
+  .testimonial-card figcaption {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin-top: auto;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border-color);
+  }
+
+  .testimonial-avatar {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: var(--grad-orange);
+    color: #ffffff;
+    font-size: 0.85rem;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+  }
+
+  .testimonial-who {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.3;
+  }
+
+  .testimonial-who strong {
+    font-size: 0.92rem;
+    color: var(--text-main);
+  }
+
+  .testimonial-who span {
+    font-size: 0.8rem;
+    color: var(--text-faint);
+  }
+
+
+  /* ── Brochure Download Section ────────────────────────────────────────────── */
+  .brochure-section {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    color: #ffffff;
+    padding: 5rem 0;
+  }
+
+  .brochure-section h2 {
+    color: #ffffff;
+  }
+
+  .brochure-section .subtitle {
+    color: var(--text-faint, #94a3b8);
+    font-size: 1.05rem;
+    margin-bottom: 2rem;
+    line-height: 1.6;
+  }
+
+  .brochure-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 3rem;
+    align-items: center;
+  }
+
+  .brochure-preview-box {
+    display: flex;
+    gap: 1.5rem;
+    align-items: flex-start;
+    flex-direction: column;
+    margin-top: 2rem;
+    background: rgba(255, 255, 255, 0.03);
+    padding: 2.25rem 1.5rem;
+    border-radius: var(--radius-lg, 12px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(10px);
+  }
+
+  /* 3D Book Mockup */
+  .brochure-mockup-book {
+    position: relative;
+    width: 160px;
+    height: 224px;
+    border-radius: 4px 8px 8px 4px;
+    background: var(--accent-orange, #d9653b);
+    box-shadow:
+      -5px 5px 0px -2px #0f172a,
+      -10px 10px 20px -5px rgba(0, 0, 0, 0.5),
+      0 0 40px rgba(255, 107, 0, 0.1) inset;
+    display: flex;
+    perspective: 1000px;
+    flex-shrink: 0;
+    transition: transform 0.4s ease;
+  }
+
+  .brochure-mockup-book:hover {
+    transform: translateY(-5px) rotateY(-5deg);
+  }
+
+  .book-spine {
+    width: 10px;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.25);
+    border-radius: 4px 0 0 4px;
+    border-right: 1px solid rgba(255, 255, 255, 0.15);
+  }
+
+  /* The text stacks from the top and the bottom strip is kept empty for the
+   download badge: the cover's lines run its full width, so the badge cannot
+   share a row with any of them. */
+  .book-cover {
+    flex: 1;
+    padding: 1.25rem 1rem 3.5rem;
+    /* bottom = badge (32px) + its 1rem inset + a gap */
+    display: flex;
+    flex-direction: column;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(0, 0, 0, 0.1) 100%);
+    position: relative;
+  }
+
+  .book-logo {
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    color: rgba(255, 255, 255, 0.9);
+  }
+
+  .book-title {
+    font-size: 1.1rem;
+    font-weight: 900;
+    line-height: 1.2;
+    letter-spacing: 0.02em;
+    color: #ffffff;
+    margin: 1.5rem 0 0.5rem;
+  }
+
+  .book-subtitle {
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1.4;
+    color: rgba(255, 255, 255, 0.7);
+    text-transform: uppercase;
+  }
+
+  .download-indicator-icon {
+    position: absolute;
+    right: 1rem;
+    bottom: 1rem;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #ffffff;
+    color: #0f172a;
+    display: grid;
+    place-items: center;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+  }
+
+  /* Highlights List */
+  .brochure-highlights h4 {
+    font-size: 1rem;
+    margin-bottom: 0.85rem;
+    color: #ffffff;
+  }
+
+  .brochure-highlights ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .brochure-highlights li {
+    display: flex;
+    gap: 0.75rem;
+    font-size: 0.9rem;
+    color: #cbd5e1;
+    align-items: flex-start;
+  }
+
+  .brochure-highlights .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent-orange, #d9653b);
+    margin-top: 0.45rem;
+    flex-shrink: 0;
+  }
+
+  /* Form Card */
+  .brochure-form-card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius-lg, 12px);
+    padding: 1.5rem;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(10px);
+  }
+
+  .brochure-form-card h3 {
+    font-size: 1.4rem;
+    margin-bottom: 0.5rem;
+    color: #ffffff;
+  }
+
+  .brochure-form-card p {
+    font-size: 0.85rem;
+    color: #94a3b8;
+    margin-bottom: 1.5rem;
+    line-height: 1.5;
+  }
+
+  .brochure-form-card .form-group {
+    margin-bottom: 1.25rem;
+  }
+
+  .brochure-form-card label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-bottom: 0.4rem;
+    color: #cbd5e1;
+  }
+
+  .brochure-form-card .form-control {
+    background: rgba(15, 23, 42, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: #ffffff;
+    padding: 0.75rem 1rem;
+    border-radius: var(--radius-md, 6px);
+    width: 100%;
+    font-size: 0.9rem;
+    transition: all 0.2s ease;
+  }
+
+  .brochure-form-card .form-control:focus {
+    border-color: var(--accent-orange, #d9653b);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(217, 101, 59, 0.25);
+    background: rgba(15, 23, 42, 0.9);
+  }
+
+  .brochure-form-card .feedback-error {
+    color: #f87171;
+    font-size: 0.85rem;
+    margin-bottom: 1rem;
+    padding: 0.5rem;
+    background: rgba(248, 113, 113, 0.1);
+    border-radius: 4px;
+  }
+
+  .brochure-form-card .feedback-success {
+    color: #4ade80;
+    font-size: 0.85rem;
+    margin-bottom: 1rem;
+    padding: 0.75rem;
+    background: rgba(74, 222, 128, 0.1);
+    border-radius: 4px;
+    line-height: 1.4;
+  }
+
+  .brochure-form-card .submit-btn {
+    width: 100%;
+    padding: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    margin-top: 0.5rem;
+  }
+
+  /* Responsive Overrides */
+  @media (min-width: 768px) {
+    .brochure-grid {
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 4rem;
+    }
+
+    .brochure-preview-box {
+      flex-direction: row;
+      align-items: center;
+      gap: 2.5rem;
+      padding: 2rem;
+    }
+
+    .brochure-mockup-book {
+      margin: 0;
+    }
+
+    .brochure-form-card {
+      padding: 2.5rem;
+    }
+  }
+
+  /* ── Mobile pass ──────────────────────────────────────────────────────────
+   These belong here rather than in global.css: this file is pulled in by a
+   route chunk, so it is injected after global.css and would win the source
+   order tie on any selector the two share. */
+  @media (max-width: 1023px) {
+    .brochure-section {
+      padding: 3.25rem 0;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .brochure-section {
+      padding: 2.5rem 0;
+    }
+
+    .brochure-section .subtitle {
+      font-size: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .brochure-grid {
+      gap: 2rem;
+    }
+
+    .brochure-preview-box {
+      margin-top: 1.25rem;
+      padding: 1.5rem 1.1rem;
+      align-items: center;
+    }
+
+    .brochure-mockup-book {
+      margin-inline: auto;
+    }
+
+    .brochure-form-card {
+      padding: 1.25rem;
+    }
+
+    .brochure-form-card .form-group {
+      margin-bottom: 1rem;
+    }
+
+    .testimonials-grid {
+      gap: 1.1rem;
+    }
+
+    .testimonial-card {
+      padding: 1.5rem 1.25rem 1.25rem;
+    }
+
+    .testimonial-card blockquote {
+      font-size: 0.92rem;
+      line-height: 1.65;
+    }
+
+    .testimonial-mark {
+      font-size: 2.8rem;
+      left: 1rem;
+    }
+
+    .brands-strip,
+    .clients-grid {
+      gap: 0.6rem;
+    }
+  }
+/* ── Authorized Brands layout ───────────────────────────────────────────────
+   Seven logos in an auto-fit grid wrapped as 5 + 2, with the last row
+   hanging off the left. Rows are centred instead: two per row on a phone,
+   four per row from tablet up (4 + 3). */
+.brands-strip {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.brands-strip .brand-chip {
+  flex: 0 0 calc((100% - 0.6rem) / 2);
+  box-sizing: border-box;
+}
+@media (min-width: 768px) {
+  .brands-strip .brand-chip {
+    flex-basis: calc((100% - 3 * 1.25rem) / 4);
+  }
+}
+
+/* Even out the marks: ABB's solid letters read much larger than the thin
+   wordmarks at the same height. */
+.brand-chip img[src*="brand_abb"] { max-height: 46px; }
+.brand-chip img[src*="brand_crompton_consumer"] { max-width: 150px; }
+
+/* Named list under an achievement (ACHIEVEMENTS[].list), e.g. Our Valued
+   Customers. Used on the home page and the About page. */
+.achv-bullets {
+  list-style: none;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  text-align: left;
+}
+.achv-bullets li {
+  position: relative;
+  padding-left: 1.1rem;
+  font-weight: 600;
+  color: var(--text-main);
+  font-size: 0.92rem;
+}
+.achv-bullets li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent-orange);
+}
+/* The home page's Achievements section is dark. */
+.achv-card .achv-bullets li { color: var(--text-on-dark); }
+
+/* Testimonials globe (components/ui/quote-orbit.tsx via Testimonials.jsx).
+   Sits inside .container, so it is as wide as the navbar, and sets its own
+   height from its content (autoHeight). The bordered panel is drawn here. */
+.testimonials-orbit-section {
+  background: #ffffff;
+  padding: clamp(2.5rem, 6vw, 4.5rem) 0;
+}
+.testimonials-orbit {
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}

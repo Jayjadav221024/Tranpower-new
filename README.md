@@ -41,6 +41,7 @@ src/
   components/
     common/ScrollToTop.jsx  Scroll reset / hash scrolling on navigation
     common/SiteEffects.jsx  Scroll reveal, count-ups, scroll progress bar
+    common/SmoothScroll.jsx Eased mouse-wheel scrolling (Lenis)
     site/                   SiteHeader · SiteFooter · HeroCarousel ·
                             ProductCatalog · LoadCalculator ·
                             ComparisonTable · Applications · RfqForm ·
@@ -89,6 +90,14 @@ src/
   `home-motion.css` turns those into the tilt, the spotlight and the parallax.
   Touch devices get the looping motion only. To tone any of it down, each
   effect is one commented block in `home-motion.css` and can be deleted whole.
+- **Smooth scrolling** — `SmoothScroll.jsx`, mounted by `PublicLayout`, eases
+  mouse-wheel scrolling with [Lenis](https://github.com/darkroomengineering/lenis).
+  It moves the real page scroll, so everything keyed to scroll position works
+  as before. Only the wheel is taken over: touchscreens, visitors who ask for
+  reduced motion, open overlays and the admin panel keep the browser's own
+  scrolling, and so do the keyboard, the scrollbar and `#anchor` jumps. `GLIDE`
+  at the top of the file sets how long the glide lasts; removing the one
+  `<SmoothScroll />` line switches it off.
 - **Post content** is rendered with `dangerouslySetInnerHTML`. It comes from the
   admin editor only — see the trust note in the backend README.
 - Styles are plain CSS, imported per route. The admin CSS loads only when an
