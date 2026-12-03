@@ -887,10 +887,6 @@ html.app-ready .hero-bottom-bar       { animation: fxRise 0.8s cubic-bezier(0.16
   color: var(--text-on-dark-muted);
 }
 
-.achv-section .badge-tag {
-  color: #f3b093;
-}
-
 .achv-layout {
   display: grid;
   grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
@@ -1323,7 +1319,7 @@ html.app-ready .hero-bottom-bar       { animation: fxRise 0.8s cubic-bezier(0.16
    ========================================================================== */
 .hero-inline-stats {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   /* Both rows the same height, even when only one label wraps. */
   grid-auto-rows: 1fr;
   gap: 0.75rem;
@@ -1380,10 +1376,10 @@ html.app-ready .hero-bottom-bar       { animation: fxRise 0.8s cubic-bezier(0.16
 }
 
 /* Four across once the hero is two columns; the numeral scales with the
-   column so "10000+" still fits its tile at 1024px. */
+   column so "3000+" still fits its tile at 1024px. */
 @media (min-width: 1024px) {
   .hero-inline-stats {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .hero-inline-stats strong {

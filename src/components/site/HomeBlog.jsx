@@ -47,8 +47,7 @@ export default function HomeBlog() {
       <div className="container">
         <div className="section-header-row">
           <div>
-            <div className="badge-tag">Technical Insights</div>
-            <h2 className="section-title" style={{ marginTop: '0.75rem' }}>Engineering Blog & Guides</h2>
+            <h2 className="section-title">Engineering Blog & Guides</h2>
           </div>
           <Link to="/blog" className="btn btn-secondary view-all-btn">
             View All Articles

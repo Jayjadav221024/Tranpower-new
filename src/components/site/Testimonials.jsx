@@ -30,7 +30,7 @@ export default function Testimonials() {
       <div className="container">
       <QuoteOrbit
         voices={VOICES}
-        eyebrow="TESTIMONIALS"
+        eyebrow=""
         title="Our Happy Customers"
         subtitle="What plant engineers and procurement teams say about working with Transpower."
         interval={8000}

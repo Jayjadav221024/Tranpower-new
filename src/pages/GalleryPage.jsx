@@ -120,7 +120,6 @@ export default function GalleryPage() {
       <section className="section gallery-hero">
         <div className="container">
           <div className="section-header">
-            <div className="badge-tag">Inside Transpower</div>
             <h2 data-edit-page="gallerypage" data-edit-key="galleryTitle">
               Company <span className="text-orange">Gallery</span>
             </h2>

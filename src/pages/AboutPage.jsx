@@ -6,7 +6,6 @@ import Testimonials from '../components/site/Testimonials';
 import SEOKeywordsBlock from '../components/common/SEOKeywordsBlock';
 import CompanyTimeline from '../components/site/CompanyTimeline';
 import AwardPhotos from '../components/site/AwardPhotos';
-import ComparisonTable from '../components/site/ComparisonTable';
 import { Link } from 'react-router-dom';
 import '../styles/about.css';
 import '../styles/home-sections.css';
@@ -19,7 +18,7 @@ const DEFAULT_ABOUT = {
   groupCompanies: [
     { name: 'APIDEL', desc: 'Value Delivered', logo: '/assets/images/logo_apidel.jpg' },
     { name: 'SHREE RAJ', desc: 'Transpower Group of Companies', logo: '/assets/images/logo_shree_raj.jpg' },
-    { name: 'TECHNO', desc: 'Techno Sales Agency', logo: '/assets/images/logo_techno.jpg' },
+    { name: 'TECHNO', desc: 'Techno Sales', logo: '/assets/images/logo_techno.jpg' },
     { name: 'YASH', desc: 'Yash High Voltage', logo: '/assets/images/logo_yash.png' },
     { name: 'KAIVAL', desc: 'Kaival Poultry Farm', logo: '/assets/images/logo_kaival_poultry.png' }
   ],
@@ -82,7 +81,6 @@ export default function AboutPage() {
       <section className="timeline-section">
         <div className="container">
           <div className="section-header text-center" style={{ marginBottom: '3rem' }}>
-            <div className="badge-tag">Milestones</div>
             <h2 className="section-title">Company Development Timeline</h2>
             <p>
               From 1996 to a group spanning electrical distribution, FRP composites,
@@ -96,15 +94,10 @@ export default function AboutPage() {
       </section>
 
 
-
-      {/* ── Comparison chart (FRP vs steel, from data/products.js) ── */}
-      <ComparisonTable />
-
       {/* ── Achievements Section ── */}
       <section className="achievements-section">
         <div className="container">
           <div className="section-header text-center" style={{ marginBottom: '4rem' }}>
-            <div className="badge-tag">Recognition</div>
             <h2 className="section-title">Our Achievements</h2>
           </div>
 
@@ -132,7 +125,6 @@ export default function AboutPage() {
       <section className="brands-section">
         <div className="container">
           <div className="section-header text-center" style={{ marginBottom: '3.5rem' }}>
-            <div className="badge-tag">Partner Ecosystem</div>
             <h2 className="section-title">Authorized Brands</h2>
           </div>
 

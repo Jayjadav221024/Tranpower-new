@@ -146,9 +146,6 @@ const STYLE = `
     align-items: center;
     text-align: center;
   }
-  .f108-text-col .badge-tag {
-    align-self: center;
-  }
 }
 @media (max-width: 767px) {
   .f108-section {
@@ -439,9 +436,6 @@ const Feature108 = ({
       <section className="f108-section" ref={sectionRef}>
         <div className="f108-grid">
           <div className="f108-header">
-            <div className="badge-tag">
-              {badge}
-            </div>
             <h2>{heading}</h2>
             <p>{description}</p>
           </div>
@@ -473,9 +467,6 @@ const Feature108 = ({
                 >
                   <div className="f108-content-grid">
                     <div className="f108-text-col">
-                      <div className="badge-tag" style={{ color: 'var(--text-muted)' }}>
-                        {tab.content.badge}
-                      </div>
                       <h3>{tab.content.title}</h3>
                       <p>{tab.content.description}</p>
                       {tab.content.buttonLink ? (

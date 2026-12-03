@@ -99,8 +99,7 @@ export default function OurTeamsPage() {
             <span style={{ color: '#475569' }}>/</span>
             <span style={{ color: '#f8fafc' }}>Our Teams</span>
           </nav>
-          <span className="badge-tag" style={{ color: '#ff7a29' }}>Corporate Structure</span>
-          <h1 style={{ fontSize: 'clamp(1.75rem, 6vw, 2.5rem)', fontWeight: 900, marginTop: '1rem', letterSpacing: '-0.02em', color: '#fff', textAlign: 'center', marginLeft: 'auto', marginRight: 'auto' }}>Our Teams & Leadership</h1>
+          <h1 style={{ fontSize: 'clamp(1.75rem, 6vw, 2.5rem)', fontWeight: 900, letterSpacing: '-0.02em', color: '#fff', textAlign: 'center', marginLeft: 'auto', marginRight: 'auto' }}>Our Teams & Leadership</h1>
           <p className="locations-hero-lead" style={{ maxWidth: '680px', margin: '1rem auto 0', color: '#94a3b8', fontSize: '1rem', lineHeight: 1.6, textAlign: 'center' }}>
             Meet the professional Board of Management directing divisions across electrical systems, motors, and composite materials.
           </p>
@@ -111,7 +110,6 @@ export default function OurTeamsPage() {
       <section style={{ padding: 'clamp(2.5rem, 7vw, 5rem) 0', background: '#f8fafc' }}>
         <div className="container">
           <div style={{ textAlign: 'center', marginBottom: 'clamp(2rem, 6vw, 4rem)' }}>
-            <span className="badge-tag" style={{ color: 'var(--accent-orange)' }}>Management Messages</span>
             <h2 style={{ fontSize: 'clamp(1.5rem, 5vw, 2rem)', fontWeight: '800', margin: '0.5rem 0' }}>Messages from Our Leaders</h2>
           </div>
 
@@ -146,7 +144,6 @@ export default function OurTeamsPage() {
       <section style={{ padding: 'clamp(2.5rem, 7vw, 5rem) 0', background: '#ffffff' }}>
         <div className="container" style={{ maxWidth: '1100px', margin: '0 auto' }}>
           <div style={{ textAlign: 'center', marginBottom: 'clamp(2rem, 6vw, 4rem)' }}>
-            <span className="badge-tag" style={{ color: 'var(--accent-orange)' }}>Our Divisions</span>
             <h2 style={{ fontSize: 'clamp(1.5rem, 5vw, 2rem)', fontWeight: '800', margin: '0.5rem 0' }}>Division Heads &amp; Teams</h2>
             <p style={{ color: '#64748b', fontSize: '0.96rem' }}>Each division head and the people who work with them.</p>
           </div>
@@ -178,7 +175,6 @@ export default function OurTeamsPage() {
       {/* Careers Section */}
       <section style={{ padding: 'clamp(2.5rem, 7vw, 5rem) 0', background: '#f8fafc', borderTop: '1px solid #e2e8f0' }}>
         <div className="container" style={{ maxWidth: '800px', margin: '0 auto', textAlign: 'center' }}>
-          <span className="badge-tag" style={{ color: 'var(--accent-orange)' }}>Join Us</span>
           <h2 style={{ fontSize: 'clamp(1.5rem, 5vw, 2rem)', fontWeight: '800', margin: '0.5rem 0' }}>Start Your Journey With Us</h2>
           <p style={{ color: '#475569', lineHeight: '1.7', marginBottom: '2rem' }}>
             We are always looking for passionate people to join our technical operations, sales teams, and corporate divisions. Send your CV with “Job application” in the subject line.

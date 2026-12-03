@@ -10,9 +10,9 @@ import { CITY_ICONS } from '../components/site/PopularCitiesStrip';
 import SEOKeywordsBlock from '../components/common/SEOKeywordsBlock';
 import { scrollToHash } from '../utils/scroll';
 
-const salesOffices = GROUP_OFFICES.filter((o) => o.isSalesOffice).length;
+const OFFICES = GROUP_OFFICES;
 const LOC_PARTS = [
-  { id: 'offices', num: '01', label: 'Our Offices', count: `${salesOffices} offices` },
+  { id: 'offices', num: '01', label: 'Our Offices', count: `${OFFICES.length} offices` },
   { id: 'where-we-supply', num: '02', label: 'Where We Supply', count: `${CITIES.length} cities` },
 ];
 
@@ -33,8 +33,8 @@ export default function LocationsPage() {
       '@context': 'https://schema.org',
       '@type': 'ItemList',
       name: `${SITE_NAME} Office Network`,
-      numberOfItems: GROUP_OFFICES.length,
-      itemListElement: GROUP_OFFICES.map((o, i) => ({
+      numberOfItems: OFFICES.length,
+      itemListElement: OFFICES.map((o, i) => ({
         '@type': 'ListItem',
         position: i + 1,
         name: o.name,
@@ -48,7 +48,7 @@ export default function LocationsPage() {
       <SEO
         title={title}
         description={description}
-        keywords="FRP gratings supplier Gujarat, industrial gear boxes Vadodara, switchgears Ankleshwar, Shreeraj Traders Ahmedabad, Techno Sales Agency Ankleshwar"
+        keywords="FRP gratings supplier Gujarat, industrial gear boxes Vadodara, switchgears Ankleshwar, Shreeraj Traders Ahmedabad, Techno Sales Ankleshwar"
         canonical="/locations"
         jsonLd={jsonLd}
       />
@@ -60,10 +60,6 @@ export default function LocationsPage() {
             <span aria-hidden="true">/</span>
             <span aria-current="page">Offices &amp; Supply Network</span>
           </nav>
-
-          <span className="badge-tag" style={{ marginBottom: '0.75rem' }}>
-            Our Distribution Network
-          </span>
 
           <h1>Our Offices &amp; Supply Network</h1>
 
@@ -92,20 +88,15 @@ export default function LocationsPage() {
       <section id="offices" className="section loc-part loc-part-offices">
         <div className="container">
           <header className="loc-part-head">
-            <div className="loc-part-eyebrow"><span>01</span><i aria-hidden="true" />Our Offices</div>
             <h2>Where to Find Us</h2>
             <p>Our head office in Vadodara and the group offices in Ankleshwar and Ahmedabad. Visit, call, or send an enquiry to any of them.</p>
           </header>
           <div className="office-grid">
-            {GROUP_OFFICES.map((office) => {
-              /* "Vadodara (Head Office)" -> title "Vadodara", company "Head Office" */
-              const m = office.name.match(/^(.*?)\s*\((.*)\)\s*$/);
-              const city = m ? m[1] : office.name;
-              const company = m ? m[2] : '';
-              const isHead = office.isSalesOffice && /head/i.test(office.name);
-              const kind = isHead ? 'Head Office' : office.isSalesOffice ? 'Group Office' : 'Support Office';
+            {OFFICES.map((office) => {
+              const isHead = Boolean(office.isHeadOffice);
+              const kind = isHead ? 'Head Office' : 'Group Office';
               return (
-                <article key={office.name} className={`office-card${office.award ? ' is-awarded' : ''}${isHead ? ' is-head' : ''}`}>
+                <article key={office.name} className={`office-card${isHead ? ' is-head' : ''}`}>
                   <div className="office-map">
                     <iframe
                       title={`Map of ${office.name}`}
@@ -117,19 +108,14 @@ export default function LocationsPage() {
                   </div>
 
                   <div className="office-body">
-                    <div className="office-tags">
-                      <span className={`office-kind${isHead ? ' is-head' : ''}`}>{kind}</span>
-                      {office.award && (
-                        <Link to="/about#achievements" className="office-award">
-                          <Trophy size={14} aria-hidden="true" /> {office.award}
-                        </Link>
-                      )}
-                    </div>
-
-                    <h3 className="office-city">{city}</h3>
-                    {company && company !== 'Head Office' && <p className="office-company">{company}</p>}
-                    {office.description.toLowerCase() !== kind.toLowerCase() && (
-                      <p className="office-desc">{office.description}</p>
+                    <h3 className="office-name">{office.name}</h3>
+                    <p className="office-desc">
+                      {office.description === kind ? kind : `${kind}, ${office.description}`}
+                    </p>
+                    {office.award && (
+                      <Link to="/about#achievements" className="office-award">
+                        <Trophy size={16} aria-hidden="true" /> {office.award}
+                      </Link>
                     )}
 
                     <ul className="office-lines">
@@ -179,7 +165,6 @@ export default function LocationsPage() {
       <section id="where-we-supply" className="section locations-cities loc-part loc-part-supply">
         <div className="container">
           <header className="loc-part-head">
-            <div className="loc-part-eyebrow"><span>02</span><i aria-hidden="true" />Where We Supply</div>
             <h2>Our Supply Network Across Gujarat</h2>
             <p>We supply and support our full product line across {CITIES.length} cities and their industrial estates, and everywhere else in Gujarat. Pick a city for local details, industries served and nearby areas.</p>
           </header>
@@ -199,7 +184,7 @@ export default function LocationsPage() {
                     <div className="city-card-info">
                       <strong className="city-card-title">{city.name}</strong>
                       <span className="city-card-district">{city.district} District</span>
-                      {city.isHeadOffice && <span className="location-award">🏆 Award-winning head office</span>}
+                      {city.isHeadOffice && <span className="location-hq">Head Office</span>}
                     </div>
                     <div className="city-card-icon-container" aria-hidden="true">
                       {icon}

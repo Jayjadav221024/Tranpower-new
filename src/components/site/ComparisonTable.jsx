@@ -35,7 +35,6 @@ export default function ComparisonTable() {
     <section id="comparison" className="section">
       <div className="container">
         <div className="section-header">
-          <div className="badge-tag">Technical Advantage</div>
           <h2>Why Choose <span className="text-orange">FRP vs. Steel</span></h2>
           <p>Trusted across Indian process, power and chemical plants — 60+ years of Electro-Mechanical experience, 3000+ customers, 99% retention.</p>
         </div>

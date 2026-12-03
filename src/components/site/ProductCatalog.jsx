@@ -13,7 +13,6 @@ export default function ProductCatalog() {
     <section id="products" className="section">
       <div className="container">
         <div className="section-header">
-          <div className="badge-tag">Full Industrial Lineup</div>
           <h2>Our Core <span className="text-orange">Product Catalog</span></h2>
           <p>Engineered for chemical plants, power sub-stations, marine platforms, and heavy manufacturing facilities.</p>
         </div>

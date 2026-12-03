@@ -1,8 +1,9 @@
 import { useState } from 'react';
 import SEO from '../components/common/SEO';
 import { publicApi } from '../api/client';
-import { DEPARTMENTS, GROUP_OFFICES, UNIVERSAL_EMAIL, WHATSAPP_DIVISIONS, whatsappLink, officeMapEmbed } from '../data/company';
+import { GROUP_OFFICES, UNIVERSAL_EMAIL, WHATSAPP_DIVISIONS, whatsappLink, officeMapEmbed } from '../data/company';
 import { RFQ_PRODUCTS } from '../data/products';
+import SelectMenu from '../components/common/SelectMenu';
 import '../styles/contact-actions.css';
 
 export default function ContactPage() {
@@ -67,11 +68,11 @@ export default function ContactPage() {
       <section className="contact-body" style={{ padding: '4rem 1.5rem', background: '#f8fafc' }}>
         <div className="container contact-layout" style={{ display: 'grid', gridTemplateColumns: '1.2fr 0.8fr', gap: '3rem' }}>
           
-          {/* Left Column: Department Contacts & Form */}
+          {/* Left Column: Email, WhatsApp & Form */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: '2.5rem' }}>
             
             {/* One email for everything (routed to Baroda), WhatsApp by division. */}
-            <div className="rfq-contact-details" style={{ marginTop: 0, borderTop: 'none', paddingTop: 0 }}>
+            <div className="rfq-contact-details contact-direct" style={{ marginTop: 0, borderTop: 'none', paddingTop: 0 }}>
               <div>
                 <strong>✉️ Email (all enquiries)</strong>
                 <span><a href={`mailto:${UNIVERSAL_EMAIL}`} style={{ color: 'inherit' }}>{UNIVERSAL_EMAIL}</a></span>
@@ -83,54 +84,6 @@ export default function ContactPage() {
                     <a key={d.key} className="rfq-wa-btn" href={whatsappLink(d)} target="_blank" rel="noopener noreferrer">{d.label}</a>
                   ))}
                 </span>
-              </div>
-            </div>
-
-            {/* Department grid */}
-            <div>
-              <h2 style={{ fontSize: '1.5rem', fontWeight: 800, marginBottom: '1.5rem' }}>Department Specialists</h2>
-              <div className="contact-dept-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1.5rem' }}>
-                
-                <div style={{ background: '#fff', border: '1px solid var(--border)', borderRadius: '12px', padding: '1.5rem' }}>
-                  <h3 style={{ fontSize: '1rem', fontWeight: 800, color: 'var(--accent-orange)', margin: '0 0 0.5rem 0' }}>🔌 Switchgear Department</h3>
-                  {DEPARTMENTS.SWITCHGEAR.map((c) => (
-                    <div key={c.name} style={{ fontSize: '0.85rem', marginBottom: '0.6rem' }}>
-                      <strong style={{ display: 'block' }}>{c.name}</strong>
-                      <a href={`tel:${c.phone.replace(/[^+\d]/g, '')}`} style={{ color: 'var(--text-muted)' }}>Call: {c.phone}</a>
-                    </div>
-                  ))}
-                </div>
-
-                <div style={{ background: '#fff', border: '1px solid var(--border)', borderRadius: '12px', padding: '1.5rem' }}>
-                  <h3 style={{ fontSize: '1rem', fontWeight: 800, color: 'var(--accent-orange)', margin: '0 0 0.5rem 0' }}>🔄 Motor Division</h3>
-                  {DEPARTMENTS.MOTOR.map((c) => (
-                    <div key={c.name} style={{ fontSize: '0.85rem', marginBottom: '0.6rem' }}>
-                      <strong style={{ display: 'block' }}>{c.name}</strong>
-                      <a href={`tel:${c.phone.replace(/[^+\d]/g, '')}`} style={{ color: 'var(--text-muted)' }}>Call: {c.phone}</a>
-                    </div>
-                  ))}
-                </div>
-
-                <div style={{ background: '#fff', border: '1px solid var(--border)', borderRadius: '12px', padding: '1.5rem' }}>
-                  <h3 style={{ fontSize: '1rem', fontWeight: 800, color: 'var(--accent-orange)', margin: '0 0 0.5rem 0' }}>🧪 FRP Composite Products</h3>
-                  {DEPARTMENTS.FRP.map((c) => (
-                    <div key={c.name} style={{ fontSize: '0.85rem', marginBottom: '0.6rem' }}>
-                      <strong style={{ display: 'block' }}>{c.name}</strong>
-                      <a href={`tel:${c.phone.replace(/[^+\d]/g, '')}`} style={{ color: 'var(--text-muted)' }}>Call: {c.phone}</a>
-                    </div>
-                  ))}
-                </div>
-
-                <div style={{ background: '#fff', border: '1px solid var(--border)', borderRadius: '12px', padding: '1.5rem' }}>
-                  <h3 style={{ fontSize: '1rem', fontWeight: 800, color: 'var(--accent-orange)', margin: '0 0 0.5rem 0' }}>⚙️ General Industrial Sales</h3>
-                  {DEPARTMENTS.SALES.map((c) => (
-                    <div key={c.name} style={{ fontSize: '0.85rem', marginBottom: '0.6rem' }}>
-                      <strong style={{ display: 'block' }}>{c.name}</strong>
-                      <a href={`tel:${c.phone.replace(/[^+\d]/g, '')}`} style={{ color: 'var(--text-muted)' }}>Call: {c.phone}</a>
-                    </div>
-                  ))}
-                </div>
-
               </div>
             </div>
 
@@ -162,16 +115,9 @@ export default function ContactPage() {
                   </div>
                 </div>
 
-                <div>
-                  <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 800, marginBottom: '0.4rem' }}>Product Division</label>
-                  <select value={values.product} onChange={update('product')} className="form-control" style={{ width: '100%', padding: '0.75rem', borderRadius: '6px', border: '1px solid var(--border)', background: '#fff' }}>
-                    {RFQ_PRODUCTS.map((p) => (
-                      <option key={p.value} value={p.value}>{p.label}</option>
-                    ))}
-                  </select>
-                </div>
+                <SelectMenu className="contact-select" label="Product Division" options={RFQ_PRODUCTS} value={values.product} onChange={(product) => setValues((v) => ({ ...v, product }))} />
 
-                <div>
+                <div className="contact-form-message">
                   <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 800, marginBottom: '0.4rem' }}>Project Specifications</label>
                   <textarea rows="4" value={values.message} onChange={update('message')} className="form-control" placeholder="Detail span size, torque values, environmental requirements..." style={{ width: '100%', padding: '0.75rem', borderRadius: '6px', border: '1px solid var(--border)', resize: 'vertical' }} />
                 </div>

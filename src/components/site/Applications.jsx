@@ -5,7 +5,6 @@ export default function Applications() {
     <section id="applications" className="section">
       <div className="container">
         <div className="section-header">
-          <div className="badge-tag">Global Deployments</div>
           <h2>Industrial <span className="text-orange">Applications</span></h2>
           <p>Engineered for high performance across critical infrastructure sectors.</p>
         </div>

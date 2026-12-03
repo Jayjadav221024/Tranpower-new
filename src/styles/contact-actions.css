@@ -31,6 +31,31 @@
 }
 .rfq-wa-btn:hover { background: #17813f; color: #fff; transform: translateY(-1px); }
 
+/* Contact page: email on the left, WhatsApp in the space to its right. The two
+   columns line up with the department cards below. */
+.rfq-contact-details.contact-direct {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+.contact-direct > div { min-width: 0; }
+@media (min-width: 640px) {
+  .rfq-contact-details.contact-direct { grid-template-columns: 1fr 1fr; }
+}
+
+/* Contact page, two columns: the form card reaches down to the bottom of the
+   last office card. Taller fields and wider gaps take part of the extra height
+   and the message box takes the rest. `!important` beats the inline styles. */
+@media (min-width: 900px) {
+  .contact-form-card { flex: 1; display: flex; flex-direction: column; }
+  .contact-form-card form { flex: 1; gap: 1.6rem !important; }
+  .contact-form-card input.form-control,
+  .contact-form-card .sm-button.form-control { min-height: 56px; }
+  .contact-form-message { flex: 1; display: flex; flex-direction: column; }
+  .contact-form-message textarea { flex: 1; min-height: 160px; resize: none !important; }
+}
+
 /* Floating WhatsApp menu */
 .wa-menu-wrap { position: relative; }
 .wa-menu {

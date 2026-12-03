@@ -26,7 +26,7 @@ const MILESTONES = [
   { year: 2010, name: 'Kaival Poultry', desc: 'Launched Livebird and ventured into farming.', logo: '/assets/images/group/kaival-poultry-farm.png' },
   { year: 2012, name: 'Apidel Tech', desc: 'Established Apidel Technologies.', logo: '/assets/images/group/apidel.png' },
   { year: 2013, name: 'ShreeRaj Traders', desc: 'Acquired ShreeRaj Traders.', logo: '/assets/images/group/shree-raj.png' },
-  { year: 2017, name: 'Techno Sales', desc: 'Acquired Techno Sales Agency.', logo: '/assets/images/group/techno.png' },
+  { year: 2017, name: 'Techno Sales', desc: 'Acquired Techno Sales.', logo: '/assets/images/group/techno.png' },
   { year: 2018, name: 'Transpower Composites', desc: 'Expanded into the FRP composites industry, and took part in the CG Power Regional Dealer Conference.', logo: '/assets/images/group/transpower-composites.png', cert: '/assets/images/achievements/cg-dealer-conference-2018.png', certLabel: 'CG Power · Regional Dealer Conference 2018' },
   { year: 2019, name: 'Siemens Champions Club', desc: 'Named to the Siemens Champions Club for technical innovation and sales leadership.', logo: '/assets/images/group/transpower.png', cert: '/assets/images/achievements/siemens-champions-club-2019.png', certLabel: 'Siemens · Champions Club 2019' },
   { year: 2022, name: 'Highest Volume, LV Switchgear', desc: "Siemens award for the highest volume in LV switchgear, FY'22 — marking 50 years of partnership with Siemens.", logo: '/assets/images/group/transpower.png', cert: '/assets/images/achievements/siemens-highest-volume-fy22.png', certLabel: "Siemens · Highest Volume FY'22" },

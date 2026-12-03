@@ -137,31 +137,6 @@ img { max-width: 100%; height: auto; }
 .text-orange { color: var(--accent-orange); }
 .text-cyan { color: var(--accent-cyan); }
 
-/* Section eyebrow: a short orange rule and plain uppercase type, the same
-   language as the hero's "01 —— fact" line. It used to be a tinted rounded
-   pill, which the owner rejected as looking like a template / AI-built site.
-   Keep it unboxed: no background, border or pill radius. */
-.badge-tag {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.65rem;
-  padding: 0;
-  background: none;
-  border: 0;
-  border-radius: 0;
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--accent-orange-deep);
-}
-.badge-tag::before {
-  content: '';
-  flex: 0 0 28px;
-  height: 2px;
-  background: var(--accent-orange);
-}
-
 /* Progressive Reveal */
 .reveal-on-scroll { opacity: 1; transform: none; transition: opacity 0.5s ease-out, transform 0.5s ease-out; }
 .js-reveal { opacity: 0; transform: translateY(20px); }
@@ -3108,13 +3083,6 @@ main > section:not([id]):not(:first-of-type):not(.f108-section) {
     font-size: 1rem;
     line-height: 1.6;
   }
-
-  .badge-tag {
-    font-size: 0.72rem;
-    gap: 0.5rem;
-    max-width: 100%;
-  }
-  .badge-tag::before { flex-basis: 20px; }
 
   /* Pills wrap as a centred row. Each one keeps its icon and label on the same
      line, and the label wraps inside the pill rather than widening it. */

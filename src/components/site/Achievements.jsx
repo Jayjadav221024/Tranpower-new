@@ -34,7 +34,6 @@ export default function Achievements() {
     <section id="achievements" className="achv-section" aria-labelledby="achievements-title">
       <div className="container">
         <div className="section-header">
-          <div className="badge-tag">Recognition</div>
           <h2 id="achievements-title">Our <span className="text-orange">Achievements</span></h2>
           <p>Recognition earned over six decades in the electro-mechanical industry.</p>
         </div>

@@ -438,16 +438,6 @@
   gap: 0.35rem;
 }
 
-.popular-cities-tag {
-  display: inline-block;
-  font-size: 0.75rem;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--accent-orange);
-  /* Plain type, not a tinted pill — same rule as .badge-tag in global.css. */
-}
-
 .popular-cities-title {
   font-size: clamp(1.25rem, 2.2vw, 1.6rem);
   font-weight: 800;
@@ -675,19 +665,11 @@
 
 
 /* The awarded branch (GROUP_OFFICES[].award / the head-office city). */
-.location-award {
-  align-self: flex-start;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.3rem;
+.location-hq {
   margin-top: 0.35rem;
-  padding: 0.25rem 0.65rem;
-  border-radius: 999px;
-  background: var(--accent-orange-tint);
   color: var(--accent-orange-deep);
-  font-size: 0.75rem;
-  font-weight: 800;
-  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 700;
 }
 .location-card-awarded { box-shadow: 0 10px 24px -8px rgba(217, 101, 59, 0.35) !important; }
 
@@ -738,23 +720,6 @@
   max-width: 680px;
   margin: 0 auto clamp(2rem, 5vw, 3rem);
 }
-.loc-part-eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.7rem;
-  font-size: 0.82rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--text-muted);
-}
-.loc-part-eyebrow span {
-  font-family: var(--font-display);
-  font-size: 1.25rem;
-  letter-spacing: 0.04em;
-  color: var(--accent-orange);
-}
-.loc-part-eyebrow i { width: 32px; height: 2px; background: var(--accent-orange); }
 .loc-part-head h2 {
   font-size: clamp(1.6rem, 4vw, 2.1rem);
   font-weight: 800;
@@ -778,29 +743,33 @@
 .city-card-across .city-card-icon-container { color: var(--accent-orange); }
 
 /* ── Office cards with a map (LocationsPage.jsx, "01 Our Offices") ── */
+/* The head office spans the row, details beside its map; the group offices,
+   which have only an address, share the row below so their cards stay short
+   and equal. No pill tags: the kind of office is the line under the name. */
 .office-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(460px, 100%), 1fr));
-  gap: 1.75rem;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
 }
 .office-card {
   display: flex;
   flex-direction: column;
+  min-width: 0;
   background: #fff;
   border: 1px solid var(--border-color);
-  border-radius: 18px;
+  border-radius: 10px;
   overflow: hidden;
-  box-shadow: 0 6px 18px -10px rgba(14, 26, 43, 0.18);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
-.office-card:hover { transform: translateY(-3px); box-shadow: 0 14px 30px -14px rgba(14, 26, 43, 0.28); }
-.office-card.is-head { border: 2px solid var(--accent-orange); }
+.office-card:hover {
+  border-color: var(--border-strong);
+  box-shadow: 0 12px 28px -16px rgba(14, 26, 43, 0.3);
+}
 
 .office-map {
   position: relative;
-  height: 230px;
+  height: 220px;
   background: #e9eef4;
-  border-bottom: 1px solid var(--border-color);
 }
 .office-map iframe {
   position: absolute;
@@ -814,54 +783,43 @@
   display: flex;
   flex-direction: column;
   flex: 1;
-  padding: 1.6rem 1.75rem 1.75rem;
+  padding: 1.75rem;
 }
-.office-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-bottom: 0.9rem;
-}
-.office-kind {
-  font-size: 0.72rem;
-  font-weight: 800;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
-  color: var(--text-muted);
-  background: #f1f5f9;
-  padding: 0.3rem 0.65rem;
-  border-radius: 6px;
-}
-.office-kind.is-head { color: var(--accent-orange-deep); background: var(--accent-orange-tint); }
-.office-award {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  font-size: 0.72rem;
-  font-weight: 800;
-  color: var(--accent-orange-deep);
-  background: var(--accent-orange-tint);
-  padding: 0.3rem 0.65rem;
-  border-radius: 6px;
-  text-decoration: none;
-}
-.office-city {
+.office-name {
   margin: 0;
-  font-size: 1.55rem;
+  font-size: 1.3rem;
   font-weight: 800;
   color: var(--text-main);
-  line-height: 1.2;
-}
-.office-company {
-  margin: 0.2rem 0 0;
-  font-size: 1rem;
-  font-weight: 700;
-  color: var(--accent-orange);
+  line-height: 1.25;
 }
 .office-desc {
   margin: 0.35rem 0 0;
-  font-size: 0.88rem;
+  font-size: 0.95rem;
+  line-height: 1.5;
   color: var(--text-muted);
+}
+.office-award {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 0.5rem;
+  margin-top: 0.6rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--accent-orange-deep);
+  text-decoration: none;
+}
+.office-award:hover { text-decoration: underline; }
+
+@media (min-width: 768px) {
+  .office-grid { grid-template-columns: 1fr 1fr; }
+  .office-card.is-head { grid-column: 1 / -1; }
+}
+@media (min-width: 900px) {
+  .office-card.is-head { flex-direction: row-reverse; }
+  .office-card.is-head .office-map { flex: 1 1 54%; height: auto; min-height: 400px; }
+  .office-card.is-head .office-body { flex: 1 1 46%; padding: 2.5rem; }
+  .office-card.is-head .office-name { font-size: 1.6rem; }
 }
 
 .office-lines {
@@ -913,5 +871,6 @@
 @media (max-width: 560px) {
   .office-map { height: 190px; }
   .office-body { padding: 1.3rem 1.2rem 1.4rem; }
-  .office-city { font-size: 1.35rem; }
+  .office-actions .office-btn { flex: 1 1 100%; justify-content: center; }
+  .office-name { font-size: 1.2rem; }
 }

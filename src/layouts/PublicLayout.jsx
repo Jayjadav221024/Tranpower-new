@@ -4,6 +4,7 @@ import SiteHeader from '../components/site/SiteHeader';
 import SiteFooter from '../components/site/SiteFooter';
 import StickyActions from '../components/common/StickyActions';
 import CookieConsent from '../components/common/CookieConsent';
+import QuotePopup from '../components/common/QuotePopup';
 import SiteEffects from '../components/common/SiteEffects';
 import SmoothScroll from '../components/common/SmoothScroll';
 import { SearchOverlay } from '../components/site/GlobalSearch';
@@ -27,6 +28,7 @@ export default function PublicLayout() {
       <StickyActions />
       <SiteFooter />
       <CookieConsent />
+      <QuotePopup />
       {/* Outside <main>, which is briefly transformed on each page change — a
           transformed ancestor would stop this dialog covering the viewport. */}
       <SearchOverlay />

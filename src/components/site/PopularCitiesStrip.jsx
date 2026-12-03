@@ -141,7 +141,6 @@ export default function PopularCitiesStrip({ activeSlug, cities }) {
   return (
     <div className="popular-cities-strip-wrapper">
       <div className="popular-cities-header">
-        <span className="popular-cities-tag">Explore Network</span>
         <h3 className="popular-cities-title">Popular Supply Locations</h3>
       </div>
       <div className="popular-cities-scroll-container">

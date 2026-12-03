@@ -10,7 +10,6 @@ export default function ReputedClients() {
     <section className="section clients-section" id="clients">
       <div className="container">
         <div className="section-header">
-          <div className="badge-tag">Trusted Since 1960s</div>
           <h2>Our Reputed Clients</h2>
           <p>
             Plants and contractors across the chemical, power, textile and engineering sectors

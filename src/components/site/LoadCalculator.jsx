@@ -1,3 +1,4 @@
+import SelectMenu from '../common/SelectMenu';
 import { requestQuote } from '../../utils/quote';
 import { useMemo, useState, useEffect } from 'react';
 
@@ -134,7 +135,6 @@ export default function LoadCalculator() {
     <section id="calculator" className="section">
       <div className="container">
         <div className="section-header">
-          <div className="badge-tag">Engineering Tool</div>
           <h2>Interactive FRP <span className="text-orange">Load Calculator</span></h2>
           <p>Simply-supported uniform-load deflection check against the L/200 serviceability limit.</p>
         </div>
@@ -143,36 +143,23 @@ export default function LoadCalculator() {
           <div className="calc-inputs">
             {/* Grating dropdown */}
             <div className="form-group">
-              <label htmlFor="calc-mesh-type">Grating Profile (38x38 mesh)</label>
-              <select
-                id="calc-mesh-type"
-                className="form-control"
+              <SelectMenu
+                label="Grating Profile (38x38 mesh)"
+                options={meshProfiles.map((m) => ({ value: m.key, label: m.label }))}
                 value={meshKey}
                 disabled={surfaceKey === 'chequered'}
-                onChange={(e) => setMeshKey(e.target.value)}
-              >
-                {meshProfiles.map((m) => (
-                  <option key={m.key} value={m.key}>{m.label}</option>
-                ))}
-              </select>
+                onChange={setMeshKey}
+              />
             </div>
 
             {/* Surface type dropdown */}
             <div className="form-group">
-              <label htmlFor="calc-surface-type">Surface Type</label>
-              <select
-                id="calc-surface-type"
-                className="form-control"
+              <SelectMenu
+                label="Surface Type"
+                options={SURFACE_TYPES.map((s) => ({ value: s.key, label: s.label }))}
                 value={surfaceKey}
-                onChange={(e) => {
-                  const val = e.target.value;
-                  setSurfaceKey(val);
-                }}
-              >
-                {SURFACE_TYPES.map((s) => (
-                  <option key={s.key} value={s.key}>{s.label}</option>
-                ))}
-              </select>
+                onChange={setSurfaceKey}
+              />
             </div>
 
             {/* Span Input */}

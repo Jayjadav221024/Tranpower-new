@@ -53,7 +53,6 @@ export default function ProductsPage() {
             <span aria-current="page">Products</span>
           </nav>
 
-          <span className="badge-tag">Full Industrial Lineup</span>
           <h1>Our Product Catalog</h1>
           <p className="locations-hero-lead">
             {PRODUCT_CARDS.length} product lines spanning FRP composites, power transmission and

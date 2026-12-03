@@ -18,7 +18,7 @@ const GROUP_COMPANIES = [
   { name: 'Apidel Technologies', logo: '/assets/images/group/apidel.png' },
   { name: 'Transpower Technologies', logo: '/assets/images/group/transpower.png' },
   { name: 'Shree Raj Traders', logo: '/assets/images/group/shree-raj.png' },
-  { name: 'Techno Sales Agency', logo: '/assets/images/group/techno.png' },
+  { name: 'Techno Sales', logo: '/assets/images/group/techno.png' },
   { name: 'Vasad Multi Speciality Hospital', logo: '/assets/images/group/vasad-hospital.png' },
   { name: 'Nuva 360' },
   { name: 'Kaival Poultry Farm', logo: '/assets/images/group/kaival-poultry-farm.png' },

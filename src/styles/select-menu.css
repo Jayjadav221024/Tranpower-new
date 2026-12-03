@@ -1,0 +1,90 @@
+/* Dropdown used in place of <select> (SelectMenu.jsx). */
+.sm { min-width: 0; }
+.sm-label { display: block; font-size: 0.85rem; font-weight: 700; cursor: default; }
+.sm-field { position: relative; }
+
+.sm .sm-button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+}
+.sm-button.is-empty .sm-value { color: var(--text-faint); }
+.sm-value { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sm-button svg { flex: none; color: var(--text-muted); transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1); }
+.sm-button:hover { border-color: var(--accent-orange); }
+.sm-button.is-open { border-color: var(--accent-orange); box-shadow: 0 0 0 3px rgba(225, 89, 11, 0.15); }
+.sm-button.is-open svg { transform: rotate(180deg); color: var(--accent-orange); }
+
+.sm-required {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  border: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.sm-list {
+  position: fixed;
+  z-index: 1200;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: #fff;
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  box-shadow: 0 18px 40px -12px rgba(14, 26, 43, 0.35);
+  color: var(--text-main);
+  scrollbar-width: thin;
+  transform-origin: top center;
+  animation: smIn 0.18s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.sm-list.is-up { transform-origin: bottom center; }
+@keyframes smIn { from { opacity: 0; transform: translateY(-4px) scale(0.98); } }
+
+.sm-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 44px;
+  padding: 0.55rem 0.75rem;
+  border-radius: 7px;
+  font-size: 0.97rem;
+  font-weight: 500;
+  line-height: 1.35;
+  cursor: pointer;
+}
+.sm-option.is-active { background: #f1f5f9; }
+.sm-option[aria-selected='true'] { color: var(--accent-orange-deep); font-weight: 700; }
+.sm-option[aria-selected='true'].is-active { background: var(--accent-orange-tint); }
+.sm-option svg { flex: none; }
+
+.sm-button:disabled { opacity: 0.6; cursor: not-allowed; border-color: var(--border-strong); }
+
+/* A long choice is shortened in the field; it must not widen its column. */
+.rfq-form-row-2 > .form-group { min-width: 0; }
+
+/* Match the labels and fields of the form it is used in. */
+.form-group .sm-label {
+  margin-bottom: 0.4rem;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.contact-select .sm-label { margin-bottom: 0.4rem; font-size: 0.8rem; font-weight: 800; }
+.contact-select .sm-button { padding: 0.75rem; border-radius: 6px; border-color: var(--border); }
+
+@media (prefers-reduced-motion: reduce) {
+  .sm-list { animation: none; }
+  .sm-button svg { transition: none; }
+}

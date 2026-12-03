@@ -58,7 +58,6 @@ export default function BrochureDownloadSection() {
       <div className="container brochure-grid">
         {/* Left Side: Stunning visual presentation of the catalog */}
         <div className="brochure-info-card">
-          <div className="badge-tag">Corporate Catalog</div>
           <h2>Get Our Complete <span className="text-orange">Product Brochure</span></h2>
           <p className="subtitle">
             Download our latest 5-page PDF catalog containing comprehensive details, dimensions, and specifications for all Transpower products.

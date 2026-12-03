@@ -1,0 +1,35 @@
+/* Privacy policy text (PrivacyPolicyPage.jsx). */
+.privacy-section {
+  padding: 4rem 1.5rem;
+  background: #fff;
+  color: var(--text-main);
+  line-height: 1.7;
+}
+.privacy-body {
+  max-width: 760px;
+  margin: 0 auto;
+}
+.privacy-body h2 {
+  margin: 2.25rem 0 0.75rem;
+  font-size: 1.4rem;
+  font-weight: 800;
+}
+.privacy-body p { margin: 0 0 1rem; }
+.privacy-body ul {
+  margin: 0 0 1rem;
+  padding-left: 1.4rem;
+  list-style: disc;
+}
+.privacy-body li { margin-bottom: 0.4rem; }
+.privacy-body a {
+  color: var(--accent-orange-deep);
+  text-decoration: underline;
+  overflow-wrap: anywhere;
+}
+.privacy-body address {
+  padding: 1.25rem;
+  background: #f8fafc;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  font-style: normal;
+}

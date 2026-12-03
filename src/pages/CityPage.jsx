@@ -109,10 +109,6 @@ export default function CityPage() {
             <span aria-current="page">{city.name}</span>
           </nav>
 
-          <span className="badge-tag">
-            {city.isHeadOffice ? 'Manufacturing Facility' : `Serving ${city.district} District`}
-          </span>
-
           <h1>
             Switchgear, Motors, FRP &amp; Gear Boxes in{' '}
             <span className="city-hero-accent">{city.name}</span>

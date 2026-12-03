@@ -4,6 +4,7 @@ import { publicApi } from '../../api/client';
 import { RFQ_PRODUCTS, rfqProductForPath } from '../../data/products';
 import { UNIVERSAL_EMAIL, WHATSAPP_DIVISIONS, whatsappLink } from '../../data/company';
 import { pendingQuoteFor, clearPendingQuote } from '../../utils/quote';
+import SelectMenu from '../common/SelectMenu';
 import '../../styles/contact-actions.css';
 
 const EMPTY = {
@@ -78,7 +79,6 @@ export default function RfqForm() {
       <div className="container rfq-grid-new">
         {/* Left Column: Heading + Direct Contact Details */}
         <div className="rfq-info-col">
-          <div className="badge-tag">Factory Pricing &amp; Engineering</div>
           <h2>Request a <span className="text-orange">B2B Quote</span></h2>
           <p>Get technical consultation, CAD drawings, and factory direct price quotes tailored to your spec.</p>
           
@@ -159,12 +159,7 @@ export default function RfqForm() {
 
             <div className="rfq-form-row-2">
               <div className="form-group">
-                <label htmlFor="rfq-product">Product Interest</label>
-                <select id="rfq-product" className="form-control" value={values.product} onChange={update('product')}>
-                  {RFQ_PRODUCTS.map((p) => (
-                    <option key={p.value} value={p.value}>{p.label}</option>
-                  ))}
-                </select>
+                <SelectMenu label="Product Interest" options={RFQ_PRODUCTS} value={values.product} onChange={(product) => setValues((v) => ({ ...v, product }))} />
               </div>
 
               <div className="form-group">

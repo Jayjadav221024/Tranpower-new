@@ -50,10 +50,12 @@ export const DEPARTMENTS = {
   ]
 };
 
-// Group offices details
+// Group offices details. Names read "Company (Location)", at the owner's request.
+// Apidel Technologies is left out of the office lists, also at the owner's request.
 export const GROUP_OFFICES = [
   {
-    name: "Vadodara (Head Office)",
+    name: "Transpower Technologies (Vadodara)",
+    isHeadOffice: true,
     mapQuery: "Transpower Technologies, 346 Makarpura GIDC, Vadodara, Gujarat",
     description: "Main Sales Office & Manufacturing Facility",
     /* Highlighted on the Locations page. The Siemens awards (Best Performance,
@@ -66,7 +68,7 @@ export const GROUP_OFFICES = [
     isSalesOffice: true
   },
   {
-    name: "Ankleshwar (Techno Sales Agency)",
+    name: "Techno Sales (Ankleshwar)",
     description: "Group Office",
     address: "B/5-6, Kewal Shopping Centre, Old N H No 8, GIDC, Ankleshwar, Gujarat",
     pincode: "393002",
@@ -75,22 +77,13 @@ export const GROUP_OFFICES = [
     isSalesOffice: true
   },
   {
-    name: "Ahmedabad (Shreeraj Traders)",
+    name: "Shreeraj Traders (Ahmedabad)",
     description: "Group Office",
     address: "39, Mahalaxmi Industrial Estate, Bombay Conductor Rd, Vatva, Ahmedabad, Gujarat",
     pincode: "382445",
     phone: [],
     email: [],
     isSalesOffice: true
-  },
-  {
-    name: "Apidel Technologies",
-    description: "Group Company (Non-Sales Office)",
-    address: "4th Floor Pancham Icon, Vasna Rd, beside D Mart Mall, Vadodara, Gujarat",
-    pincode: "390007",
-    phone: [],
-    email: [],
-    isSalesOffice: false
   }
 ];
 

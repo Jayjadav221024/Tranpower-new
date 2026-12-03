@@ -1,7 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { HERO_PRODUCTS } from '../../data/products';
 import { requestQuote } from '../../utils/quote';
-import '../../styles/hero-eyebrow.css';
 import { assetUrl } from '../../api/client';
 
 /* 3s was not long enough to read a product name, let alone the description
@@ -27,14 +26,13 @@ function copyFor(i, pageData) {
   const cmsTitle = isCmsSlide ? pageData?.heroTitle : null;
   return {
     product,
-    number: i + 1,
     title: cmsTitle || `${product.accent} ${product.rest}`,
     prefix: cmsTitle ? 'FRP ' : (product.prefix ? `${product.prefix} ` : ''),
     desc: (isCmsSlide && pageData?.heroSubtitle) ? pageData.heroSubtitle : product.desc,
   };
 }
 
-/* The four lines of a slide: badge, headline, description, feature pills.
+/* The three lines of a slide: headline, description, feature pills.
    Rendered once for the slide on screen (`editable`, so the admin inline
    editor can find the headline and description) and once per slide, briefly,
    when the carousel measures how tall its tallest slide is. */
@@ -43,13 +41,6 @@ function CopyLines({ copy, editable = false }) {
   const edit = (key) => (editable && copy.product.slot === 0 ? { 'data-edit-page': 'homepage', 'data-edit-key': key } : {});
   return (
     <>
-      {/* Slide number, a short rule and one fact about the line. Replaced
-          a rounded pill that only repeated the headline. */}
-      <div className="hero-eyebrow">
-        <span className="hero-eyebrow-num">{String(copy.number).padStart(2, '0')}</span>
-        <span className="hero-eyebrow-rule" aria-hidden="true" />
-        <span>{copy.product.badge}</span>
-      </div>
       {/* `display: inline` overrides the shimmer's own inline-block.
           An inline-block is sized shrink-to-fit against the *containing
           block*, not the space left on the current line — so as soon as
@@ -348,10 +339,6 @@ export default function HeroCarousel({ pageData }) {
             <div>
               <strong>99%</strong>
               <span>Retention</span>
-            </div>
-            <div>
-              <strong>10000+</strong>
-              <span>Stock Keeping Units</span>
             </div>
           </div>
 

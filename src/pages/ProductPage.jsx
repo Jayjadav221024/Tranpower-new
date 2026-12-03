@@ -18,10 +18,10 @@ import '../styles/lv-control-range.css';
 /* Siemens switchgear pages that show a product-range grid below the main
    product block, keyed by /product/:id. */
 const LV_RANGES = {
-  control: { eyebrow: 'Siemens Low Voltage Control', items: LV_CONTROL_PRODUCTS },
-  distribution: { eyebrow: 'Siemens Low Voltage Power Distribution', items: LV_DISTRIBUTION_PRODUCTS },
-  sinova: { eyebrow: 'Siemens Sinoplus', items: SINOPLUS_PRODUCTS },
-  mcb: { eyebrow: 'Siemens Electrical Installation', items: ELECTRICAL_INSTALLATION_PRODUCTS },
+  control: { items: LV_CONTROL_PRODUCTS },
+  distribution: { items: LV_DISTRIBUTION_PRODUCTS },
+  sinova: { items: SINOPLUS_PRODUCTS },
+  mcb: { items: ELECTRICAL_INSTALLATION_PRODUCTS },
 };
 
 /* Emoji are drawn differently on every device; text saved in the CMS may
@@ -1697,7 +1697,6 @@ function ProductPageBody({ id }) {
       {LV_RANGES[productKey] && (
         <section className="lvc-range container" aria-labelledby="lvc-range-title">
           <div className="lvc-range__head">
-            <p className="lvc-range__eyebrow">{LV_RANGES[productKey].eyebrow}</p>
             <h2 id="lvc-range-title" className="lvc-range__title">Product Range</h2>
           </div>
           <ul className="lvc-range__grid">
