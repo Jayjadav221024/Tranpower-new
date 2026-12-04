@@ -19,7 +19,7 @@ const CATEGORIES = [
     key: 'electric-motors',
     label: 'Motors',
     items: [
-      { label: 'Innomotics Motor', to: '/product/innomotics-motor' },
+      { label: 'Innomotics Motor (Siemens Motor)', to: '/product/innomotics-motor' },
       { label: 'CG Power Motor', to: '/product/cg-power-motor' },
       { label: 'ABB Motor', to: '/product/abb-motor' },
       { label: 'Crompton Motor', to: '/product/crompton-motor' },

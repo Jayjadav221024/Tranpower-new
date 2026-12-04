@@ -43,7 +43,7 @@ const demoData = {
           "Air circuit breakers from 630 A to 6300 A, MCCBs, MCBs, contactors and relays for power distribution panels and motor control centres.",
         buttonText: "View Switchgears",
         buttonLink: "/product/switchgears",
-        imageSrc: "/assets/images/switchgears_product.webp",
+        imageSrc: "/assets/images/switchgear_card.webp",
         imageAlt: "Low-voltage switchgear: circuit breakers and contactors",
       },
     },

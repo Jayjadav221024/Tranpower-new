@@ -129,8 +129,12 @@ export const PRODUCT_CARDS = [
     id: 'switchgears',
     category: 'switchgears',
     badge: 'Power Systems',
-    image: '/assets/images/switchgears_product.webp',
-    imgAlt: 'Transpower Industrial Switchgears and Circuit Breakers',
+    /* Unbranded: the old switchgears_product.webp carried ABB, Eaton and
+       Schneider marks; this one has the maker's labels painted out. The
+       wide cut has the studio background extended left and right so the
+       whole set of breakers fits the card's landscape frame uncropped. */
+    image: '/assets/images/switchgear_card_wide.webp',
+    imgAlt: 'Industrial air circuit breakers and switchgear',
     title: 'Switchgear',
     desc: 'Industrial circuit breakers, motor control centers (MCC), contactors, and power distribution switchgears for plant electrical safety.',
     specs: [
@@ -147,7 +151,7 @@ export const PRODUCT_CARDS = [
     image: '/assets/images/motor_hero_photo.webp',
     imgAlt: 'Transpower Industrial Electric Motors',
     title: 'Electric Motors',
-    desc: 'Three-phase induction and energy-efficient motors supplied as an authorised channel partner for Innomotics, CG Power, ABB, Crompton and Hindustan.',
+    desc: 'Three-phase induction and energy-efficient motors supplied as an authorised channel partner for Innomotics (Siemens Motor), CG Power, ABB, Crompton and Hindustan.',
     specs: [
       'Three-phase induction motors',
       'Standard enclosure options',
@@ -188,68 +192,68 @@ export const PRODUCT_CARDS = [
 ];
 
 export const PRODUCT_FILTERS = [
-  { key: 'all',         label: 'All Products' },
+  { key: 'all', label: 'All Products' },
   { key: 'switchgears', label: 'Switchgear' },
-  { key: 'motors',      label: 'Motors' },
-  { key: 'frp',         label: 'FRP Products' },
-  { key: 'gearboxes',   label: 'Gear Boxes' },
+  { key: 'motors', label: 'Motors' },
+  { key: 'frp', label: 'FRP Products' },
+  { key: 'gearboxes', label: 'Gear Boxes' },
 ];
 
 /* FRP vs steel comparison matrix. */
 export const COMPARISON_ROWS = [
   {
     feature: 'Corrosion Resistance',
-    frp:  { text: 'Excellent – Chemically Inert to Acids, Alkalis & Solvents', tone: 'good' },
+    frp: { text: 'Excellent – Chemically Inert to Acids, Alkalis & Solvents', tone: 'good' },
     galv: { text: 'Rusts over time', tone: 'bad' },
-    ss:   { text: 'Good — resists most media', tone: 'good' },
+    ss: { text: 'Good — resists most media', tone: 'good' },
   },
   {
     feature: 'Electrical Insulation',
-    frp:  { text: 'Non-Conductive / Electrically Insulating', tone: 'good' },
+    frp: { text: 'Non-Conductive / Electrically Insulating', tone: 'good' },
     galv: { text: 'Highly Conductive', tone: 'bad' },
-    ss:   { text: 'Highly Conductive', tone: 'bad' },
+    ss: { text: 'Highly Conductive', tone: 'bad' },
   },
   {
     feature: 'Weight Efficiency',
-    frp:  { text: 'High Strength-to-Weight Ratio – Lighter than Steel', tone: 'good' },
+    frp: { text: 'High Strength-to-Weight Ratio – Lighter than Steel', tone: 'good' },
     galv: { text: 'Very Heavy', tone: 'bad' },
-    ss:   { text: 'Very Heavy', tone: 'bad' },
+    ss: { text: 'Very Heavy', tone: 'bad' },
   },
   {
     feature: 'Maintenance Requirement',
-    frp:  { text: 'Low Maintenance – No Painting or Coating Required', tone: 'good' },
+    frp: { text: 'Low Maintenance – No Painting or Coating Required', tone: 'good' },
     galv: { text: 'Regular Painting / Galvanizing', tone: 'bad' },
-    ss:   { text: 'Low — no coating required', tone: 'good' },
+    ss: { text: 'Low — no coating required', tone: 'good' },
   },
   {
     feature: 'Slip Resistance',
-    frp:  { text: 'Excellent – Meniscus & Grit top options', tone: 'good' },
+    frp: { text: 'Excellent – Meniscus & Grit top options', tone: 'good' },
     galv: { text: 'Poor – Slippery when wet', tone: 'bad' },
-    ss:   { text: 'Moderate — requires serrated or chequered finish', tone: 'neutral' },
+    ss: { text: 'Moderate — requires serrated or chequered finish', tone: 'neutral' },
   },
   {
     feature: 'Installation Cost & Labour',
-    frp:  { text: 'Low – Lightweight, easy to cut on site', tone: 'good' },
+    frp: { text: 'Low – Lightweight, easy to cut on site', tone: 'good' },
     galv: { text: 'High – Heavy, requires welding & hot work', tone: 'bad' },
-    ss:   { text: 'High – Heavy, requires specialized welding', tone: 'bad' },
+    ss: { text: 'High – Heavy, requires specialized welding', tone: 'bad' },
   },
   {
     feature: 'Impact Resistance',
-    frp:  { text: 'High – Elastic recovery prevents permanent deformation', tone: 'good' },
+    frp: { text: 'High – Elastic recovery prevents permanent deformation', tone: 'good' },
     galv: { text: 'Moderate – Dents permanently under impact', tone: 'neutral' },
-    ss:   { text: 'Moderate – Dents permanently under impact', tone: 'neutral' },
+    ss: { text: 'Moderate – Dents permanently under impact', tone: 'neutral' },
   },
   {
     feature: 'Service Life in Wet / Wastewater',
-    frp:  { text: 'Excellent – Will not rot or rust in wet conditions', tone: 'good' },
+    frp: { text: 'Excellent – Will not rot or rust in wet conditions', tone: 'good' },
     galv: { text: 'Poor – Rapid coating deterioration', tone: 'bad' },
-    ss:   { text: 'Good, but subject to crevice corrosion', tone: 'neutral' },
+    ss: { text: 'Good, but subject to crevice corrosion', tone: 'neutral' },
   },
   {
     feature: 'Lifecycle Cost',
-    frp:  { text: 'Low total cost of ownership', tone: 'good' },
+    frp: { text: 'Low total cost of ownership', tone: 'good' },
     galv: { text: 'Low upfront, high recoating cost', tone: 'bad' },
-    ss:   { text: 'Very high upfront cost', tone: 'bad' },
+    ss: { text: 'Very high upfront cost', tone: 'bad' },
   },
 ];
 
@@ -262,7 +266,7 @@ export const APPLICATIONS = [
     desc: 'Walkway platforms impervious to acid fumes and chemical spills.',
   },
   {
-    image: '/assets/images/switchgears_product.webp',
+    image: '/assets/images/switchgear_card.webp',
     imgAlt: 'Power Sub-Stations Switchgears & Cable Trays',
     title: 'Power Sub-Stations',
     desc: 'Dielectric cable trays & switchgears eliminating ground fault risks.',
@@ -288,10 +292,10 @@ export const CERTIFICATIONS = [];
    order changed — the values are what saved inquiries and the prefillRFQ event
    already use. */
 export const RFQ_PRODUCTS = [
-  { value: 'switchgears',        label: 'Switchgear' },
-  { value: 'electric-motors',    label: 'Electric Motors' },
-  { value: 'frp-products',       label: 'FRP Products (Gratings & Cable Trays)' },
-  { value: 'gearboxes',          label: 'Industrial Gear Boxes' },
+  { value: 'switchgears', label: 'Switchgear' },
+  { value: 'electric-motors', label: 'Electric Motors' },
+  { value: 'frp-products', label: 'FRP Products (Gratings & Cable Trays)' },
+  { value: 'gearboxes', label: 'Industrial Gear Boxes' },
 ];
 
 /* Which RFQ_PRODUCTS value a page starts the quote form on, from its URL.

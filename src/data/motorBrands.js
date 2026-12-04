@@ -28,7 +28,7 @@ export const MOTOR_BRANDS = [
   {
     id: 'innomotics-motor',
     name: 'Innomotics',
-    title: 'Innomotics Motors',
+    title: 'Innomotics Motors (Siemens Motors)',
     formerly: 'formerly Siemens motors',
     logo: '/assets/images/brand_innomotics.png',
     image: '/assets/images/motor_siemens_3d.png',

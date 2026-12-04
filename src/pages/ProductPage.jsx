@@ -79,7 +79,7 @@ const PRODUCT_DEFAULTS = {
     detailsText: 'Industrial circuit breakers, motor control centers (MCC), contactors, and power distribution switchgears for plant electrical safety.',
     benefitsText: 'Fully compliant with IEC safety standards to guard critical factory machinery.',
     useText: 'Installed in main substations, plant control rooms, and commercial power supply grids.',
-    productImage: '/assets/images/switchgears_product.webp'
+    productImage: '/assets/images/switchgear_card.webp'
   },
   'molded-gratings': {
     title: 'Molded FRP Gratings',

@@ -26,7 +26,7 @@ import { DEPARTMENTS } from './company';
    ratings, brand names and the usual misspellings. */
 const RANGE = {
   'electric-motors': [
-    { id: 'innomotics-motor', title: 'Innomotics Motors',         sub: 'Formerly Siemens motors — IE2 / IE3 / IE4 three-phase induction', words: 'innomotics siemens induction ie2 ie3 ie4 ip55 cast iron electric brochure' },
+    { id: 'innomotics-motor', title: 'Innomotics Motors (Siemens Motors)', sub: 'Formerly Siemens motors — IE2 / IE3 / IE4 three-phase induction', words: 'innomotics siemens induction ie2 ie3 ie4 ip55 cast iron electric brochure' },
     { id: 'cg-power-motor',   title: 'CG Power Motors',           sub: 'Formerly Crompton Greaves — TEFC induction motors, IE2 to IE4',   words: 'cg power crompton greaves tefc induction ie2 ie3 ie4 electric brochure' },
     { id: 'abb-motor',        title: 'ABB Motors',                sub: 'Three-phase induction motors, IE2 / IE3 / IE4',                  words: 'abb induction ie2 ie3 ie4 energy efficient electric' },
     { id: 'crompton-motor',   title: 'Crompton Motors',           sub: 'Three-phase induction and energy-efficient motors',              words: 'crompton induction ie2 ie3 energy efficient electric' },
