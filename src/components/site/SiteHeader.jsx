@@ -7,7 +7,9 @@ const BRAND_NAME = 'TRANSPOWER';
 const CATEGORIES = [
   {
     key: 'switchgears',
-    label: 'SIEMENS Switchgears',
+    label: 'Switchgear',
+    heading: 'Siemens Switchgear', // top of the flyout, links to headingTo
+    headingTo: '/product/siemens-switchgear',
     items: [
       { label: 'Low Voltage Control Products', to: '/product/control' },
       { label: 'Low Voltage Power Distribution Products', to: '/product/distribution' },
@@ -294,6 +296,31 @@ export default function SiteHeader() {
                           zIndex: 10001,
                           border: '1px solid #e2e8f0'
                         }}>
+                          {cat.heading && (
+                            <Link
+                              to={cat.headingTo || `/product/${cat.key}`}
+                              style={{
+                                display: 'block',
+                                padding: '0.2rem 1.5rem 0.7rem',
+                                marginBottom: '0.4rem',
+                                borderBottom: '1px solid #e2e8f0',
+                                fontWeight: '800',
+                                fontSize: '0.95rem',
+                                color: 'var(--accent-orange)',
+                                textDecoration: 'none',
+                                whiteSpace: 'nowrap'
+                              }}
+                              onMouseOver={(e) => { e.currentTarget.style.color = 'var(--accent-orange-deep)'; }}
+                              onMouseOut={(e) => { e.currentTarget.style.color = 'var(--accent-orange)'; }}
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                setIsProductsHovered(false);
+                                setHoveredCategory(null);
+                              }}
+                            >
+                              {cat.heading}
+                            </Link>
+                          )}
                           {cat.items.map(subItem => (
                             <Link
                               key={subItem.label}

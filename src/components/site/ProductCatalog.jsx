@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { PRODUCT_CARDS, PRODUCT_FILTERS } from '../../data/products';
 
-export default function ProductCatalog() {
+export default function ProductCatalog({ showBadge = true }) {
   const [filter, setFilter] = useState('all');
 
   const visible = filter === 'all'
@@ -37,7 +37,7 @@ export default function ProductCatalog() {
         <div className="products-grid" key={filter}>
           {visible.map((p) => (
             <article className="product-card" key={p.title}>
-              <div className="product-badge">{p.badge}</div>
+              {showBadge && <div className="product-badge">{p.badge}</div>}
               <div className="product-image-wrap">
                 <img src={p.image} alt={p.imgAlt} width="400" height="220" loading="lazy" decoding="async" />
               </div>

@@ -1,7 +1,7 @@
 /* Per-division WhatsApp buttons: in the quote form (RfqForm.jsx) and in the
    floating WhatsApp menu (StickyActions.jsx). */
 
-.rfq-contact-details .rfq-wa-buttons {
+.contact-list .rfq-wa-buttons {
   display: flex;
   flex-direction: row;
   flex-wrap: wrap;
@@ -31,17 +31,112 @@
 }
 .rfq-wa-btn:hover { background: #17813f; color: #fff; transform: translateY(-1px); }
 
-/* Contact page: email on the left, WhatsApp in the space to its right. The two
-   columns line up with the department cards below. */
-.rfq-contact-details.contact-direct {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1.5rem;
-  align-items: start;
+/* Contact rows: an icon tile, a small sentence-case label, then the value.
+   Used beside the quote form (RfqForm.jsx) and on the Contact page. */
+.contact-list {
+  list-style: none;
+  margin: 2rem 0 0;
+  padding: 1.5rem 0 0;
+  border-top: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  width: 100%;
 }
-.contact-direct > div { min-width: 0; }
-@media (min-width: 640px) {
-  .rfq-contact-details.contact-direct { grid-template-columns: 1fr 1fr; }
+.contact-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+  min-width: 0;
+}
+.contact-icon {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--accent-orange-tint);
+  color: var(--accent-orange-deep);
+}
+.contact-icon-wa { background: #e7f6ee; color: #17813f; }
+.contact-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
+}
+.contact-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+.contact-value {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-main);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  min-height: 28px;
+  display: inline-flex;
+  align-items: center;
+  transition: color 0.15s;
+}
+.contact-value:hover { color: var(--accent-orange); }
+
+/* Contact page: email and WhatsApp as two full-width cards, one above the
+   other, so every WhatsApp button stays on one line and both cards are the
+   same height. On wider screens the action sits on the right of the card. */
+.contact-list.contact-direct {
+  gap: 0.85rem;
+  margin-top: 0;
+  padding-top: 0;
+  border-top: none;
+}
+.contact-card {
+  align-items: center;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 1.1rem 1.4rem;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.contact-card:hover {
+  border-color: #cbd5e1;
+  box-shadow: 0 6px 18px -10px rgba(15, 23, 42, 0.18);
+}
+.contact-card .contact-text { flex: 1; }
+.contact-card .rfq-wa-buttons { margin-top: 0.35rem; }
+.contact-card .rfq-wa-btn {
+  min-height: 40px;
+  padding: 0 0.95rem;
+  font-size: 0.85rem;
+}
+/* Phones: icon at the top, and the three WhatsApp buttons trimmed (no dot,
+   less padding) so they fit on one line. */
+@media (max-width: 759px) {
+  .contact-card { align-items: flex-start; padding: 1rem 1.1rem; }
+  .contact-card .rfq-wa-buttons { gap: 0.4rem; }
+  .contact-card .rfq-wa-btn { padding: 0 0.75rem; font-size: 0.82rem; }
+  .contact-card .rfq-wa-btn::before { display: none; }
+}
+@media (min-width: 760px) {
+  .contact-card .contact-text {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .contact-card .contact-label {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--text-main);
+  }
+  .contact-card .rfq-wa-buttons { margin-top: 0; flex-wrap: nowrap; }
+}
+@media (max-width: 767px) {
+  .contact-list { margin-top: 1rem; padding-top: 1.25rem; }
 }
 
 /* Contact page, two columns: the form card reaches down to the bottom of the

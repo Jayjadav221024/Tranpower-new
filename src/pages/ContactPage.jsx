@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Mail, MessageCircle } from 'lucide-react';
 import SEO from '../components/common/SEO';
 import { publicApi } from '../api/client';
 import { GROUP_OFFICES, UNIVERSAL_EMAIL, WHATSAPP_DIVISIONS, whatsappLink, officeMapEmbed } from '../data/company';
@@ -72,20 +73,26 @@ export default function ContactPage() {
           <div style={{ display: 'flex', flexDirection: 'column', gap: '2.5rem' }}>
             
             {/* One email for everything (routed to Baroda), WhatsApp by division. */}
-            <div className="rfq-contact-details contact-direct" style={{ marginTop: 0, borderTop: 'none', paddingTop: 0 }}>
-              <div>
-                <strong>✉️ Email (all enquiries)</strong>
-                <span><a href={`mailto:${UNIVERSAL_EMAIL}`} style={{ color: 'inherit' }}>{UNIVERSAL_EMAIL}</a></span>
-              </div>
-              <div>
-                <strong>💬 WhatsApp a division</strong>
-                <span className="rfq-wa-buttons">
-                  {WHATSAPP_DIVISIONS.map((d) => (
-                    <a key={d.key} className="rfq-wa-btn" href={whatsappLink(d)} target="_blank" rel="noopener noreferrer">{d.label}</a>
-                  ))}
-                </span>
-              </div>
-            </div>
+            <ul className="contact-list contact-direct">
+              <li className="contact-item contact-card">
+                <span className="contact-icon"><Mail size={20} aria-hidden="true" /></span>
+                <div className="contact-text">
+                  <span className="contact-label">Email for all enquiries</span>
+                  <a className="contact-value" href={`mailto:${UNIVERSAL_EMAIL}`}>{UNIVERSAL_EMAIL}</a>
+                </div>
+              </li>
+              <li className="contact-item contact-card">
+                <span className="contact-icon contact-icon-wa"><MessageCircle size={20} aria-hidden="true" /></span>
+                <div className="contact-text">
+                  <span className="contact-label">WhatsApp a division</span>
+                  <span className="rfq-wa-buttons">
+                    {WHATSAPP_DIVISIONS.map((d) => (
+                      <a key={d.key} className="rfq-wa-btn" href={whatsappLink(d)} target="_blank" rel="noopener noreferrer">{d.label}</a>
+                    ))}
+                  </span>
+                </div>
+              </li>
+            </ul>
 
             {/* Submission Form */}
             <div className="contact-form-card" style={{ background: '#fff', border: '1px solid var(--border)', borderRadius: '16px', padding: '2.5rem' }}>

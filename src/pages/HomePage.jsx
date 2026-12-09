@@ -41,7 +41,7 @@ export default function HomePage() {
         keywords="FRP gratings, fiberglass cable trays, industrial gear boxes, switchgear panels, pultruded profiles, Transpower"
       />
       <HeroCarousel pageData={data} />
-      <ProductCatalog />
+      <ProductCatalog showBadge={false} />
       <Suspense fallback={<div className="home-below-fold-fallback" aria-busy="true" />}>
         <HomeBelowFold />
       </Suspense>

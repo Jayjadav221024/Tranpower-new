@@ -303,7 +303,7 @@ export const RFQ_PRODUCTS = [
    starts on the first option. Motor brand pages are all "electric-motors". */
 const RFQ_BY_PRODUCT_ID = {
   'electric-motors': 'electric-motors',
-  'switchgears': 'switchgears', distribution: 'switchgears', control: 'switchgears', mcb: 'switchgears', sinova: 'switchgears',
+  'switchgears': 'switchgears', 'siemens-switchgear': 'switchgears', distribution: 'switchgears', control: 'switchgears', mcb: 'switchgears', sinova: 'switchgears',
   'gear-boxes': 'gearboxes', 'robus-gearbox': 'gearboxes', 'qubo-gearbox': 'gearboxes',
   'frp-products': 'frp-products',
   'molded-gratings': 'frp-products', 'meniscus-top': 'frp-products', 'grit-top': 'frp-products', 'chequered-plate': 'frp-products',

@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
+import { Mail, MessageCircle, Phone } from 'lucide-react';
 import { publicApi } from '../../api/client';
 import { RFQ_PRODUCTS, rfqProductForPath } from '../../data/products';
 import { UNIVERSAL_EMAIL, WHATSAPP_DIVISIONS, whatsappLink } from '../../data/company';
@@ -82,30 +83,35 @@ export default function RfqForm() {
           <h2>Request a <span className="text-orange">B2B Quote</span></h2>
           <p>Get technical consultation, CAD drawings, and factory direct price quotes tailored to your spec.</p>
           
-          <div className="rfq-contact-details">
-            <div>
-              <strong>💬 WhatsApp a division</strong>
-              <span className="rfq-wa-buttons">
-                {WHATSAPP_DIVISIONS.map((d) => (
-                  <a key={d.key} className="rfq-wa-btn" href={whatsappLink(d)} target="_blank" rel="noopener noreferrer">
-                    {d.label}
-                  </a>
-                ))}
-              </span>
-            </div>
-            <div>
-              <strong>📞 Call</strong>
-              <span style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
-                <a href="tel:+919825507517" style={{ minHeight: '44px', display: 'inline-flex', alignItems: 'center' }}>+91 98255 07517</a>
-              </span>
-            </div>
-            <div>
-              <strong>✉️ Email</strong>
-              <span style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem', fontSize: '0.92rem' }}>
-                <a href={`mailto:${UNIVERSAL_EMAIL}`} style={{ minHeight: '44px', display: 'inline-flex', alignItems: 'center', color: 'inherit' }}>{UNIVERSAL_EMAIL}</a>
-              </span>
-            </div>
-          </div>
+          <ul className="contact-list">
+            <li className="contact-item">
+              <span className="contact-icon contact-icon-wa"><MessageCircle size={20} aria-hidden="true" /></span>
+              <div className="contact-text">
+                <span className="contact-label">WhatsApp a division</span>
+                <span className="rfq-wa-buttons">
+                  {WHATSAPP_DIVISIONS.map((d) => (
+                    <a key={d.key} className="rfq-wa-btn" href={whatsappLink(d)} target="_blank" rel="noopener noreferrer">
+                      {d.label}
+                    </a>
+                  ))}
+                </span>
+              </div>
+            </li>
+            <li className="contact-item">
+              <span className="contact-icon"><Phone size={20} aria-hidden="true" /></span>
+              <div className="contact-text">
+                <span className="contact-label">Call us</span>
+                <a className="contact-value" href="tel:+919825507517">+91 98255 07517</a>
+              </div>
+            </li>
+            <li className="contact-item">
+              <span className="contact-icon"><Mail size={20} aria-hidden="true" /></span>
+              <div className="contact-text">
+                <span className="contact-label">Email us</span>
+                <a className="contact-value" href={`mailto:${UNIVERSAL_EMAIL}`}>{UNIVERSAL_EMAIL}</a>
+              </div>
+            </li>
+          </ul>
         </div>
 
         {/* Right Column: Request Form Card */}
