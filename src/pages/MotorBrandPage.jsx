@@ -95,16 +95,34 @@ export default function MotorBrandPage({ brand }) {
 
       <section className="mb-types">
         <div className="container">
-          <h2>{brand.name} motor types we supply</h2>
-          <ul className="mb-type-grid">
-            {types.map((t) => (
-              <li key={t.code}>
-                <span className="mb-type-code">{t.code}</span>
-                <strong>{t.title}</strong>
-                <span>{t.desc}</span>
-              </li>
-            ))}
-          </ul>
+          {brand.ranges ? (
+            <>
+              <h2>{brand.name} range we supply</h2>
+              <div className="mb-range-grid">
+                {brand.ranges.map((g, i) => (
+                  <div className="mb-range-group" key={g.group || i}>
+                    {g.group && <h3>{g.group}</h3>}
+                    <ul>
+                      {g.items.map((item) => <li key={item}>{item}</li>)}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+            </>
+          ) : (
+            <>
+              <h2>{brand.name} motor types we supply</h2>
+              <ul className="mb-type-grid">
+                {types.map((t) => (
+                  <li key={t.code}>
+                    <span className="mb-type-code">{t.code}</span>
+                    <strong>{t.title}</strong>
+                    <span>{t.desc}</span>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
 
           <h2 className="mb-specs-title">Key ratings</h2>
           <dl className="mb-specs">

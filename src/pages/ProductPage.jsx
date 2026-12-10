@@ -112,7 +112,7 @@ const PRODUCT_DEFAULTS = {
     benefit2: 'Low Vibration',
     benefit3: 'Long Bearing Life',
     benefit4: 'Wide Frame Range',
-    detailsText: 'Three-phase induction and energy-efficient motors supplied as an authorised channel partner for Siemens, Crompton Greaves, Innomotics, Hindustan Electric Motors and Rotomotive.',
+    detailsText: 'Three-phase induction and energy-efficient motors supplied as an authorised channel partner for Innomotics (Siemens is now Innomotics), CG Power and Industrial Solutions Limited (Crompton Greaves), ABB, Rotomotive and Hindustan.',
     benefitsText: 'Induction motor frames cut running costs on continuous-duty loads, with designs suitable for demanding chemical and engineering applications.',
     useText: 'Driving pumps, compressors, conveyors, agitators, fans and blowers across chemical, textile, water treatment and engineering plants.',
     productImage: '/assets/images/gearboxes_product.webp'
@@ -359,6 +359,10 @@ function ProductPageBody({ id }) {
     desc: b.desc,
     image: b.image,
     downloadUrl: b.brochure,
+    /* "Safe Area Motors (6)", … — or "8 motor ranges" for a flat list. */
+    rangeSummary: (b.ranges || []).map((g) =>
+      g.group ? `${g.group} (${g.items.length})` : `${g.items.length} motor ranges`
+    ),
   }));
 
   // Specifications and details for each gearbox sub-product
@@ -1129,9 +1133,9 @@ function ProductPageBody({ id }) {
     return (
       <>
         <SEO 
-          title="Industrial Electric Motors - Innomotics, CG Power, ABB, Crompton & Hindustan" 
-          description="Three-phase induction motors (IE2, IE3, IE4) and energy-efficient motors from Innomotics, CG Power, ABB, Crompton and Hindustan Electric Motors, supplied from Vadodara." 
-          keywords="Electric Motors, Innomotics motors, Siemens motors, CG Power motors, ABB motors, Crompton motors, Hindustan Electric Motors, IE3 motors, B2B motors Vadodara"
+          title="Industrial Electric Motors - Innomotics, CG Power, ABB, Hindustan & Rotomotive"
+          description="Safe area and flameproof three-phase induction motors (IE2, IE3, IE4) from Innomotics, CG Power, ABB, Hindustan Electric Motors and Rotomotive, supplied from Vadodara."
+          keywords="Electric Motors, Innomotics motors, Siemens motors, CG Power motors, ABB motors, Hindustan Electric Motors, Rotomotive motors, flameproof motors, IE3 motors, IE4 motors, B2B motors Vadodara"
         />
 
         {/* Top Dark Header */}
@@ -1149,10 +1153,10 @@ function ProductPageBody({ id }) {
               <div 
                 key={prod.id} 
                 className="motor-product-row"
-                style={{ 
-                  display: 'flex', 
-                  flexDirection: isEven ? 'row' : 'row-reverse', 
-                  alignItems: 'center', 
+                style={{
+                  display: 'flex',
+                  flexDirection: isEven ? 'row' : 'row-reverse',
+                  alignItems: 'center',
                   gap: '4rem',
                   flexWrap: 'wrap'
                 }}
@@ -1165,6 +1169,11 @@ function ProductPageBody({ id }) {
                   <p style={{ fontSize: '0.94rem', lineHeight: '1.6', color: 'var(--text-muted)', margin: 0 }}>
                     {prod.desc}
                   </p>
+                  {prod.rangeSummary?.length > 0 && (
+                    <ul className="motor-range-chips" aria-label={`${prod.title} range`}>
+                      {prod.rangeSummary.map((s) => <li key={s}>{s}</li>)}
+                    </ul>
+                  )}
                   <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
                     {prod.downloadUrl && (
                       <a 

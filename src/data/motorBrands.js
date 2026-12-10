@@ -14,7 +14,12 @@
 
    CG Power is the company that used to trade as Crompton Greaves; the existing
    Crompton Greaves industrial range, logo and brochure moved to it. Crompton
-   (Crompton Greaves Consumer Electricals) is listed separately. */
+   (Crompton Greaves Consumer Electricals) is listed separately.
+
+   `ranges` is the product list the Transpower team supplied (Dec 2026), shown
+   on each brand page under "range we supply" and summarised on the Motors
+   page. Each entry is { group, items }; a null group is a flat list. A brand
+   without `ranges` falls back to the generic MOTOR_TYPES cards. */
 
 /* What every brand page lists under "Motor types". */
 export const MOTOR_TYPES = [
@@ -35,6 +40,21 @@ export const MOTOR_BRANDS = [
     brochure: '/assets/siemens_innomotics_motors.pdf',
     types: ['IE2', 'IE3', 'IE4', 'EE'],
     desc: 'Innomotics low-voltage motors — the former Siemens motor range — with high protection degrees, robust cast-iron housings and efficient cooling. Built to international standards, with multiple mounting options for demanding plant environments.',
+    ranges: [
+      {
+        group: null,
+        items: [
+          'IE2 Efficiency Safe Area Motor',
+          'IE3 Efficiency Safe Area Motor',
+          'IE4 Efficiency Safe Area Motor',
+          'Flameproof Motors 1MB7 – IE3',
+          'Aluminium Housing 1LE7 – IE2',
+          'Aluminium Housing 1LE7 – IE3',
+          '1PQ0 Series IE3 & IE4 – separately cooled converter-duty motors for constant-torque applications',
+          '1LA8 N-Compact Motors – IE3',
+        ],
+      },
+    ],
     specs: {
       'Frame Size': '56 to 450',
       'Output Rating': '0.09 kW to 1000 kW',
@@ -53,6 +73,31 @@ export const MOTOR_BRANDS = [
     brochure: '/assets/crompton_motors.pdf',
     types: ['IE2', 'IE3', 'IE4', 'EE'],
     desc: 'CG Power three-phase induction motors with strong cast-iron housings and high degrees of protection. Totally enclosed fan-cooled designs that give reliable, energy-efficient service across industrial applications.',
+    ranges: [
+      {
+        group: 'Safe Area Motors',
+        items: [
+          'IE2 Efficiency Safe Area Motor',
+          'IE3 Efficiency Safe Area Motor',
+          'IE4 Efficiency Safe Area Motor',
+          'High Efficiency Motors – IE2 Aluminium',
+          'Premium Efficiency Motors – IE3 Aluminium',
+          'Next Generation IE3 & IE4 General Purpose Safe Area Motors',
+        ],
+      },
+      {
+        group: 'Hazardous Area Motors',
+        items: [
+          'IE2 Efficiency Flameproof Motor',
+          'IE3 Efficiency Flameproof Motor',
+          'Super Premium Efficiency Flameproof Motors – IE4',
+        ],
+      },
+      {
+        group: 'DC & Slip Ring Motors',
+        items: ['DC Motors', 'Slip Ring Motors'],
+      },
+    ],
     specs: {
       'Frame Size': '63 to 355',
       'Output Rating': '0.18 kW to 315 kW',
@@ -70,10 +115,106 @@ export const MOTOR_BRANDS = [
     brochure: null,
     types: ['IE2', 'IE3', 'IE4', 'EE'],
     desc: 'ABB low-voltage three-phase induction motors for process and general-purpose duty, available across the IE2, IE3 and IE4 efficiency classes. Tell us the rating and mounting you need and our motors desk will confirm the right frame.',
+    ranges: [
+      {
+        group: 'Safe Area Motors',
+        items: [
+          'M2BAN Series – IE2',
+          'M2BAX Series – IE2',
+          'M2BAX Series – IE3',
+          'M2BAX Series – IE4',
+        ],
+      },
+      {
+        group: 'Hazardous Area Motors',
+        items: [
+          'M2JAP Series – IE2',
+          'M2JAP Series – IE3',
+          'M2JAP Series – IE4',
+        ],
+      },
+    ],
     specs: {
       'Motor Type': 'Three-phase induction',
       'Efficiency Class': 'IE2, IE3, IE4',
       'Range': 'Energy-efficient & general-purpose',
+    },
+  },
+  {
+    id: 'hindustan-motor',
+    name: 'Hindustan',
+    title: 'Hindustan Electric Motors',
+    logo: '/assets/images/brand_hindustan.png',
+    image: '/assets/images/motor_hindustan_3d.png',
+    brochure: '/assets/hindustan_motors.pdf',
+    types: ['IE2', 'IE3', 'IE4', 'EE'],
+    desc: 'Hindustan Electric Motors (HEM) are known for durability and high protection levels. Cast-iron housings and efficient cooling make them a fit for continuous industrial duty, with versatile mounting options.',
+    ranges: [
+      {
+        group: 'Safe Area Motors',
+        items: [
+          'IE2 Efficiency Safe Area Motor',
+          'IE3 Efficiency Safe Area Motor',
+          'IE4 Efficiency Safe Area Motor',
+          'Two-Speed Induction Motors',
+          'Cooling Tower Induction Motors',
+          'Crane & Hoist Duty Squirrel Cage Induction Motors – IE2',
+        ],
+      },
+      {
+        group: 'Hazardous Area Motors',
+        items: [
+          'IE2 Efficiency Flameproof Motor',
+          'IE3 Efficiency Flameproof Motor',
+        ],
+      },
+    ],
+    specs: {
+      'Frame Size': '63 to 400',
+      'Output Rating': '0.12 kW to 315 kW',
+      'Body Material': 'FG200 Cast Iron',
+      'Duty Cycle': 'S1 Continuous Duty',
+      'Insulation Class': 'Class F with Class B temperature rise',
+    },
+  },
+  {
+    id: 'rotomotive-motor',
+    name: 'Rotomotive',
+    title: 'Rotomotive Motors & Industrial Gearboxes',
+    logo: '/assets/images/brand_rotomotive.png',
+    image: '/assets/images/motor_hero_photo.webp',
+    brochure: null,
+    types: ['IE2', 'IE3', 'IE4'],
+    desc: 'Rotomotive three-phase induction motors for safe and hazardous areas, from IE2 to IE4, together with Rotomotive’s industrial gearbox series. Tell us the rating, duty and mounting and our motors desk will match the motor and gearbox to your drive.',
+    ranges: [
+      {
+        group: 'Safe Area Motors',
+        items: [
+          'IE2 Efficiency Safe Area Motor',
+          'IE3 Efficiency Safe Area Motor',
+          'IE4 Efficiency Safe Area Motor',
+        ],
+      },
+      {
+        group: 'Hazardous Area Motors',
+        items: ['REVVO Exd Series Flameproof Motors'],
+      },
+      {
+        group: 'Industrial Gearboxes',
+        items: [
+          'QUBO – Worm Gearboxes',
+          'MAGNUS – In-Line Helical Gearboxes',
+          'BEVOX – Heli-Bevel Gearboxes',
+          'STON – Parallel Shaft Helical Gearboxes',
+          'ENDURO – Bevel Helical Gearboxes',
+        ],
+      },
+    ],
+    specs: {
+      'Motor Type': 'Three-phase induction',
+      'Efficiency Class': 'IE2, IE3, IE4',
+      'Hazardous Area': 'REVVO Exd flameproof series',
+      'Gearbox Series': 'QUBO, MAGNUS, BEVOX, STON, ENDURO',
     },
   },
   {
@@ -89,23 +230,6 @@ export const MOTOR_BRANDS = [
       'Motor Type': 'Three-phase induction',
       'Efficiency Class': 'IE2, IE3',
       'Range': 'Energy-efficient & general-purpose',
-    },
-  },
-  {
-    id: 'hindustan-motor',
-    name: 'Hindustan',
-    title: 'Hindustan Electric Motors',
-    logo: '/assets/images/brand_hindustan.png',
-    image: '/assets/images/motor_hindustan_3d.png',
-    brochure: '/assets/hindustan_motors.pdf',
-    types: ['IE2', 'IE3', 'EE'],
-    desc: 'Hindustan Electric Motors (HEM) are known for durability and high protection levels. Cast-iron housings and efficient cooling make them a fit for continuous industrial duty, with versatile mounting options.',
-    specs: {
-      'Frame Size': '63 to 400',
-      'Output Rating': '0.12 kW to 315 kW',
-      'Body Material': 'FG200 Cast Iron',
-      'Duty Cycle': 'S1 Continuous Duty',
-      'Insulation Class': 'Class F with Class B temperature rise',
     },
   },
 ];

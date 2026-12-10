@@ -162,6 +162,51 @@
   padding: 0.2rem 0.6rem;
   border-radius: 6px;
 }
+/* The team's product list, one card per group (safe area, hazardous area…). */
+.mb-range-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  gap: 1rem;
+  align-items: start;
+}
+.mb-range-group {
+  background: #fff;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 1.25rem 1.4rem;
+}
+.mb-range-group h3 {
+  margin: 0 0 0.8rem;
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--text-main);
+}
+.mb-range-group ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+.mb-range-group li {
+  position: relative;
+  padding-left: 1.2rem;
+  color: var(--text-muted);
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+.mb-range-group li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.6em;
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+  background: var(--accent-orange);
+}
+
 .mb-specs-title { margin-top: 2.5rem !important; }
 .mb-specs {
   margin: 0;
@@ -190,6 +235,24 @@
   text-decoration: none;
 }
 .mb-quote-link:hover { color: var(--accent-orange-deep); }
+
+/* Motors page (ProductPage, electric-motors): each brand row's range summary. */
+.motor-range-chips {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.motor-range-chips li {
+  padding: 0.35rem 0.75rem;
+  border-radius: 6px;
+  background: var(--accent-orange-tint);
+  color: var(--accent-orange-deep);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
 
 @media (max-width: 860px) {
   .mb-intro { grid-template-columns: 1fr; gap: 2rem; padding-top: 2.25rem; }

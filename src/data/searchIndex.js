@@ -26,11 +26,12 @@ import { DEPARTMENTS } from './company';
    ratings, brand names and the usual misspellings. */
 const RANGE = {
   'electric-motors': [
-    { id: 'innomotics-motor', title: 'Innomotics Motors (Siemens Motors)', sub: 'Formerly Siemens motors — IE2 / IE3 / IE4 three-phase induction', words: 'innomotics siemens induction ie2 ie3 ie4 ip55 cast iron electric brochure' },
-    { id: 'cg-power-motor',   title: 'CG Power Motors',           sub: 'Formerly Crompton Greaves — TEFC induction motors, IE2 to IE4',   words: 'cg power crompton greaves tefc induction ie2 ie3 ie4 electric brochure' },
-    { id: 'abb-motor',        title: 'ABB Motors',                sub: 'Three-phase induction motors, IE2 / IE3 / IE4',                  words: 'abb induction ie2 ie3 ie4 energy efficient electric' },
+    { id: 'innomotics-motor', title: 'Innomotics Motors (Siemens Motors)', sub: 'Formerly Siemens motors — IE2 / IE3 / IE4, flameproof 1MB7, 1LE7, 1PQ0, 1LA8', words: 'innomotics siemens induction ie2 ie3 ie4 ip55 cast iron electric brochure safe area flameproof flame proof 1mb7 1le7 1pq0 1la8 n-compact aluminium aluminum converter duty' },
+    { id: 'cg-power-motor',   title: 'CG Power Motors',           sub: 'Formerly Crompton Greaves — safe area, flameproof, DC and slip ring motors', words: 'cg power crompton greaves tefc induction ie2 ie3 ie4 electric brochure safe area hazardous flameproof flame proof dc motor slip ring aluminium aluminum' },
+    { id: 'abb-motor',        title: 'ABB Motors',                sub: 'M2BAN / M2BAX safe area and M2JAP flameproof, IE2 to IE4',     words: 'abb induction ie2 ie3 ie4 energy efficient electric m2ban m2bax m2jap safe area hazardous flameproof' },
+    { id: 'hindustan-motor',  title: 'Hindustan Electric Motors', sub: 'Safe area, flameproof, two-speed, cooling tower and crane duty', words: 'hindustan hem cast iron s1 class f induction brochure ie2 ie3 ie4 safe area hazardous flameproof two speed cooling tower crane hoist squirrel cage' },
+    { id: 'rotomotive-motor', title: 'Rotomotive Motors & Industrial Gearboxes', sub: 'IE2 to IE4 motors, REVVO flameproof, QUBO / MAGNUS / BEVOX / STON / ENDURO gearboxes', words: 'rotomotive induction ie2 ie3 ie4 safe area hazardous flameproof revvo exd gearbox gear box qubo worm magnus inline in-line helical bevox heli-bevel ston parallel shaft enduro bevel helical' },
     { id: 'crompton-motor',   title: 'Crompton Motors',           sub: 'Three-phase induction and energy-efficient motors',              words: 'crompton induction ie2 ie3 energy efficient electric' },
-    { id: 'hindustan-motor',  title: 'Hindustan Electric Motors', sub: 'HEM cast-iron motors for S1 continuous duty',                   words: 'hindustan hem cast iron s1 class f induction brochure' },
   ],
   'switchgears': [
     { id: 'control',      title: 'Low Voltage Control Products',            sub: 'Contactors, overload relays, MPCBs and SIMOCODE',              words: 'contactor relay mpcb simocode motor protection starter control switchgear siemens' },
@@ -55,7 +56,7 @@ const RANGE = {
 
 /* What people actually type for each product type, title aside. */
 const TYPE_WORDS = {
-  'electric-motors': 'motor motors moter morter induction three phase siemens crompton hindustan innomotics abb cg power',
+  'electric-motors': 'motor motors moter morter induction three phase siemens crompton hindustan innomotics abb cg power rotomotive flameproof',
   'switchgears':     'switchgear switch gear swichgear mcc acb mccb mcb panel breaker siemens sinoplus sinova',
   'gear-boxes':      'gearbox gear box gearboxes gearmotor helical worm rotomotive reducer',
   'frp-products':    'frp grp fiberglass fibreglass composite grating gratings gratting walkway platform cable tray cabletray cabel tray ladder perforated',
