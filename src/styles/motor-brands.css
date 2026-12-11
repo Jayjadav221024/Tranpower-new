@@ -206,6 +206,56 @@
   border-radius: 2px;
   background: var(--accent-orange);
 }
+/* A range with its own brochure: name on the left, download on the right. */
+.mb-range-group li.has-brochure {
+  display: flex;
+  flex-wrap: wrap;           /* buttons drop under the name when it is tight */
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 0.75rem;
+  max-width: 640px;          /* keeps the button near its name in a wide card */
+}
+.mb-range-group li.has-brochure > span:first-child { flex: 1 1 11rem; }
+/* The bullet follows the name's first line, not the taller button row. */
+.mb-range-group li.has-brochure::before { display: none; }
+.mb-range-group li.has-brochure > span:first-child { position: relative; }
+.mb-range-group li.has-brochure > span:first-child::before {
+  content: '';
+  position: absolute;
+  left: -1.2rem;
+  top: 0.6em;
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+  background: var(--accent-orange);
+}
+.mb-range-docs {
+  flex: 0 0 auto;
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.4rem;
+}
+.mb-range-pdf {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 32px;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--accent-orange);
+  border-radius: 6px;
+  color: var(--accent-orange-deep);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.15s, color 0.15s;
+}
+.mb-range-pdf:hover,
+.mb-range-pdf:focus-visible {
+  background: var(--accent-orange);
+  color: #fff;
+}
 
 .mb-specs-title { margin-top: 2.5rem !important; }
 .mb-specs {

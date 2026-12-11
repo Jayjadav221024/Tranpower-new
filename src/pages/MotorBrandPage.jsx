@@ -103,7 +103,36 @@ export default function MotorBrandPage({ brand }) {
                   <div className="mb-range-group" key={g.group || i}>
                     {g.group && <h3>{g.group}</h3>}
                     <ul>
-                      {g.items.map((item) => <li key={item}>{item}</li>)}
+                      {g.items.map((item) => {
+                        const { name, brochure, catalogue } = typeof item === 'string' ? { name: item } : item;
+                        const docs = [
+                          brochure && { label: 'Brochure', href: brochure },
+                          catalogue && { label: 'Catalogue', href: catalogue },
+                        ].filter(Boolean);
+                        return (
+                          <li key={name} className={docs.length ? 'has-brochure' : undefined}>
+                            <span>{name}</span>
+                            {docs.length > 0 && (
+                              <span className="mb-range-docs">
+                                {docs.map((d) => (
+                                  <a
+                                    key={d.href}
+                                    className="mb-range-pdf"
+                                    href={d.href}
+                                    download
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    aria-label={`Download ${name} ${d.label.toLowerCase()} (PDF)`}
+                                  >
+                                    <Download size={14} aria-hidden="true" />
+                                    {d.label}
+                                  </a>
+                                ))}
+                              </span>
+                            )}
+                          </li>
+                        );
+                      })}
                     </ul>
                   </div>
                 ))}

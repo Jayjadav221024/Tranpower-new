@@ -18,8 +18,10 @@
 
    `ranges` is the product list the Transpower team supplied (Dec 2026), shown
    on each brand page under "range we supply" and summarised on the Motors
-   page. Each entry is { group, items }; a null group is a flat list. A brand
-   without `ranges` falls back to the generic MOTOR_TYPES cards. */
+   page. Each entry is { group, items }; a null group is a flat list. An item
+   is a name, or { name, brochure, catalogue } to give that range its own PDF
+   downloads (either key may be left out).
+   A brand without `ranges` falls back to the generic MOTOR_TYPES cards. */
 
 /* What every brand page lists under "Motor types". */
 export const MOTOR_TYPES = [
@@ -43,13 +45,22 @@ export const MOTOR_BRANDS = [
     ranges: [
       {
         group: null,
+        /* Brochures: Innomotics' June 2026 1LE7 PDFs and the 1MB7 brochure
+           (Oct 2025) and catalogue (July 2026), sent by the Transpower team in
+           Dec 2026. The IE3 & IE4 brochure covers both classes; IE4 also has
+           its own. Crane duty was added with its brochure. */
         items: [
-          'IE2 Efficiency Safe Area Motor',
-          'IE3 Efficiency Safe Area Motor',
-          'IE4 Efficiency Safe Area Motor',
-          'Flameproof Motors 1MB7 – IE3',
-          'Aluminium Housing 1LE7 – IE2',
-          'Aluminium Housing 1LE7 – IE3',
+          { name: 'IE2 Efficiency Safe Area Motor', brochure: '/assets/innomotics_1le7_ie2_severe_duty.pdf' },
+          { name: 'IE3 Efficiency Safe Area Motor', brochure: '/assets/innomotics_1le7_ie3_ie4_severe_duty.pdf' },
+          { name: 'IE4 Efficiency Safe Area Motor', brochure: '/assets/innomotics_1le7_ie4_severe_duty.pdf' },
+          { name: 'Crane Duty Motors 1LE7 – IE2 (S4 duty)', brochure: '/assets/innomotics_1le7_crane_duty.pdf' },
+          {
+            name: 'Flameproof Motors 1MB7 – IE3',
+            brochure: '/assets/innomotics_1mb7_ie3_flameproof_brochure.pdf',
+            catalogue: '/assets/innomotics_1mb7_flameproof_catalogue.pdf',
+          },
+          { name: 'Aluminium Housing 1LE7 – IE2', brochure: '/assets/innomotics_1le7_aluminium_housing.pdf' },
+          { name: 'Aluminium Housing 1LE7 – IE3', brochure: '/assets/innomotics_1le7_aluminium_housing.pdf' },
           '1PQ0 Series IE3 & IE4 – separately cooled converter-duty motors for constant-torque applications',
           '1LA8 N-Compact Motors – IE3',
         ],

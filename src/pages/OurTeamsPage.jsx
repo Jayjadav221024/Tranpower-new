@@ -3,9 +3,7 @@ import SEO from '../components/common/SEO';
 import { UNIVERSAL_EMAIL } from '../data/company';
 import '../styles/teams.css';
 
-/* "Messages from Our Leaders", in display order. No message has been supplied
-   for Mr. Tushar Mehta yet: his text is lorem ipsum filler, the same stand-in
-   the About page carries, and must be replaced before this goes live. */
+/* "Messages from Our Leaders", in display order. */
 const LEADERS = [
   {
     name: 'Mr. Hemant Patel',
@@ -23,7 +21,7 @@ const LEADERS = [
     name: 'Mr. Tushar Mehta',
     role: 'Director – Sales',
     image: '/assets/images/tushar_mehta.jpg',
-    message: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.',
+    message: 'I believe every customer should be able to count on the same standard of service from every company in the Transpower Group. That starts with listening, understanding what is at stake, and recommending a solution that meets their needs. As Director – Sales, I take responsibility for how we serve our customers across the Group and expect every sales team to follow through on its commitments. Whether a customer is planning a new project or sourcing a critical replacement, they can expect sound technical advice, timely updates, and dependable support after delivery.',
   },
 ];
 

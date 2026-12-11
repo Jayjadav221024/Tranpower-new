@@ -31,12 +31,11 @@ const DEFAULT_ABOUT = {
   leaderRole2: 'General Manager',
   leaderQuote2: '"As a General Manager, I am honored to lead a professional team that is dedicated to the company\'s vision & mission. Our commitment to excellence drives everything we do, from delivering outstanding products and services to providing exceptional customer support. We believe in fostering a culture of integrity, teamwork, innovation & excellence within our organization. This culture not only empowers our employees but also ensures that we consistently exceed our customers\' expectations. Thank you for your interest in our organization. We look forward to the opportunity to serve you better."',
   /* The photograph is his own, cropped square to head and shoulders to sit
-     with the other two. No message has been supplied yet: the text below is
-     lorem ipsum filler and must be replaced before this goes live. */
+     with the other two. */
   leaderImg3: '/assets/images/tushar_mehta.jpg',
   leaderName3: 'Mr. Tushar Mehta',
   leaderRole3: 'Director – Sales',
-  leaderQuote3: '"Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur."'
+  leaderQuote3: '"I believe every customer should be able to count on the same standard of service from every company in the Transpower Group. That starts with listening, understanding what is at stake, and recommending a solution that meets their needs. As Director – Sales, I take responsibility for how we serve our customers across the Group and expect every sales team to follow through on its commitments. Whether a customer is planning a new project or sourcing a critical replacement, they can expect sound technical advice, timely updates, and dependable support after delivery."'
 };
 
 /* leaderImg1…3 / leaderName1…3 / leaderRole1…3 / leaderQuote1…3 above are

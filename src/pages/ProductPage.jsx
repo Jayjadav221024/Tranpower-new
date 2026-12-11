@@ -5,6 +5,8 @@ import { publicApi, assetUrl } from '../api/client';
 import SEO from '../components/common/SEO';
 import SEOKeywordsBlock from '../components/common/SEOKeywordsBlock';
 import RfqForm from '../components/site/RfqForm';
+import BrochureLinks from '../components/site/BrochureLinks';
+import { PRODUCT_BROCHURES } from '../data/brochures';
 import { requestQuote } from '../utils/quote';
 import { rfqProductForPath } from '../data/products';
 import MotorBrandPage from './MotorBrandPage';
@@ -665,6 +667,8 @@ function ProductPageBody({ id }) {
           </div>
         </div>
 
+        <BrochureLinks docs={PRODUCT_BROCHURES[productKey]} />
+
         {/* Main Products Grid */}
         <div className="container" style={{ padding: '4rem 1.5rem', display: 'flex', flexDirection: 'column', gap: '5rem' }}>
           {CABLETRAY_SUB_PRODUCTS.map((prod, index) => {
@@ -904,6 +908,8 @@ function ProductPageBody({ id }) {
           </div>
         </div>
 
+        <BrochureLinks docs={PRODUCT_BROCHURES[productKey]} />
+
         {FRP_SECTIONS.map((section) => (
           <section key={section.heading} className="container" style={{ padding: '3.5rem 1.5rem 1rem', display: 'flex', flexDirection: 'column', gap: '4rem' }}>
             <h2 style={{ fontSize: '1.6rem', fontWeight: 800, margin: 0, paddingBottom: '0.75rem', borderBottom: '2px solid var(--accent-orange)' }}>
@@ -954,6 +960,8 @@ function ProductPageBody({ id }) {
             <h1 style={{ color: '#ffffff', fontSize: '2.2rem', margin: 0, fontWeight: '700', letterSpacing: '0.5px' }}>Molded FRP Gratings</h1>
           </div>
         </div>
+
+        <BrochureLinks docs={PRODUCT_BROCHURES[productKey]} />
 
         {/* Main Products Grid */}
         <div className="container" style={{ padding: '4rem 1.5rem', display: 'flex', flexDirection: 'column', gap: '5rem' }}>
@@ -1641,6 +1649,7 @@ function ProductPageBody({ id }) {
             >
               Request a Quotation
             </button>
+            <BrochureLinks docs={PRODUCT_BROCHURES[productKey]} stacked />
           </div>
 
         </div>

@@ -26,7 +26,7 @@ import { DEPARTMENTS } from './company';
    ratings, brand names and the usual misspellings. */
 const RANGE = {
   'electric-motors': [
-    { id: 'innomotics-motor', title: 'Innomotics Motors (Siemens Motors)', sub: 'Formerly Siemens motors — IE2 / IE3 / IE4, flameproof 1MB7, 1LE7, 1PQ0, 1LA8', words: 'innomotics siemens induction ie2 ie3 ie4 ip55 cast iron electric brochure safe area flameproof flame proof 1mb7 1le7 1pq0 1la8 n-compact aluminium aluminum converter duty' },
+    { id: 'innomotics-motor', title: 'Innomotics Motors (Siemens Motors)', sub: 'Formerly Siemens motors — IE2 / IE3 / IE4, flameproof 1MB7, 1LE7, 1PQ0, 1LA8', words: 'innomotics siemens induction ie2 ie3 ie4 ip55 cast iron electric brochure safe area flameproof flame proof 1mb7 1le7 1pq0 1la8 n-compact aluminium aluminum converter duty severe duty crane hoist s4' },
     { id: 'cg-power-motor',   title: 'CG Power Motors',           sub: 'Formerly Crompton Greaves — safe area, flameproof, DC and slip ring motors', words: 'cg power crompton greaves tefc induction ie2 ie3 ie4 electric brochure safe area hazardous flameproof flame proof dc motor slip ring aluminium aluminum' },
     { id: 'abb-motor',        title: 'ABB Motors',                sub: 'M2BAN / M2BAX safe area and M2JAP flameproof, IE2 to IE4',     words: 'abb induction ie2 ie3 ie4 energy efficient electric m2ban m2bax m2jap safe area hazardous flameproof' },
     { id: 'hindustan-motor',  title: 'Hindustan Electric Motors', sub: 'Safe area, flameproof, two-speed, cooling tower and crane duty', words: 'hindustan hem cast iron s1 class f induction brochure ie2 ie3 ie4 safe area hazardous flameproof two speed cooling tower crane hoist squirrel cage' },
@@ -44,8 +44,8 @@ const RANGE = {
     { id: 'qubo-gearbox',  title: 'Rotomotive QUBO Worm Gear Box',     sub: 'Compact worm gearboxes, sizes 25 to 150',    words: 'rotomotive qubo worm gearbox reducer' },
   ],
   'frp-products': [
-    { id: 'molded-gratings', title: 'FRP Gratings',    sub: 'Meniscus, grit and chequered top molded gratings', words: 'frp grp fiberglass molded moulded grating gratings walkway platform' },
-    { id: 'cable-trays',     title: 'FRP Cable Trays', sub: 'Ladder and perforated composite cable trays',      words: 'frp grp cable tray cabletray ladder perforated' },
+    { id: 'molded-gratings', title: 'FRP Gratings',    sub: 'Meniscus, grit and chequered top molded gratings', words: 'frp grp fiberglass molded moulded grating gratings walkway platform brochure pdf' },
+    { id: 'cable-trays',     title: 'FRP Cable Trays', sub: 'Ladder and perforated composite cable trays',      words: 'frp grp cable tray cabletray ladder perforated brochure pdf' },
     { id: 'meniscus-top',    title: 'Meniscus Top FRP Grating',    sub: 'Concave slip-resistant surface for wet and oily areas',  words: 'meniscus concave molded moulded grating frp grp fiberglass walkway' },
     { id: 'grit-top',        title: 'Grit Top FRP Grating',        sub: 'Quartz-grit surface for maximum traction',              words: 'grit quartz anti slip molded moulded grating frp grp fiberglass' },
     { id: 'chequered-plate', title: 'Chequered Plate FRP Grating', sub: 'Solid laminated top sheet over a molded grid',          words: 'chequered checkered plate covered grating trench cover frp grp' },

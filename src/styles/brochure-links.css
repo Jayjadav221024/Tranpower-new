@@ -1,0 +1,48 @@
+/* PDF brochure buttons (components/site/BrochureLinks.jsx). */
+
+.brochure-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding-top: 2rem;
+  padding-bottom: 0.5rem;
+}
+.brochure-links--stacked {
+  flex-direction: column;
+  padding: 0;
+}
+
+.brochure-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 48px;
+  padding: 0.65rem 1.2rem;
+  border: 2px solid var(--accent-orange);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--accent-orange-deep);
+  font-weight: 700;
+  font-size: 0.9rem;
+  text-decoration: none;
+  transition: background-color 0.15s, color 0.15s;
+}
+.brochure-links--stacked .brochure-link { justify-content: center; }
+.brochure-link:hover,
+.brochure-link:focus-visible {
+  background: var(--accent-orange);
+  color: #fff;
+}
+.brochure-link svg { flex: 0 0 auto; }
+.brochure-link__meta {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  font-weight: 600;
+  font-size: 0.78rem;
+  opacity: 0.75;
+}
+
+@media (max-width: 560px) {
+  .brochure-links { flex-direction: column; }
+  .brochure-link { justify-content: center; }
+}
