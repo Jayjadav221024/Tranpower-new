@@ -1,5 +1,6 @@
 import { Suspense } from 'react';
 import { Outlet } from 'react-router-dom';
+import { StepDone } from '../lib/takeover';
 import SiteHeader from '../components/site/SiteHeader';
 import SiteFooter from '../components/site/SiteFooter';
 import StickyActions from '../components/common/StickyActions';
@@ -23,6 +24,7 @@ export default function PublicLayout() {
             the content area only — the header and footer never blank out. */}
         <Suspense fallback={<div className="route-fallback" aria-busy="true" />}>
           <Outlet />
+          <StepDone name="page" />
         </Suspense>
       </main>
       <StickyActions />

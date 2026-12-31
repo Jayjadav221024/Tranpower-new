@@ -1,0 +1,52 @@
+.grating-sizes {
+  padding: 0 1.5rem 4rem;
+  scroll-margin-top: 6rem;
+}
+
+.grating-sizes h2 {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: var(--text-main);
+  margin: 0 0 0.75rem;
+}
+
+.grating-sizes p {
+  max-width: 70ch;
+  margin: 0 0 1.5rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+/* On a phone the table scrolls sideways inside its frame, not the whole page. */
+.grating-sizes-scroll {
+  overflow-x: auto;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  background: var(--bg-card);
+}
+
+.grating-sizes table {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: collapse;
+  font-size: 0.94rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.grating-sizes th,
+.grating-sizes td {
+  padding: 0.9rem 1.1rem;
+  text-align: left;
+  white-space: nowrap;
+  color: var(--text-main);
+}
+
+.grating-sizes thead th {
+  background: var(--bg-ink);
+  color: var(--text-on-dark);
+  font-weight: 700;
+}
+
+.grating-sizes tbody tr + tr > * {
+  border-top: 1px solid var(--border-color);
+}

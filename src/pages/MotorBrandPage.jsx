@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { imageSize } from '../utils/imageSize';
 import { Download, FileText, MessageCircle, ArrowRight } from 'lucide-react';
 import SEO from '../components/common/SEO';
 import { MOTOR_BRANDS, MOTOR_TYPES } from '../data/motorBrands';
@@ -20,9 +21,8 @@ export default function MotorBrandPage({ brand }) {
   return (
     <>
       <SEO
-        title={`${brand.title} – Authorised Dealer in Gujarat`}
+        title={`${brand.name} Motors: Authorised Dealer, Gujarat`}
         description={`${brand.title}: three-phase induction motors in ${brand.types.filter((t) => t !== 'EE').join(', ')} efficiency classes and energy-efficient motors, supplied by Transpower Technologies, Vadodara. Download the ${brand.name} brochure.`}
-        keywords={`${brand.name} motors, ${brand.name} motor dealer Vadodara, ${brand.name} IE3 motor Gujarat, three phase induction motor, energy efficient motor`}
       />
 
       <header className="mb-hero">
@@ -89,7 +89,7 @@ export default function MotorBrandPage({ brand }) {
         </div>
 
         <div className="mb-picture">
-          <img src={brand.image} alt={`${brand.title}`} decoding="async" fetchpriority="high" />
+          <img src={brand.image} alt={brand.title} {...imageSize(brand.image)} decoding="async" fetchpriority="high" />
         </div>
       </section>
 

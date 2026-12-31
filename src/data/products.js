@@ -37,7 +37,7 @@ export const HERO_PRODUCTS = [
     badge: 'Authorised Siemens partner for 50 years',
     prefix: 'SIEMENS',
     accent: 'SWITCHGEAR',
-    rest: '& MCCs',
+    rest: '',
     desc: 'Siemens air circuit breakers, MCCBs, motor control centers and power distribution panels, supplied by a Siemens partner of 50 years.',
     pills: [
       { icon: ShieldCheck, text: 'Reliable Circuit Protection' },
@@ -81,7 +81,7 @@ export const HERO_PRODUCTS = [
   {
     slot: 0,
     rfq: 'frp-products',            // RFQ_PRODUCTS value the hero quote button selects
-    badge: 'Manufactured at Makarpura GIDC, Vadodara',
+    badge: 'Supplied from Makarpura GIDC, Vadodara',
     prefix: 'FRP',
     accent: 'GRATINGS',
     rest: '& CABLE TRAYS',
@@ -269,7 +269,7 @@ export const APPLICATIONS = [
     image: '/assets/images/switchgear_card.webp',
     imgAlt: 'Power Sub-Stations Switchgears & Cable Trays',
     title: 'Power Sub-Stations',
-    desc: 'Dielectric cable trays & switchgears eliminating ground fault risks.',
+    desc: 'Dielectric cable trays & switchgears that help reduce ground fault risks.',
   },
   {
     image: '/assets/images/hero_frp_grating.webp',

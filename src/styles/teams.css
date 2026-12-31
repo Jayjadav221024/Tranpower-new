@@ -39,9 +39,18 @@
 
 /* Division heads with their teams (OurTeamsPage.jsx). */
 .team-divisions {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
-  gap: 1.5rem;
+  --gap: 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;   /* a part-filled last row stays centred */
+  gap: var(--gap);
+}
+.team-divisions > .team-division { width: calc((100% - 2 * var(--gap)) / 3); }
+@media (max-width: 991px) {
+  .team-divisions > .team-division { width: calc((100% - var(--gap)) / 2); }
+}
+@media (max-width: 600px) {
+  .team-divisions > .team-division { width: 100%; }
 }
 .team-division {
   background: #fff;
@@ -98,16 +107,28 @@
 }
 .team-division-members .team-person h3 { font-size: 0.92rem; }
 .team-division-members .team-person p { font-size: 0.78rem; }
-.team-board-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(200px, 100%), 1fr));
-  gap: 1.5rem;
+/* Employees: five across on desktop, two on phones. Flex rather than grid so a
+   part-filled last row stays centred. */
+.team-employees {
+  --gap: 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--gap);
 }
-.team-board-grid .team-person {
+.team-employees .team-person {
+  width: calc((100% - 4 * var(--gap)) / 5);
   background: #fff;
   border: 1px solid #e2e8f0;
   border-radius: 16px;
-  padding: 1.5rem 1rem;
+  padding: 1.5rem 0.75rem 1.25rem;
+}
+@media (max-width: 991px) {
+  .team-employees .team-person { width: calc((100% - 2 * var(--gap)) / 3); }
+}
+@media (max-width: 600px) {
+  .team-employees { --gap: 0.75rem; }
+  .team-employees .team-person { width: calc((100% - var(--gap)) / 2); }
 }
 
 /* ── "Messages from Our Leaders" cards (OurTeamsPage.jsx) ──────────────────

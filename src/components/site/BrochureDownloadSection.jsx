@@ -80,7 +80,7 @@ export default function BrochureDownloadSection() {
               </div>
             </div>
             <div className="brochure-highlights">
-              <h4>What's inside the catalog:</h4>
+              <h3>What's inside the catalog:</h3>
               {/* Listed in the site's product sequence: motors, gearboxes, FRP
                   gratings, cable trays (the brochure has no switchgear chapter). */}
               <ul>

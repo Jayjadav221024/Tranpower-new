@@ -4,6 +4,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@radix-ui/react-tabs";
 import { Layout, Pointer, Zap } from "lucide-react";
 
 import { Button } from "./button";
+import { imageSize } from "../../utils/imageSize"
 
 interface TabContent {
   badge: string;
@@ -432,7 +433,9 @@ const Feature108 = ({
 
   return (
     <>
-      <style>{STYLE}</style>
+      {/* As raw text: written the usual way, its quotes come out as &quot; in the
+          pre-built HTML, and a stylesheet does not decode those. */}
+      <style dangerouslySetInnerHTML={{ __html: STYLE }} />
       <section className="f108-section" ref={sectionRef}>
         <div className="f108-grid">
           <div className="f108-header">
@@ -484,7 +487,7 @@ const Feature108 = ({
                     <div className="f108-image-col">
                       <img
                         src={tab.content.imageSrc}
-                        alt={tab.content.imageAlt}
+                        alt={tab.content.imageAlt} {...imageSize(tab.content.imageSrc)}
                       />
                     </div>
                   </div>

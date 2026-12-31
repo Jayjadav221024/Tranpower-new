@@ -3,7 +3,10 @@ export function formatDate(value, { long = false } = {}) {
   const d = new Date(value);
   return Number.isNaN(d.getTime())
     ? '—'
-    : d.toLocaleDateString(undefined, {
+    /* Fixed locale and time zone: the date is written into the page when the site
+       is built, and must read the same in every visitor's browser. */
+    : d.toLocaleDateString('en-IN', {
+        timeZone: 'Asia/Kolkata',
         day: 'numeric',
         month: long ? 'long' : 'short',
         year: 'numeric',

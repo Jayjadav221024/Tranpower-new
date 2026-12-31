@@ -7,7 +7,6 @@ import { GROUP_OFFICES, officeMapEmbed, officeDirections } from '../data/company
 import { MapPin, Phone, Mail, Navigation, Trophy } from 'lucide-react';
 import { CITIES, CITIES_BY_SIZE } from '../data/cities';
 import { CITY_ICONS } from '../components/site/PopularCitiesStrip';
-import SEOKeywordsBlock from '../components/common/SEOKeywordsBlock';
 import { scrollToHash } from '../utils/scroll';
 
 const OFFICES = GROUP_OFFICES;
@@ -17,8 +16,8 @@ const LOC_PARTS = [
 ];
 
 export default function LocationsPage() {
-  const title = 'Where We Supply';
-  const description = 'Transpower Technologies Pvt. Ltd. supplies high-performance FRP molded gratings, cable trays, industrial gearboxes, and electrical switchgears through our offices and extensive supply network in Vadodara, Ahmedabad, Anand, Ankleshwar, Bharuch, Surat, Rajkot, Godhra, Navsari, Vapi, Bhuj, Amreli, Dahod and Morbi.';
+  const title = 'Offices & Supply Cities in Gujarat';
+  const description = 'Transpower offices in Vadodara, Ankleshwar and Ahmedabad, and the 14 Gujarat cities we supply with FRP gratings, cable trays, gear boxes, motors and switchgear.';
 
   const jsonLd = [
     {
@@ -48,7 +47,6 @@ export default function LocationsPage() {
       <SEO
         title={title}
         description={description}
-        keywords="FRP gratings supplier Gujarat, industrial gear boxes Vadodara, switchgears Ankleshwar, Shreeraj Traders Ahmedabad, Techno Sales Ankleshwar"
         canonical="/locations"
         jsonLd={jsonLd}
       />
@@ -241,7 +239,6 @@ export default function LocationsPage() {
           </div>
         </div>
       </section>
-      <SEOKeywordsBlock placement="locations" />
     </>
   );
 }

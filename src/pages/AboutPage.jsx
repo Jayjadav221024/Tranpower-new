@@ -1,9 +1,9 @@
 import { useState, useEffect } from 'react';
 import SEO from '../components/common/SEO';
+import { localBusinessLd } from '../config/schema';
 import { publicApi } from '../api/client';
 import { BRANDS, ACHIEVEMENTS } from '../data/company';
 import Testimonials from '../components/site/Testimonials';
-import SEOKeywordsBlock from '../components/common/SEOKeywordsBlock';
 import CompanyTimeline from '../components/site/CompanyTimeline';
 import AwardPhotos from '../components/site/AwardPhotos';
 import { Link } from 'react-router-dom';
@@ -11,9 +11,9 @@ import '../styles/about.css';
 import '../styles/home-sections.css';
 
 const DEFAULT_ABOUT = {
-  aboutText: 'Transpower is a globally leading group and one of the prominent names in the Electro-Mechanical Industry. With over six decades of presence, Transpower has achieved consistent growth and built a reputable clientele. The company\'s unwavering commitment to learning, leadership, and innovation has secured its strong position in the Electro-Mechanical industry. We supply standard and certified switchgears, induction motors, and composite materials from our Vadodara Head Office, servicing industrial plants across chemical, marine, and power distribution projects.',
+  aboutText: 'Transpower is a Vadodara-based group and one of the established names in the Electro-Mechanical Industry. With over six decades of presence, Transpower has achieved consistent growth and built a reputable clientele. The company\'s unwavering commitment to learning, leadership, and innovation has secured its strong position in the Electro-Mechanical industry. We supply standard and certified switchgears, induction motors, and composite materials from our Vadodara Head Office, servicing industrial plants across chemical, marine, and power distribution projects.',
   phone: '+91 98255 07527',
-  emails: ['baroda@transpower.net.in'],
+  emails: ['sales@transpower.net.in'],
   address: '346 GIDC, Makarpura, Vadodara - 390010, Gujarat (India)',
   groupCompanies: [
     { name: 'APIDEL', desc: 'Value Delivered', logo: '/assets/images/logo_apidel.jpg' },
@@ -26,7 +26,7 @@ const DEFAULT_ABOUT = {
   leaderName1: 'Mr. Hemant Patel',
   leaderRole1: 'Director',
   leaderQuote1: '"Transpower\'s success is rooted in our unwavering commitment to excellence, innovation and customer satisfaction. With a dedicated workforce and cutting-edge technology, we continue to lead the Electro-Mechanical industry globally. Our goal is to provide an exceptional experience for our customers, ensuring joy and satisfaction in every interaction."',
-  leaderImg2: '/assets/images/kiran_parekh.png',
+  leaderImg2: '/assets/images/kiran_parekh.jpg',
   leaderName2: 'Mr. Kiran Parekh',
   leaderRole2: 'General Manager',
   leaderQuote2: '"As a General Manager, I am honored to lead a professional team that is dedicated to the company\'s vision & mission. Our commitment to excellence drives everything we do, from delivering outstanding products and services to providing exceptional customer support. We believe in fostering a culture of integrity, teamwork, innovation & excellence within our organization. This culture not only empowers our employees but also ensures that we consistently exceed our customers\' expectations. Thank you for your interest in our organization. We look forward to the opportunity to serve you better."',
@@ -61,8 +61,8 @@ export default function AboutPage() {
     <>
       <SEO 
         title="About Us" 
-        description="Transpower is a globally leading group and one of the prominent names in Electro-Mechanical Industry with a presence of over six decades." 
-        keywords="about Transpower, electro-mechanical group, FRP composites, Hemant Patel director, Kiran Parekh GM, Tushar Mehta sales director, Siemens Champions Club"
+        description="Transpower is a Vadodara-based electro-mechanical group with over six decades of presence, supplying switchgear, motors, gear boxes and FRP products in Gujarat."
+        jsonLd={localBusinessLd()}
       />
 
       {/* ── About Us Hero Section ── */}
@@ -142,7 +142,6 @@ export default function AboutPage() {
 
       {/* ── Testimonials (shared with the home page via data/company.js) ── */}
       <Testimonials />
-      <SEOKeywordsBlock placement="about" />
     </>
   );
 }

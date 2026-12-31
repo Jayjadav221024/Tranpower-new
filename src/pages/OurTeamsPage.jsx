@@ -14,7 +14,7 @@ const LEADERS = [
   {
     name: 'Mr. Kiran Parekh',
     role: 'General Manager',
-    image: '/assets/images/kiran_parekh.png',
+    image: '/assets/images/kiran_parekh.jpg',
     message: "As a General Manager, I am honored to lead a professional team that is dedicated to the company's vision & mission. Our commitment to excellence drives everything we do, from delivering outstanding products and services to providing exceptional customer support. We believe in fostering a culture of integrity, teamwork, innovation & excellence within our organization.",
   },
   {
@@ -30,15 +30,29 @@ const LEADERS = [
    Anand Umraniya and Jagruti Panchal were removed at the client's request. */
 const DIVISIONS = [
   {
+    name: 'Front Sales Team',
+    head: { name: 'Urjit Naik', designation: 'Front Sales Team Lead', image: '/assets/images/urjit_naik.jpg' },
+    team: [
+      { name: 'Rohan', designation: 'Front Sales Team' },
+      { name: 'Ashishkumar Kushvaha', designation: 'Front Sales Team', image: '/assets/images/ashishkumar_kushvaha.jpg' },
+      { name: 'Haard Trivedi', designation: 'Front Sales Team' },
+    ],
+  },
+  {
     name: 'Switchgear',
     head: { name: 'Viral Shah', designation: 'Switchgear Division Head', image: '/assets/images/viral_shah.jpg' },
-    team: [],
+    team: [
+      { name: 'Hevni', designation: 'Switchgear Team' },
+      { name: 'Unnati', designation: 'Switchgear Team' },
+    ],
   },
   {
     name: 'Motors',
     head: { name: 'Dhara Panchal', designation: 'Motors Division Head', image: '/assets/images/dhara_panchal.jpg' },
     team: [
       { name: 'Saji Varghese', designation: 'Motors Technical Specialist', image: '/assets/images/saji_varghese.jpg' },
+      { name: 'Rajesh Dutta', designation: 'Motors Team', image: '/assets/images/rajesh_dutta.jpg' },
+      { name: 'Divya Patel', designation: 'Motors Team', image: '/assets/images/divya_patel.jpg' },
     ],
   },
   {
@@ -56,12 +70,23 @@ const DIVISIONS = [
   },
 ];
 
-/* Board members who work across divisions rather than under one head. */
-const BOARD_MEMBERS = [
-  { name: 'Divya Patel', designation: 'Management Board Member', image: '/assets/images/divya_patel.jpg' },
-  { name: 'Ashishkumar Kushvaha', designation: 'Management Board Member', image: '/assets/images/ashishkumar_kushvaha.jpg' },
-  { name: 'Jaykumar Trivedi', designation: 'Management Board Member', image: '/assets/images/jaykumar_trivedi.jpg' },
-  { name: 'Sanjay Dhobi', designation: 'Management Board Member', image: '/assets/images/sanjay_dhobi.jpg' },
+/* Employees shown under the division cards, alphabetical. Names come from the
+   photo filenames the client supplied. Add a `designation` to show a job title
+   under the name; to place someone in a division, move them to its `team`. */
+const EMPLOYEES = [
+  { name: 'Danial', image: '/assets/images/employee_danial.jpg' },
+  { name: 'Forum Gor', image: '/assets/images/employee_forum_gor.jpg' },
+  { name: 'Gaurang Bhatt', image: '/assets/images/employee_gaurang_bhatt.jpg' },
+  { name: 'Hasmukh', image: '/assets/images/employee_hasmukh.jpg' },
+  { name: 'Hitesh', image: '/assets/images/employee_hitesh.jpg' },
+  { name: 'Jay Trivedi', image: '/assets/images/employee_jay_trivedi.jpg' },
+  { name: 'Jayesh Shah', image: '/assets/images/employee_jayesh_shah.jpg' },
+  { name: 'Laxmiben K', image: '/assets/images/employee_laxmiben_k.jpg' },
+  { name: 'Prashant', image: '/assets/images/employee_prashant.jpg' },
+  { name: 'Rajesh', image: '/assets/images/employee_rajesh.jpg' },
+  { name: 'Sanjay Dhobi', image: '/assets/images/employee_sanjay_dhobi.jpg' },
+  { name: 'Sonal Rajput', image: '/assets/images/employee_sonal_rajput.jpg' },
+  { name: 'Thakor', image: '/assets/images/employee_thakor.jpg' },
 ];
 
 const initialsOf = (name) => name.split(' ').map((n) => n[0]).join('');
@@ -75,7 +100,7 @@ function Person({ person, size = 100, head = false }) {
         <span className="team-person-initials" style={{ width: size, height: size }}>{initialsOf(person.name)}</span>
       )}
       <h3>{person.name}</h3>
-      <p>{person.designation}</p>
+      {person.designation && <p>{person.designation}</p>}
     </div>
   );
 }
@@ -85,8 +110,7 @@ export default function OurTeamsPage() {
     <>
       <SEO 
         title="Our Teams" 
-        description="Meet the Board of Management and leadership team behind Transpower Technologies Pvt. Ltd. in Vadodara, Gujarat."
-        keywords="Transpower team, Board of management, Viral Shah, Dhara Panchal, Rajesh Dutta, Urjit Naik, careers"
+        description="Meet the leaders and teams of Transpower Technologies Pvt. Ltd., Vadodara: front sales, switchgear, motors, FRP products and general industrial sales."
       />
 
       {/* Hero Header */}
@@ -99,7 +123,7 @@ export default function OurTeamsPage() {
           </nav>
           <h1 style={{ fontSize: 'clamp(1.75rem, 6vw, 2.5rem)', fontWeight: 900, letterSpacing: '-0.02em', color: '#fff', textAlign: 'center', marginLeft: 'auto', marginRight: 'auto' }}>Our Teams & Leadership</h1>
           <p className="locations-hero-lead" style={{ maxWidth: '680px', margin: '1rem auto 0', color: '#94a3b8', fontSize: '1rem', lineHeight: 1.6, textAlign: 'center' }}>
-            Meet the professional Board of Management directing divisions across electrical systems, motors, and composite materials.
+            Meet the leaders and sales teams behind our switchgear, motors and FRP products.
           </p>
         </div>
       </section>
@@ -138,7 +162,7 @@ export default function OurTeamsPage() {
         </div>
       </section>
 
-      {/* Board of Management List */}
+      {/* Divisions and employees */}
       <section style={{ padding: 'clamp(2.5rem, 7vw, 5rem) 0', background: '#ffffff' }}>
         <div className="container" style={{ maxWidth: '1100px', margin: '0 auto' }}>
           <div style={{ textAlign: 'center', marginBottom: 'clamp(2rem, 6vw, 4rem)' }}>
@@ -161,11 +185,11 @@ export default function OurTeamsPage() {
           </div>
 
           <div style={{ textAlign: 'center', margin: 'clamp(2.5rem, 6vw, 4rem) 0 1.5rem' }}>
-            <h2 style={{ fontSize: 'clamp(1.3rem, 4vw, 1.7rem)', fontWeight: '800', margin: 0 }}>Board of Management</h2>
+            <h2 style={{ fontSize: 'clamp(1.3rem, 4vw, 1.7rem)', fontWeight: '800', margin: 0 }}>Our Employees</h2>
           </div>
 
-          <div className="team-board-grid">
-            {BOARD_MEMBERS.map((m) => <Person key={m.name} person={m} />)}
+          <div className="team-employees">
+            {EMPLOYEES.map((m) => <Person key={m.name} person={m} size={120} />)}
           </div>
         </div>
       </section>

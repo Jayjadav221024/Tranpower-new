@@ -3,13 +3,15 @@ import { useParams, Link } from 'react-router-dom';
 import { BadgeCheck, Download } from 'lucide-react';
 import { publicApi, assetUrl } from '../api/client';
 import SEO from '../components/common/SEO';
-import SEOKeywordsBlock from '../components/common/SEOKeywordsBlock';
 import RfqForm from '../components/site/RfqForm';
 import BrochureLinks from '../components/site/BrochureLinks';
+import GratingSizes from '../components/site/GratingSizes';
 import { PRODUCT_BROCHURES } from '../data/brochures';
 import { requestQuote } from '../utils/quote';
+import { imageSize } from '../utils/imageSize';
 import { rfqProductForPath } from '../data/products';
 import MotorBrandPage from './MotorBrandPage';
+import NotFoundPage from './NotFoundPage';
 import { MOTOR_BRANDS, findMotorBrand } from '../data/motorBrands';
 import { LV_CONTROL_PRODUCTS } from '../data/lvControlProducts';
 import { LV_DISTRIBUTION_PRODUCTS } from '../data/lvDistributionProducts';
@@ -47,7 +49,7 @@ const PRODUCT_DEFAULTS = {
     benefit3: 'Long Life',
     benefit4: 'Easy Install',
     detailsText: 'Non-conductive ladder and perforated trough cable management trays engineered for high-voltage power stations and marine offshore platforms.',
-    benefitsText: 'Provides zero short-circuit risks, runs maintenance-free, and handles high physical load and spans in highly corrosive zones.',
+    benefitsText: 'Non-conductive, which lowers short-circuit risk, runs maintenance-free, and handles high physical load and spans in highly corrosive zones.',
     useText: 'Commonly utilized in chemical walkways, oil & gas decks, electrical substations, and coastal installations.',
     productImage: '/assets/images/cable_tray_product.webp'
   },
@@ -183,7 +185,7 @@ const PRODUCT_DEFAULTS = {
     benefit3: 'Corrosion Free',
     benefit4: 'High Stability',
     detailsText: 'FRP ladder type cable trays are built with rigid composite side profiles and rungs. They provide outstanding mechanical stability to route large, heavy high-voltage power cables in chemical plants.',
-    benefitsText: 'Ensures zero short-circuit risks, allows natural heat dissipation from cables, and operates without oxidation in acidic coastal zones.',
+    benefitsText: 'Non-conductive, which lowers short-circuit risk, allows natural heat dissipation from cables, and operates without oxidation in acidic coastal zones.',
     useText: 'Chemical processing units, power plants, and oil rigs.',
     productImage: '/assets/images/cabletray_ladder_3d.jpg'
   },
@@ -313,6 +315,8 @@ const PRODUCT_DEFAULTS = {
 export default function ProductPage() {
   const { id } = useParams();
   const brand = findMotorBrand(id);
+  /* An address that matches no product is a 404, not the cable-tray page. */
+  if (!brand && id !== 'siemens-switchgear' && !isKnownProduct(id)) return <NotFoundPage />;
   return (
     <>
       {brand ? <MotorBrandPage brand={brand} />
@@ -322,6 +326,9 @@ export default function ProductPage() {
     </>
   );
 }
+
+/* Ids with a page of their own below that have no PRODUCT_DEFAULTS entry. */
+const isKnownProduct = (id) => id === 'frp-products' || Object.prototype.hasOwnProperty.call(PRODUCT_DEFAULTS, id);
 
 function ProductPageBody({ id }) {
   const productKey = id || 'cable-trays';
@@ -408,9 +415,8 @@ function ProductPageBody({ id }) {
     return (
       <>
         <SEO 
-          title="Industrial Gear Boxes - Helical ROBUS & Worm QUBO Series" 
+          title="Industrial Gear Boxes: Helical & Worm" 
           description="Heavy-duty industrial gearboxes from Rotomotive. Helical ROBUS cast iron gearboxes and Worm QUBO series." 
-          keywords="Gear Boxes, industrial gearboxes, Rotomotive, ROBUS series, QUBO series, B2B gearboxes Vadodara"
         />
 
         {/* Top Dark Header */}
@@ -511,7 +517,7 @@ function ProductPageBody({ id }) {
                 }}>
                   <img 
                     src={prod.image} 
-                    alt={prod.title} 
+                    alt={prod.title} {...imageSize(prod.image)} 
                     loading="lazy"
                     decoding="async"
                     style={{ maxWidth: '100%', maxHeight: '300px', objectFit: 'contain' }}
@@ -655,9 +661,8 @@ function ProductPageBody({ id }) {
     return (
       <>
         <SEO 
-          title="FRP Cable Trays - Ladder & Perforated Channel Trays" 
+          title="FRP Cable Trays: Ladder & Perforated" 
           description="High-performance fiberglass reinforced plastic (FRP/GRP) cable trays. Non-conductive, chemical resistant ladder and perforated trough trays." 
-          keywords="FRP Cable Trays, ladder cable tray, perforated cable tray, GRP cable tray, B2B cable routing Vadodara"
         />
 
         {/* Top Dark Header */}
@@ -733,7 +738,7 @@ function ProductPageBody({ id }) {
                 }}>
                   <img 
                     src={prod.image} 
-                    alt={prod.title} 
+                    alt={prod.title} {...imageSize(prod.image)} 
                     loading="lazy"
                     decoding="async"
                     style={{ maxWidth: '100%', maxHeight: '300px', objectFit: 'contain' }}
@@ -852,9 +857,9 @@ function ProductPageBody({ id }) {
       image: '/assets/images/grating_meniscus_3d.jpg',
       specs: {
         'Surface Finish': 'Concave Meniscus Slip-Resistant Top',
-        'Standard Mesh Size': '38x38mm / 50x50mm / 40x40mm',
+        'Standard Mesh Size': '38x38mm',
         'Resin Options': 'Isophthalic Polyester, Vinyl Ester, Phenolic',
-        'Thickness': '25mm, 30mm, 38mm, 50mm',
+        'Thickness': '25mm, 30mm, 38mm',
         'Certifications': 'ASTM E84 Class 1 Flame Retardant, ISO 9001:2015'
       }
     },
@@ -897,9 +902,8 @@ function ProductPageBody({ id }) {
     return (
       <>
         <SEO
-          title="FRP Products - Molded Gratings & Cable Trays"
-          description="Transpower FRP products: meniscus, grit and chequered top molded gratings, and ladder and perforated FRP cable trays. Corrosion-proof, non-conductive, made in Vadodara."
-          keywords="FRP products, FRP gratings, molded gratings, FRP cable trays, GRP cable tray, fiberglass grating Vadodara"
+          title="FRP Products: Gratings & Cable Trays"
+          description="Transpower FRP products: meniscus, grit and chequered top molded gratings, and ladder and perforated FRP cable trays. Corrosion-proof, non-conductive, supplied from Vadodara."
         />
 
         <div style={{ background: '#2c2d30', padding: '3.5rem 1.5rem', marginTop: '4.8rem' }}>
@@ -934,7 +938,7 @@ function ProductPageBody({ id }) {
                   </div>
                 </div>
                 <div style={{ flex: '1 1 300px', display: 'flex', justifyContent: 'center', background: '#f8fafc', border: '1px solid var(--border)', borderRadius: '16px', padding: '2.5rem', boxShadow: '0 4px 6px -1px rgba(0,0,0,0.05)' }}>
-                  <img src={prod.image} alt={prod.title} loading="lazy" decoding="async" style={{ maxWidth: '100%', maxHeight: '300px', objectFit: 'contain' }} />
+                  <img src={prod.image} alt={prod.title} {...imageSize(prod.image)} loading="lazy" decoding="async" style={{ maxWidth: '100%', maxHeight: '300px', objectFit: 'contain' }} />
                 </div>
               </div>
             ))}
@@ -949,9 +953,8 @@ function ProductPageBody({ id }) {
     return (
       <>
         <SEO 
-          title="Molded FRP Gratings - Meniscus, Grit & Chequered Plates" 
-          description="High-strength composite Molded GRP/FRP Gratings. Meniscus, quartz grit top, and solid chequered plate walkways for chemical plants and offshore platforms." 
-          keywords="FRP Gratings, molded grating, GRP grating, meniscus top, grit top, chequered plate, trench cover, composite walkway"
+          title="Molded FRP Gratings: Meniscus, Grit, Chequered" 
+          description="Molded FRP gratings with a 38 x 38 mm mesh, 25, 30 or 38 mm high, in meniscus, quartz grit and chequered top. For chemical plants, walkways and platforms." 
         />
 
         {/* Top Dark Header */}
@@ -1027,7 +1030,7 @@ function ProductPageBody({ id }) {
                 }}>
                   <img 
                     src={prod.image} 
-                    alt={prod.title} 
+                    alt={prod.title} {...imageSize(prod.image)} 
                     loading="lazy"
                     decoding="async"
                     style={{ maxWidth: '100%', maxHeight: '300px', objectFit: 'contain' }}
@@ -1037,6 +1040,8 @@ function ProductPageBody({ id }) {
             );
           })}
         </div>
+
+        <GratingSizes />
 
         {/* Modal Overlay */}
         {selectedProduct && (
@@ -1141,9 +1146,8 @@ function ProductPageBody({ id }) {
     return (
       <>
         <SEO 
-          title="Industrial Electric Motors - Innomotics, CG Power, ABB, Hindustan & Rotomotive"
+          title="Electric Motors: Innomotics, CG Power, ABB"
           description="Safe area and flameproof three-phase induction motors (IE2, IE3, IE4) from Innomotics, CG Power, ABB, Hindustan Electric Motors and Rotomotive, supplied from Vadodara."
-          keywords="Electric Motors, Innomotics motors, Siemens motors, CG Power motors, ABB motors, Hindustan Electric Motors, Rotomotive motors, flameproof motors, IE3 motors, IE4 motors, B2B motors Vadodara"
         />
 
         {/* Top Dark Header */}
@@ -1249,7 +1253,7 @@ function ProductPageBody({ id }) {
                 }}>
                   <img 
                     src={prod.image} 
-                    alt={prod.title} 
+                    alt={prod.title} {...imageSize(prod.image)} 
                     loading="lazy"
                     decoding="async"
                     style={{ maxWidth: '100%', maxHeight: '300px', objectFit: 'contain' }}
@@ -1363,9 +1367,8 @@ function ProductPageBody({ id }) {
     return (
       <>
         <SEO 
-          title="Siemens Switchgear - LV Control, Power Distribution, Sinoplus & Electrical Installation" 
+          title="Switchgear: LV Control & Power Distribution" 
           description="High-performance low voltage distribution switchgears, circuit breakers, contactors, MCBs and Sinoplus B2B electrical protection solutions." 
-          keywords="Switchgears, low voltage power distribution, contactors, MCB, Sinoplus, circuit breakers, B2B electric panels"
         />
 
         {/* Top Dark Header */}
@@ -1439,7 +1442,7 @@ function ProductPageBody({ id }) {
                 }}>
                   <img 
                     src={prod.image} 
-                    alt={prod.title} 
+                    alt={prod.title} {...imageSize(prod.image)} 
                     loading="lazy"
                     decoding="async"
                     style={{ maxWidth: '100%', maxHeight: '300px', objectFit: 'contain' }}
@@ -1552,9 +1555,8 @@ function ProductPageBody({ id }) {
   return (
     <>
       <SEO 
-        title={`${data.title} - Transpower Catalog`} 
+        title={data.title} 
         description={data.detailsText} 
-        keywords={`${data.title}, transpower product, industrial composites`}
       />
 
       <div className="product-page-container container" style={{ padding: '6rem 1.5rem 4rem', display: 'grid', gridTemplateColumns: '1.1fr 0.9fr', gap: '3rem', marginTop: '2.5rem' }}>
@@ -1587,7 +1589,8 @@ function ProductPageBody({ id }) {
                 data-edit-page={pageKey}
                 data-edit-key="productImage"
                 src={getFullImageUrl(data.productImage)} 
-                alt="Product" 
+                alt={data.title} 
+                {...imageSize(data.productImage)}
                 fetchpriority="high"
                 decoding="async"
                 style={{ maxWidth: '100%', maxHeight: '320px', objectFit: 'contain' }} 
@@ -1598,13 +1601,13 @@ function ProductPageBody({ id }) {
           {/* Thumbnail Gallery Row */}
           <div className="pp-thumbs" style={{ display: 'flex', gap: '1rem', marginLeft: '136px' }}>
             <div style={{ width: '70px', height: '70px', border: '2px solid var(--accent-orange)', borderRadius: '8px', overflow: 'hidden', cursor: 'pointer', padding: '4px', background: '#fff' }}>
-              <img src={getFullImageUrl(data.productImage)} alt="Thumb 1" loading="lazy" decoding="async" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+              <img src={getFullImageUrl(data.productImage)} alt="" width="70" height="70" loading="lazy" decoding="async" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
             </div>
             <div style={{ width: '70px', height: '70px', border: '1px solid var(--border)', borderRadius: '8px', overflow: 'hidden', cursor: 'pointer', padding: '4px', background: '#fff' }}>
-              <img src="https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=150&q=80" alt="Thumb 2" loading="lazy" decoding="async" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+              <img src="https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=150&q=80" alt="" width="70" height="70" loading="lazy" decoding="async" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
             </div>
             <div style={{ width: '70px', height: '70px', border: '1px solid var(--border)', borderRadius: '8px', overflow: 'hidden', cursor: 'pointer', padding: '4px', background: '#fff' }}>
-              <img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=150&q=80" alt="Thumb 3" loading="lazy" decoding="async" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+              <img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=150&q=80" alt="" width="70" height="70" loading="lazy" decoding="async" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
             </div>
           </div>
 
@@ -1680,7 +1683,6 @@ function ProductPageBody({ id }) {
         </section>
       )}
 
-      <SEOKeywordsBlock placement="products" />
     </>
   );
 }

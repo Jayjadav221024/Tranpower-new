@@ -1,4 +1,5 @@
 import { CLIENTS } from '../../data/company';
+import { imageSize } from '../../utils/imageSize';
 import '../../styles/home-sections.css';
 
 /* Renders nothing until real client logos are added to data/company.js — an
@@ -21,14 +22,14 @@ export default function ReputedClients() {
           <div className="clients-marquee-track">
             {CLIENTS.map((client, idx) => (
               <div className="client-chip" key={`${client.name}-1-${idx}`}>
-                <img src={client.logo} alt={client.name} loading="lazy" />
+                <img src={client.logo} alt={client.name} {...imageSize(client.logo)} loading="lazy" />
               </div>
             ))}
           </div>
           <div className="clients-marquee-track" aria-hidden="true">
             {CLIENTS.map((client, idx) => (
               <div className="client-chip" key={`${client.name}-2-${idx}`}>
-                <img src={client.logo} alt={client.name} loading="lazy" />
+                <img src={client.logo} alt="" {...imageSize(client.logo)} loading="lazy" />
               </div>
             ))}
           </div>

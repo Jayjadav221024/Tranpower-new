@@ -6,6 +6,7 @@ const getApiBase = () => {
   if (import.meta.env.VITE_API_URL) {
     return import.meta.env.VITE_API_URL.replace(/\/+$/, '');
   }
+  if (typeof window === 'undefined') return '';   // the site being pre-built
   const origin = window.location.origin;
   if (origin.includes('localhost') || origin.includes('127.0.0.1')) {
     return '';
@@ -136,7 +137,9 @@ export const publicApi = {
   },
   getPost:   (slug) => api.get(`/api/posts/${encodeURIComponent(slug)}`),
   getTags:   ()     => api.get('/api/posts/tags'),
-  sendInquiry: (payload) => api.post('/api/inquiries', payload),
+  /* A sleeping API host can take half a minute to wake, longer than the usual
+     limit — and a quote request given up on is a customer lost. */
+  sendInquiry: (payload) => api.post('/api/inquiries', payload, { timeout: 75_000 }),
   getPageContent: (key)  => api.get(`/api/pages/${key}`),
 };
 

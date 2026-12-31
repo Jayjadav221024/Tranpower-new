@@ -337,7 +337,7 @@
   }
 
   /* Highlights List */
-  .brochure-highlights h4 {
+  .brochure-highlights h3 {
     font-size: 1rem;
     margin-bottom: 0.85rem;
     color: #ffffff;
@@ -605,4 +605,88 @@
   border: 1px solid var(--border-color);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-card);
+}
+
+/* ── Fixed headline, summary, service area and FAQ ────────────────────────
+   Plain sentences saying what the company supplies and where. The headline is
+   the page's only <h1>; the big rotating line under it is a slide title. */
+.hero-left-content .hero-headline {
+  font-family: var(--font-sans);
+  font-size: clamp(1rem, 1.35vw, 1.2rem);
+  font-weight: 800;
+  line-height: 1.4;
+  letter-spacing: 0;
+  text-transform: none;
+  text-wrap: balance;
+  color: var(--text-main);
+}
+
+.home-summary {
+  padding: 2.25rem 0;
+  background: var(--bg-card);
+  border-top: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--border-color);
+}
+.home-summary p {
+  max-width: 900px;
+  margin: 0 auto;
+  text-align: center;
+  font-size: 1.08rem;
+  line-height: 1.7;
+  color: var(--text-muted);
+}
+
+.home-summary a,
+.home-area a {
+  color: var(--accent-orange-deep);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 3px;
+  transition: text-decoration-color var(--transition-fast);
+}
+.home-summary a:hover,
+.home-area a:hover { text-decoration-color: currentColor; }
+
+.home-area-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.25rem;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 1.75rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+}
+.home-area-card p { font-size: 1.05rem; line-height: 1.9; color: var(--text-muted); }
+.home-area-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--accent-orange-tint);
+  color: var(--accent-orange-deep);
+}
+
+.home-faq-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr));
+  gap: 1.25rem;
+}
+.home-faq-item {
+  padding: 1.5rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+}
+.home-faq-item h3 { font-size: 1.05rem; font-weight: 800; line-height: 1.4; color: var(--text-main); }
+.home-faq-item p { margin-top: 0.5rem; font-size: 0.95rem; line-height: 1.65; color: var(--text-muted); }
+.home-faq-item a { display: inline-block; margin-top: 0.65rem; font-size: 0.88rem; font-weight: 700; color: var(--accent-orange-deep); }
+
+@media (max-width: 600px) {
+  .home-area-card { flex-direction: column; padding: 1.25rem; }
+  .home-summary p { text-align: left; font-size: 1rem; }
 }

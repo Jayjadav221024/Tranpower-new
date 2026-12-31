@@ -136,6 +136,48 @@
   padding: 3rem 0;
 }
 
+/* Marks the tiles that open a video. */
+.gallery-tile-play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  color: #fff;
+  background: var(--accent-orange);
+  box-shadow: 0 6px 18px rgba(10, 14, 21, 0.45);
+  transform: translate(-50%, -50%);
+  transition: opacity var(--transition-fast);
+}
+
+/* The silent clip on hover. The whole frame is shown, upright reels included,
+   over a blurred copy of the still behind it. */
+.gallery-tile-preview {
+  position: absolute;
+  inset: 0;
+  background: rgba(10, 14, 21, 0.45);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  opacity: 0;
+  transition: opacity var(--transition-normal);
+}
+
+.gallery-tile-preview.is-playing { opacity: 1; }
+
+.gallery-tile-preview video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* The title and play button step aside while the clip runs. */
+.gallery-tile-overlay { transition: opacity var(--transition-fast); }
+.gallery-tile:has(.gallery-tile-preview.is-playing) :is(.gallery-tile-overlay, .gallery-tile-play) { opacity: 0; }
+
 /* ── Lightbox ────────────────────────────────────────────────────────────── */
 .gallery-lightbox {
   position: fixed;
@@ -166,7 +208,8 @@
   margin: 0;
 }
 
-.gallery-lb-figure img {
+.gallery-lb-figure img,
+.gallery-lb-figure video {
   max-width: 100%;
   max-height: 74vh;
   width: auto;
@@ -251,6 +294,7 @@
   .gallery-tile-overlay { padding: 1.6rem 0.7rem 0.6rem; }
   .gallery-tile-caption { font-size: 0.82rem; }
   .gallery-tile-detail  { display: none; }
+  .gallery-tile-play    { top: 34%; width: 40px; height: 40px; }   /* clear of the two-line title */
 
   /* Nudged inward and shrunk so the controls never sit over the photo edge. */
   .gallery-lb-nav   { width: 40px; height: 40px; font-size: 1.7rem; }

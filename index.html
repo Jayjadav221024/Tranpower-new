@@ -4,17 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>Transpower Technologies Pvt. Ltd. | FRP Gratings, Cable Trays, Gear Boxes &amp; Switchgears</title>
-  <meta name="description" content="Transpower Technologies Pvt. Ltd. is a premier supplier and authorised channel partner for heavy-duty Molded FRP Gratings, Fiberglass Cable Trays, Industrial Gear Boxes, Helical Motors, and Power Switchgears.">
-  <meta name="keywords" content="Transpower Technologies Pvt Ltd, FRP Gratings Supplier, FRP Cable Trays, Industrial Gear Boxes, Helical Gearmotors, Power Switchgears, Industrial Circuit Breakers, Molded GRP Gratings">
+  <!--head-->
+  <!-- Replaced at build time with each page's own title, description, canonical
+       address and structured data (src/lib/head.js). What is here is only what
+       `npm run dev` starts from. -->
+  <title>Transpower Technologies Pvt. Ltd.</title>
+  <meta name="description" content="Transpower Technologies, Vadodara: FRP gratings, cable trays, gear boxes, electric motors and switchgear for industry in Gujarat. Request a quote.">
   <meta name="robots" content="index, follow">
-  <link rel="canonical" href="https://www.transpower.net.in/">
-
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://www.transpower.net.in/">
-  <meta property="og:title" content="Transpower Technologies Pvt. Ltd. | Industrial Infrastructure Solutions">
-  <meta property="og:description" content="High performance FRP Gratings, Cable Trays, Industrial Gear Boxes & Electrical Switchgears.">
-  <meta property="og:image" content="/assets/images/hero_frp_grating.webp">
+  <!--/head-->
 
   <script>
     // Enforce noindex, nofollow on staging/localhost environments
@@ -22,6 +19,7 @@
       const meta = document.createElement('meta');
       meta.name = 'robots';
       meta.content = 'noindex, nofollow';
+      meta.setAttribute('data-host-guard', '');   // src/lib/head.js leaves this one alone
       document.head.appendChild(meta);
     }
   </script>
@@ -41,50 +39,7 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Plus+Jakarta+Sans:wght@400;600;700;800;900&display=swap">
   </noscript>
 
-  <!-- The hero image is the LCP element on the landing page; start it before
-       the JS bundle has even parsed. -->
-  <link rel="preload" as="image" href="/assets/images/motor_hero_photo.webp" type="image/webp" fetchpriority="high">
-
   <link rel="icon" type="image/png" href="/favicon.png">
-
-  <script type="application/ld+json">
-  [
-    {
-      "@context": "https://schema.org",
-      "@type": "Organization",
-      "name": "Transpower Technologies Pvt. Ltd.",
-      "url": "https://www.transpower.net.in",
-      "logo": "https://www.transpower.net.in/favicon.png",
-      "contactPoint": {
-        "@type": "ContactPoint",
-        "telephone": "+91-98255-07527",
-        "contactType": "sales",
-        "areaServed": "IN",
-        "availableLanguage": ["en", "hi"]
-      },
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "346, Makarpura GIDC, Makarpura",
-        "addressLocality": "Vadodara",
-        "addressRegion": "Gujarat",
-        "postalCode": "390010",
-        "addressCountry": "IN"
-      },
-      "description": "Leading supplier and channel partner for high-quality Molded FRP Gratings, Cable Trays, Industrial Gear Boxes & Electrical Switchgears."
-    },
-    {
-      "@context": "https://schema.org",
-      "@type": "WebSite",
-      "name": "Transpower Technologies",
-      "url": "https://www.transpower.net.in",
-      "potentialAction": {
-        "@type": "SearchAction",
-        "target": "https://www.transpower.net.in/blog?q={search_term_string}",
-        "query-input": "required name=search_term_string"
-      }
-    }
-  ]
-  </script>
 
   <!-- ── Intro curtain ─────────────────────────────────────────────────────
        Plays once per browser tab, on the first page opened. It is inlined here

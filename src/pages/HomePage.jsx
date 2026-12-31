@@ -9,13 +9,19 @@ import SEO from '../components/common/SEO';
 import '../styles/home-sections.css';
 import '../styles/blog.css';
 
-import { lazy, Suspense, useState, useEffect } from 'react';
+import { Suspense, useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import { publicApi } from '../api/client';
+import { lazyPage } from '../lib/lazyPage';
+import { whenTakenOver } from '../lib/takeover';
+import { localBusinessLd, websiteLd } from '../config/schema';
+
+const HOME_LD = [localBusinessLd(), websiteLd()];
 
 /* The hero and the catalogue are what a visitor sees first, so they stay in
    the main bundle. Everything further down the page is fetched as its own
    chunk once this component renders. */
-const HomeBelowFold = lazy(() => import('../components/site/HomeBelowFold'));
+const HomeBelowFold = lazyPage(() => import('../components/site/HomeBelowFold'));
 
 export default function HomePage() {
   const [data, setData] = useState(null);
@@ -24,7 +30,7 @@ export default function HomePage() {
     publicApi.getPageContent('homepage')
       .then(res => {
         if (res && res.content) {
-          setData(res.content);
+          whenTakenOver(() => setData(res.content));
           if (res.content.accentColor) {
             document.documentElement.style.setProperty('--accent-orange', res.content.accentColor);
           }
@@ -36,11 +42,24 @@ export default function HomePage() {
   return (
     <>
       <SEO 
-        title="Industrial FRP Gratings, Cable Trays & Power Systems" 
-        description="Transpower Technologies Pvt. Ltd. manufactures high-efficiency composite FRP gratings, structural profiles, cable trays, industrial gearboxes, and switchgear panels." 
-        keywords="FRP gratings, fiberglass cable trays, industrial gear boxes, switchgear panels, pultruded profiles, Transpower"
+        title="FRP Gratings, Cable Trays & Switchgear, Vadodara"
+        description="Transpower Technologies, Vadodara: FRP gratings, cable trays, gear boxes, electric motors and switchgear for industry in Gujarat. Request a quote."
+        jsonLd={HOME_LD}
       />
       <HeroCarousel pageData={data} />
+      <section className="home-summary" aria-label="About Transpower Technologies">
+        <div className="container">
+          <p>
+            Transpower Technologies Pvt. Ltd. is an industrial supplier in Vadodara, Gujarat, offering{' '}
+            <Link to="/product/molded-gratings">FRP gratings</Link>,{' '}
+            <Link to="/product/cable-trays">FRP cable trays</Link>,{' '}
+            <Link to="/product/gear-boxes">gear boxes</Link>,{' '}
+            <Link to="/product/electric-motors">electric motors</Link> and{' '}
+            <Link to="/product/switchgears">switchgear</Link> for chemical, power, water treatment and
+            manufacturing sites.
+          </p>
+        </div>
+      </section>
       <ProductCatalog showBadge={false} />
       <Suspense fallback={<div className="home-below-fold-fallback" aria-busy="true" />}>
         <HomeBelowFold />
@@ -48,3 +67,6 @@ export default function HomePage() {
     </>
   );
 }
+
+/* A pre-built home page already shows these sections; see lib/lazyPage. */
+HomePage.preload = HomeBelowFold.preload;

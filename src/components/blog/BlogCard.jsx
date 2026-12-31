@@ -47,6 +47,8 @@ export default function BlogCard({ post, index = 0 }) {
         <img 
           src={post.coverImage ? assetUrl(post.coverImage) : fallback} 
           alt={post.coverAlt ? decodeHtmlEntities(post.coverAlt) : decodedTitle} 
+          width="880"
+          height="350"
           loading="lazy"
           onError={(e) => {
             e.target.onerror = null;

@@ -10,13 +10,12 @@ export const COMPANY_DETAILS = {
   address: "346, Makarpura GIDC, Makarpura, Vadodara, Gujarat 390010, India",
   phones: ["+91 98255 07527", "+91 98255 07517", "+91 99099 57390"],
   whatsapp: "+91 98255 07527",
-  // One universal address for every enquiry; it is routed to the Baroda office.
-  emails: ["baroda@transpower.net.in"],
+  // One universal address for every enquiry.
+  emails: ["sales@transpower.net.in"],
 };
 
-/* The one email address shown anywhere on the site. Every enquiry goes here
-   and is routed to the Baroda (Vadodara) office. */
-export const UNIVERSAL_EMAIL = "baroda@transpower.net.in";
+/* The one email address shown anywhere on the site. Every enquiry goes here. */
+export const UNIVERSAL_EMAIL = "sales@transpower.net.in";
 
 /* WhatsApp is split by division, shown as one button each. `number` is in
    wa.me form (country code, digits only). These are the division heads'
@@ -57,14 +56,14 @@ export const GROUP_OFFICES = [
     name: "Transpower Technologies (Vadodara)",
     isHeadOffice: true,
     mapQuery: "Transpower Technologies, 346 Makarpura GIDC, Vadodara, Gujarat",
-    description: "Main Sales Office & Manufacturing Facility",
+    description: "Main Sales Office",
     /* Highlighted on the Locations page. The Siemens awards (Best Performance,
        Champions Club, Highest Volume FY'22) were won from this office. */
     award: "Siemens award-winning branch",
     address: "346, Makarpura GIDC, Makarpura, Vadodara, Gujarat",
     pincode: "390010",
     phone: ["+91 98255 07527", "+91 98255 07517", "+91 99099 57390"],
-    email: ["baroda@transpower.net.in"],
+    email: ["sales@transpower.net.in"],
     isSalesOffice: true
   },
   {
@@ -147,12 +146,12 @@ export const ACHIEVEMENTS = [
     desc: 'Plants across Gujarat have bought from us for decades, coming back for motors, switchgear and FRP project after project.'
   },
   {
-    /* TODO(client): replace Person 1 / 2 / 3 with the three customer names. */
+    /* Three names from CLIENTS below; keep them in step with that list. */
     icon: 'star',
     emoji: '⭐',
     title: 'Our Valued Customers',
     desc: 'Trusted by leading names including:',
-    list: ['Person 1', 'Person 2', 'Person 3']
+    list: ['Hero MotoCorp', 'Nayara Energy', 'GSFC']
   }
 ];
 
@@ -211,6 +210,30 @@ export const AWARD_PHOTOS = [
     note: 'Siemens · 2019',
     alt: 'Siemens Champions Club 2019 certificate awarded to Transpower Technologies Pvt. Ltd.'
   }
+];
+
+/* Photos from the Siemens channel partner conference, shown under the awards
+   by AwardPhotos.jsx. All are cropped to 4:3 (1200x900). The same three files
+   are in the gallery (data/gallery.js). */
+export const AWARD_EVENT_PHOTOS = [
+  {
+    src: `${AWARD_DIR}/siemens-conference-fy23-winner.webp`,
+    title: 'Winner on Stage',
+    note: 'Siemens channel partner conference, FY23',
+    alt: 'Transpower Technologies Pvt Ltd, Vadodara, announced as a winner on stage at the Siemens channel partner conference'
+  },
+  {
+    src: `${AWARD_DIR}/siemens-conference-fy23-team.webp`,
+    title: 'Siemens Partner Conference',
+    note: 'SI EP ChP Conference, FY23',
+    alt: 'Group with award trophies in front of the Siemens SI EP ChP Conference FY23 backdrop'
+  },
+  {
+    src: `${AWARD_DIR}/siemens-conference-fy23-trophy.webp`,
+    title: 'Award Trophy',
+    note: 'Siemens channel partner conference, FY23',
+    alt: 'Award trophy held beside the Siemens SI EP ChP Conference FY23 display'
+  },
 ];
 
 // Partner brand ecosystem

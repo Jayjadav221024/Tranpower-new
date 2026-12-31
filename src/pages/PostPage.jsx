@@ -1,14 +1,24 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { publicApi, assetUrl } from '../api/client';
+import SEO from '../components/common/SEO';
+import { useInitialData } from '../lib/initialData';
+import { SITE_ORIGIN, SITE_NAME, absoluteUrl } from '../config/site';
 import BlogCard from '../components/blog/BlogCard';
 import { toDisplayHtml, withLazyMedia, decodeHtmlEntities } from '../utils/contentHtml';
 import { formatDate, readingTime } from '../utils/format';
 import '../styles/blog.css';
 
+const LOADING = { status: 'loading', post: null, related: [] };
+
 export default function PostPage() {
   const { slug } = useParams();
-  const [state, setState] = useState({ status: 'loading', post: null, related: [] });
+  /* The article, when this page was pre-built with it. */
+  const initial = useInitialData('post');
+  const prebuilt = initial?.slug === slug ? initial : null;
+  const [state, setState] = useState(prebuilt
+    ? { status: 'ready', post: prebuilt.post, related: prebuilt.related }
+    : LOADING);
 
   useEffect(() => {
     if (slug === 'mccb-vs-acb-siemens-switchgear') {
@@ -23,25 +33,18 @@ export default function PostPage() {
     }
 
     let alive = true;
-    setState({ status: 'loading', post: null, related: [] });
+    setState(prebuilt ? { status: 'ready', post: prebuilt.post, related: prebuilt.related } : LOADING);
 
     publicApi
       .getPost(slug)
       .then(({ post, related }) => alive && setState({ status: 'ready', post, related }))
-      .catch(() => alive && setState({ status: 'error', post: null, related: [] }));
+      .catch((ex) => {
+        /* Only "no such article" takes a pre-built one off the screen. */
+        if (alive && !(prebuilt && ex.status !== 404)) setState({ status: 'error', post: null, related: [] });
+      });
 
     return () => { alive = false; };
   }, [slug]);
-
-  /* Keep the document title and meta description in step with the article. */
-  useEffect(() => {
-    if (state.status !== 'ready') return undefined;
-    const previous = document.title;
-    const decodedTitle = decodeHtmlEntities(state.post.title);
-    document.title = `${decodedTitle} | Transpower Technologies Pvt. Ltd.`;
-    document.querySelector('meta[name="description"]')?.setAttribute('content', decodeHtmlEntities(state.post.excerpt));
-    return () => { document.title = previous; };
-  }, [state]);
 
   if (state.status === 'loading') {
     return (
@@ -54,6 +57,7 @@ export default function PostPage() {
   if (state.status === 'error') {
     return (
       <article className="post-page">
+        <SEO title="Article Not Found" description="This article does not exist." noindex />
         <div className="container">
           <div className="blog-empty">
             <p><strong>Article not found.</strong></p>
@@ -69,8 +73,32 @@ export default function PostPage() {
   const decodedTitle = decodeHtmlEntities(post.title);
   const authorName = post.authorName || (typeof post.author === 'object' ? post.author?.name : post.author) || 'Kajal Zakhariya';
 
+  const cover = assetUrl(post.coverImage) || '/assets/images/hero_frp_grating.webp';
+  const description = decodeHtmlEntities(post.metaDescription || post.excerpt);
+  const path = `/blog/${post.slug.replace(/^https-www-transpower-net-in-/, '')}`;
+  const articleLd = {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: decodedTitle,
+    description,
+    image: cover.startsWith('http') ? cover : `${SITE_ORIGIN}${cover}`,
+    datePublished: post.publishedAt,
+    dateModified: post.updatedAt || post.publishedAt,
+    author: { '@type': 'Person', name: authorName },
+    publisher: { '@type': 'Organization', name: SITE_NAME, logo: { '@type': 'ImageObject', url: `${SITE_ORIGIN}/favicon.png` } },
+    mainEntityOfPage: absoluteUrl(path),
+  };
+
   return (
     <>
+      <SEO
+        title={decodeHtmlEntities(post.metaTitle) || decodedTitle}
+        description={description}
+        canonical={path}
+        image={cover}
+        type="article"
+        jsonLd={articleLd}
+      />
       <article className="post-page">
         <div className="container">
           <Link className="post-back" to="/blog">← All articles</Link>

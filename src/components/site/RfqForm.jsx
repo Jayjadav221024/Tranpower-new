@@ -81,7 +81,7 @@ export default function RfqForm() {
         {/* Left Column: Heading + Direct Contact Details */}
         <div className="rfq-info-col">
           <h2>Request a <span className="text-orange">B2B Quote</span></h2>
-          <p>Get technical consultation, CAD drawings, and factory direct price quotes tailored to your spec.</p>
+          <p>Get technical consultation, CAD drawings, and price quotes tailored to your spec.</p>
           
           <ul className="contact-list">
             <li className="contact-item">
@@ -101,7 +101,7 @@ export default function RfqForm() {
               <span className="contact-icon"><Phone size={20} aria-hidden="true" /></span>
               <div className="contact-text">
                 <span className="contact-label">Call us</span>
-                <a className="contact-value" href="tel:+919825507517">+91 98255 07517</a>
+                <a className="contact-value" href="tel:+919825507527">+91 98255 07527</a>
               </div>
             </li>
             <li className="contact-item">

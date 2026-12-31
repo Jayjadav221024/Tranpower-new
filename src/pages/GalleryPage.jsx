@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback, useMemo, useRef } from 'react';
+import { imageSize } from '../utils/imageSize';
 import SEO from '../components/common/SEO';
 import { GALLERY_ITEMS, GALLERY_CATEGORIES } from '../data/gallery';
 import { SITE_ORIGIN } from '../config/site';
@@ -30,11 +31,69 @@ function resolveItem(item, overrides) {
   };
 }
 
+const PREVIEW_DELAY_MS = 180;   // a cursor only passing over a tile starts nothing
+const PREVIEW_SECONDS = 8;
+
+/* Not for visitors who asked for less motion or are saving data. */
+const canPreview = () =>
+  !window.matchMedia('(prefers-reduced-motion: reduce)').matches && !navigator.connection?.saveData;
+
+/* The silent clip that plays on a video tile while the mouse is over it: the
+   first few seconds, on repeat. */
+function VideoPreview({ src }) {
+  const ref = useRef(null);
+  const [playing, setPlaying] = useState(false);
+
+  /* Taking the source away again is what stops the download; removing the
+     element alone can leave the browser fetching the rest of the file. */
+  useEffect(() => {
+    const video = ref.current;
+    video.src = src;
+    video.play().catch(() => {});
+    return () => {
+      video.removeAttribute('src');
+      video.load();
+    };
+  }, [src]);
+
+  return (
+    <span className={`gallery-tile-preview ${playing ? 'is-playing' : ''}`} aria-hidden="true">
+      <video
+        ref={ref}
+        muted
+        playsInline
+        disablePictureInPicture
+        tabIndex={-1}
+        onPlaying={() => setPlaying(true)}
+        onTimeUpdate={(e) => {
+          if (e.currentTarget.currentTime >= PREVIEW_SECONDS) e.currentTarget.currentTime = 0;
+        }}
+        onEnded={(e) => { e.currentTarget.play().catch(() => {}); }}
+      />
+    </span>
+  );
+}
+
 export default function GalleryPage() {
   const [active, setActive] = useState('all');
   const [lightbox, setLightbox] = useState(null);   // index into `visible`, or null
   const [overrides, setOverrides] = useState(null);
+  const [previewKey, setPreviewKey] = useState(null);   // the video tile under the mouse
   const triggerRef = useRef(null);
+  const previewTimer = useRef(null);
+
+  const stopPreview = useCallback(() => {
+    clearTimeout(previewTimer.current);
+    setPreviewKey(null);
+  }, []);
+
+  const startPreview = (item, e) => {
+    if (!item.video || e.pointerType !== 'mouse' || !canPreview()) return;
+    clearTimeout(previewTimer.current);
+    previewTimer.current = setTimeout(() => setPreviewKey(item.key), PREVIEW_DELAY_MS);
+  };
+
+  useEffect(() => () => clearTimeout(previewTimer.current), []);
 
   /* Same endpoint App.jsx uses for DOM-level overrides. Reading it here too
      means the <img> is correct on first paint instead of being rewritten a
@@ -78,8 +137,10 @@ export default function GalleryPage() {
     if (lightbox === null) return undefined;
 
     const onKey = (e) => {
-      if (e.key === 'Escape') close();
-      else if (e.key === 'ArrowRight') step(1);
+      if (e.key === 'Escape') { close(); return; }
+      /* On a video the arrow keys belong to its own seek bar. */
+      if (e.target.tagName === 'VIDEO') return;
+      if (e.key === 'ArrowRight') step(1);
       else if (e.key === 'ArrowLeft') step(-1);
     };
 
@@ -94,6 +155,7 @@ export default function GalleryPage() {
   }, [lightbox, close, step]);
 
   const openAt = (index, e) => {
+    stopPreview();
     triggerRef.current = e.currentTarget;
     setLightbox(index);
   };
@@ -104,8 +166,7 @@ export default function GalleryPage() {
     <>
       <SEO
         title="Gallery"
-        description="Photographs of the Transpower Technologies manufacturing facility in Vadodara, our FRP gratings, cable trays, gear boxes and switchgear products, and completed site installations."
-        keywords="Transpower gallery, FRP grating factory photos, cable tray manufacturing Vadodara, industrial gear box supplier photos, Transpower facility"
+        description="Photos and videos from Transpower Technologies, Vadodara: our stall at VCCI Expo 2026, Siemens partner conferences, awards, team events and office."
         canonical="/gallery"
         image={GALLERY_ITEMS[0]?.src}
         jsonLd={{
@@ -120,11 +181,11 @@ export default function GalleryPage() {
       <section className="section gallery-hero">
         <div className="container">
           <div className="section-header">
-            <h2 data-edit-page="gallerypage" data-edit-key="galleryTitle">
+            <h1 data-edit-page="gallerypage" data-edit-key="galleryTitle">
               Company <span className="text-orange">Gallery</span>
-            </h2>
+            </h1>
             <p data-edit-page="gallerypage" data-edit-key="gallerySubtitle">
-              Our manufacturing floor, our products and the sites they are installed on.
+              Our stall at VCCI Expo 2026, our awards, our team and our events.
             </p>
           </div>
 
@@ -152,7 +213,9 @@ export default function GalleryPage() {
                 type="button"
                 className="gallery-tile"
                 onClick={(e) => openAt(index, e)}
-                aria-label={`Open photo: ${item.caption}`}
+                onPointerEnter={(e) => startPreview(item, e)}
+                onPointerLeave={stopPreview}
+                aria-label={`${item.video ? 'Play video' : 'Open photo'}: ${item.caption}`}
               >
                 <img
                   data-edit-page="gallerypage"
@@ -182,6 +245,12 @@ export default function GalleryPage() {
                     {item.detail}
                   </span>
                 </span>
+                {previewKey === item.key && <VideoPreview src={item.video} />}
+                {item.video && (
+                  <span className="gallery-tile-play" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
+                  </span>
+                )}
                 <span className="gallery-tile-zoom" aria-hidden="true">
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                     <circle cx="11" cy="11" r="7" /><line x1="16.5" y1="16.5" x2="21" y2="21" />
@@ -206,14 +275,14 @@ export default function GalleryPage() {
           aria-label={current.caption}
           onClick={close}
         >
-          <button type="button" className="gallery-lb-close" onClick={close} aria-label="Close photo">&times;</button>
+          <button type="button" className="gallery-lb-close" onClick={close} aria-label="Close viewer">&times;</button>
 
           {visible.length > 1 && (
             <button
               type="button"
               className="gallery-lb-nav prev"
               onClick={(e) => { e.stopPropagation(); step(-1); }}
-              aria-label="Previous photo"
+              aria-label="Previous"
             >
               &#8249;
             </button>
@@ -221,7 +290,11 @@ export default function GalleryPage() {
 
           {/* Stop propagation so clicking the photo itself does not close. */}
           <figure className="gallery-lb-figure" onClick={(e) => e.stopPropagation()}>
-            <img src={current.src} alt={current.alt} decoding="async" />
+            {current.video ? (
+              <video key={current.key} src={current.video} poster={current.src} aria-label={current.alt} controls autoPlay playsInline />
+            ) : (
+              <img src={current.src} alt={current.alt} {...imageSize(current.src)} decoding="async" />
+            )}
             <figcaption>
               <strong>{current.caption}</strong>
               {current.detail && <span>{current.detail}</span>}
@@ -234,7 +307,7 @@ export default function GalleryPage() {
               type="button"
               className="gallery-lb-nav next"
               onClick={(e) => { e.stopPropagation(); step(1); }}
-              aria-label="Next photo"
+              aria-label="Next"
             >
               &#8250;
             </button>

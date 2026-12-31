@@ -9,8 +9,8 @@ import { SITE_NAME, absoluteUrl } from '../config/site';
 import '../styles/locations.css';
 
 export default function ProductsPage() {
-  const title = 'Industrial Product Catalog — FRP, Gear Boxes, Motors & Switchgears';
-  const description = `Full Transpower product range: ${PRODUCT_CARDS.map((p) => p.title).join(', ')}. Manufactured and supplied from Vadodara, Gujarat. ISO 9001:2015 certified.`;
+  const title = 'Industrial Products: Switchgear, Motors, FRP, Gears';
+  const description = `Full Transpower product range: ${PRODUCT_CARDS.map((p) => p.title).join(', ')}. Supplied from Vadodara, Gujarat. ISO 9001:2015 certified.`;
 
   const jsonLd = [
     {
@@ -40,7 +40,6 @@ export default function ProductsPage() {
       <SEO
         title={title}
         description={description}
-        keywords={PRODUCT_CARDS.map((p) => p.title).join(', ')}
         canonical="/products"
         jsonLd={jsonLd}
       />
@@ -56,7 +55,7 @@ export default function ProductsPage() {
           <h1>Our Product Catalog</h1>
           <p className="locations-hero-lead">
             {PRODUCT_CARDS.length} product lines spanning FRP composites, power transmission and
-            electrical distribution — manufactured and supplied from our Makarpura, Vadodara
+            electrical distribution — supplied from our Makarpura, Vadodara
             facility. All items are quoted to your span, load and duty specification.
           </p>
         </div>

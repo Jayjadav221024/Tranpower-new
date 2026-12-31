@@ -1,13 +1,15 @@
 import { useState } from 'react';
-import { useParams, Link, Navigate } from 'react-router-dom';
+import { useParams, Link } from 'react-router-dom';
 
 import SEO from '../components/common/SEO';
+import NotFoundPage from './NotFoundPage';
 import RfqForm from '../components/site/RfqForm';
 import '../styles/locations.css';
 import { PRODUCT_CARDS } from '../data/products';
 import { CITIES, getCityBySlug, orderedProductIds, isFocusProduct, nearbyCities, cityFaqs } from '../data/cities';
 import PopularCitiesStrip, { CITY_ICONS } from '../components/site/PopularCitiesStrip';
-import { SITE_ORIGIN, SITE_NAME, HEAD_OFFICE, absoluteUrl } from '../config/site';
+import { HEAD_OFFICE, absoluteUrl } from '../config/site';
+import { businessSchema } from '../config/schema';
 
 const productById = (id) => PRODUCT_CARDS.find((p) => p.id === id);
 
@@ -16,9 +18,9 @@ export default function CityPage() {
   const city = getCityBySlug(citySlug);
   const [openFaq, setOpenFaq] = useState(0);
 
-  /* Unknown slug falls through to the 404 route rather than rendering an empty
-     shell that Google could index. */
-  if (!city) return <Navigate to="/404" replace />;
+  /* Unknown slug shows the 404 page (noindex) rather than an empty shell that
+     Google could index. */
+  if (!city) return <NotFoundPage />;
 
   const products = orderedProductIds().map(productById).filter(Boolean);
   const productTitles = products.map((p) => p.title);
@@ -26,48 +28,34 @@ export default function CityPage() {
   const nearby = nearbyCities(city);
   const path = `/locations/${city.slug}`;
 
-  const title = `Switchgear, Motors, FRP Products & Gear Boxes in ${city.name}`;
-  const description = `Transpower supplies Siemens switchgear, IE2/IE3/IE4 motors (Innomotics, CG Power, ABB, Crompton, Hindustan), FRP gratings and cable trays, and industrial gear boxes to plants in ${city.name}, ${city.district} district, Gujarat.`;
-  const keywords = [
-    `Siemens switchgear ${city.name}`,
-    `electric motor dealer ${city.name}`,
-    `IE3 motors ${city.name}`,
-    `FRP gratings ${city.name}`,
-    `FRP cable trays ${city.name}`,
-    `industrial gear boxes ${city.name}`,
-    `switchgear supplier ${city.district} Gujarat`,
-    ...city.areas.slice(0, 3).map((a) => `industrial supplier ${a}`),
-  ].join(', ');
+  const title = `Switchgear, Motors, FRP & Gear Boxes in ${city.name}`;
+  const description = `Siemens switchgear, electric motors, FRP gratings, cable trays and gear boxes supplied to plants in ${city.name}, ${city.district} district, Gujarat. Request a quote.`;
 
   const jsonLd = [
     {
       '@context': 'https://schema.org',
-      '@type': 'LocalBusiness',
-      '@id': `${absoluteUrl(path)}#business`,
-      name: `${SITE_NAME} — ${city.name}`,
+      /* The company has one address, in Vadodara. A LocalBusiness per city
+         would claim an office in each; this says who supplies there instead. */
+      '@type': 'Service',
+      '@id': `${absoluteUrl(path)}#service`,
+      name: title,
+      serviceType: 'Industrial equipment supply',
       url: absoluteUrl(path),
       description,
-      telephone: HEAD_OFFICE.phone,
-      email: HEAD_OFFICE.email,
-      image: `${SITE_ORIGIN}/assets/images/hero_frp_grating.webp`,
-      address: {
-        '@type': 'PostalAddress',
-        streetAddress: HEAD_OFFICE.street,
-        addressLocality: HEAD_OFFICE.city,
-        addressRegion: HEAD_OFFICE.region,
-        postalCode: HEAD_OFFICE.postalCode,
-        addressCountry: HEAD_OFFICE.country,
-      },
+      provider: businessSchema(),
       areaServed: {
         '@type': 'City',
         name: city.name,
         containedInPlace: { '@type': 'AdministrativeArea', name: `${city.district}, Gujarat, India` },
       },
-      makesOffer: products.map((p) => ({
-        '@type': 'Offer',
-        itemOffered: { '@type': 'Product', name: p.title, description: p.desc },
-        areaServed: city.name,
-      })),
+      hasOfferCatalog: {
+        '@type': 'OfferCatalog',
+        name: `Products supplied in ${city.name}`,
+        itemListElement: products.map((p) => ({
+          '@type': 'Offer',
+          itemOffered: { '@type': 'Product', name: p.title, description: p.desc },
+        })),
+      },
     },
     {
       '@context': 'https://schema.org',
@@ -94,7 +82,6 @@ export default function CityPage() {
       <SEO
         title={title}
         description={description}
-        keywords={keywords}
         canonical={path}
         jsonLd={jsonLd}
       />
@@ -134,7 +121,7 @@ export default function CityPage() {
           <div className="city-hero-actions">
             <a href="#city-quote" className="btn btn-primary">Get a {city.name} Quote</a>
             <a href={`tel:${HEAD_OFFICE.phone.replace(/[^+\d]/g, '')}`} className="btn btn-secondary">
-              Call +91 98255 07517
+              Call +91 98255 07527
             </a>
           </div>
         </div>
@@ -234,7 +221,9 @@ export default function CityPage() {
                   <span>{faq.q}</span>
                   <span className="city-faq-icon" aria-hidden="true">{openFaq === i ? '−' : '+'}</span>
                 </button>
-                {openFaq === i && <div className="city-faq-a"><p>{faq.a}</p></div>}
+                {/* Always in the HTML, only hidden: an answer that exists solely
+                    after a click is one a search engine never reads. */}
+                <div className="city-faq-a" hidden={openFaq !== i}><p>{faq.a}</p></div>
               </div>
             ))}
           </div>

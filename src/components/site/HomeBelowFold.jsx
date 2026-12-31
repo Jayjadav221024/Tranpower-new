@@ -7,7 +7,9 @@ import Testimonials from './Testimonials';
 import HomeBlog from './HomeBlog';
 import RfqForm from './RfqForm';
 import Feature108Demo from '../ui/demo-feature108';
-import SEOKeywordsBlock from '../common/SEOKeywordsBlock';
+import ServiceArea from './ServiceArea';
+import HomeFaq from './HomeFaq';
+import { StepDone } from '../../lib/takeover';
 
 /* Everything on the home page below the product catalogue.
 
@@ -36,10 +38,12 @@ export default function HomeBelowFold() {
       <Feature108Demo />
       <AuthorizedBrands />
       <ReputedClients />
+      <ServiceArea />
       <BrochureDownloadSection />
       <Testimonials />
       <HomeBlog />
-      <SEOKeywordsBlock placement="homepage" />
+      <HomeFaq />
+      <StepDone name="home-lower" />
     </>
   );
 }

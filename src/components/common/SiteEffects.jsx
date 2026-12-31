@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
 import { prefersReducedMotion } from '../../utils/scroll';
+import { isTakingOver, whenTakenOver } from '../../lib/takeover';
 
 /* ==========================================================================
    Page motion for the public site, in one place. Mounted once by PublicLayout.
@@ -141,7 +142,6 @@ export default function SiteEffects() {
     const main = document.querySelector('main');
     if (!main) return undefined;
 
-    root.classList.add('fx-on');
     const timers = new Set();
 
     /* Hands `transition` back to the element's own rules once it has arrived.
@@ -231,6 +231,7 @@ export default function SiteEffects() {
 
     let stopWaiting = () => {};
     const start = () => {
+      root.classList.add('fx-on');
       scan();
       watcher.observe(main, { childList: true, subtree: true });
     };
@@ -240,7 +241,18 @@ export default function SiteEffects() {
        screen, and that would play the entrance where nobody can see it. */
     if (root.classList.contains('app-loading')) {
       main.querySelectorAll(`${REVEAL_TARGETS}, [data-reveal]`).forEach(tagForReveal);
-      stopWaiting = whenAppReady(start);
+      root.classList.add('fx-on');
+      stopWaiting = whenAppReady(() => { stopWaiting = whenTakenOver(start); });
+    } else if (isTakingOver()) {
+      /* A pre-built page with no curtain: the visitor can already see the top of
+         it. That part stays as it is; only what is further down arrives. */
+      stopWaiting = whenTakenOver(() => {
+        const fold = window.innerHeight;
+        main.querySelectorAll(`${REVEAL_TARGETS}, [data-reveal]`).forEach((el) => {
+          if (el.getBoundingClientRect().top < fold) el.setAttribute('data-inview', '');
+        });
+        start();
+      });
     } else {
       start();
     }
@@ -257,7 +269,8 @@ export default function SiteEffects() {
 
   /* ── Page change ───────────────────────────────────────────────────────── */
   useLayoutEffect(() => {
-    if (prefersReducedMotion()) return;
+    /* Nothing is entering when the page was already on screen. */
+    if (prefersReducedMotion() || isTakingOver()) return;
     const main = document.querySelector('main');
     if (!main) return;
     main.classList.remove('page-enter');

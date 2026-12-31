@@ -1,7 +1,8 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
+import { imageSize } from '../../utils/imageSize';
 import { Link } from 'react-router-dom';
-import { publicApi } from '../../api/client';
 import { UNIVERSAL_EMAIL, WHATSAPP_DIVISIONS, whatsappLink } from '../../data/company';
+import { MAP_URL, OPENING_HOURS } from '../../config/site';
 import { scrollToHash } from '../../utils/scroll';
 import '../../styles/contact-actions.css';
 
@@ -35,6 +36,7 @@ function GroupLogo({ company }) {
         <img
           src={company.logo}
           alt={company.name}
+          {...imageSize(company.logo)}
           loading="lazy"
           decoding="async"
           onError={() => setFailed(true)}
@@ -47,23 +49,6 @@ function GroupLogo({ company }) {
 }
 
 export default function SiteFooter() {
-  const [seoKeywords, setSeoKeywords] = useState(null);
-
-  useEffect(() => {
-    publicApi.getPageContent('keyword_stuffing')
-      .then((res) => {
-        if (res?.content?.generatedText) {
-          const isEnabled = res.content.placement 
-            ? res.content.placement.footer 
-            : res.content.enabled !== false;
-          if (isEnabled) {
-            setSeoKeywords(res.content.generatedText);
-          }
-        }
-      })
-      .catch(() => {});
-  }, []);
-
   /* The quote form lives on the page itself now (top of the home page, foot
      of every product page), not in the footer. Jump to it if this page has
      one; otherwise go to the home page's. */
@@ -81,9 +66,9 @@ export default function SiteFooter() {
         <div className="footer-top-grid">
           {/* Col 1: About Us Text */}
           <div className="footer-brand-col">
-            <h4>About Us</h4>
+            <p className="footer-heading">About Us</p>
             <p className="footer-description">
-              "Transpower" is a Globally Leading Group and is amongst the few leading names in the Electro-Mechanical Industry. With a presence of over six decades, Transpower has achieved consistent growth and built a reputed clientele.
+              Transpower Technologies is a Vadodara-based supplier to the electro-mechanical industry. With a presence of over six decades, the Transpower group has achieved consistent growth and built a reputed clientele.
             </p>
             <p className="footer-description">
               The constant zest to learn, lead and innovate has earned the company a strong position across the engineering sector. We supply certified switchgears, induction motors, and composite materials from our Vadodara facility, servicing industrial plants across chemical, marine, and power distribution projects with an ISO 9001:2015 commitment to excellence.
@@ -92,7 +77,7 @@ export default function SiteFooter() {
 
           {/* Col 2: Contact Info & Socials */}
           <div className="footer-contact-col">
-            <h4>Contact Us</h4>
+            <p className="footer-heading">Contact Us</p>
             <div className="footer-contact-details-list">
               <div className="footer-contact-group">
                 <strong>Phone</strong>
@@ -107,13 +92,17 @@ export default function SiteFooter() {
               <div className="footer-contact-group">
                 <strong>Address</strong>
                 <a 
-                  href="https://maps.google.com/?q=Transpower+Technologies+346+GIDC+Makarpura+Vadodara+Gujarat+390010" 
+                  href={MAP_URL}
                   target="_blank" 
                   rel="noopener noreferrer"
                   className="footer-address-link"
                 >
                   346 GIDC, Makarpura, Vadodara - 390010, Gujarat (India)
                 </a>
+              </div>
+              <div className="footer-contact-group">
+                <strong>Hours</strong>
+                <span>{OPENING_HOURS.text}</span>
               </div>
             </div>
 
@@ -148,7 +137,7 @@ export default function SiteFooter() {
 
           {/* Col 3: Our Group of Companies */}
           <div className="footer-frameworks-col">
-            <h4>Our Group of Companies</h4>
+            <p className="footer-heading">Our Group of Companies</p>
             <div className="footer-group-grid">
               {GROUP_COMPANIES.map((company) => (
                 <GroupLogo company={company} key={company.name} />
@@ -158,7 +147,7 @@ export default function SiteFooter() {
 
           {/* Col 4: WhatsApp by division + a link to the quote form. */}
           <div className="footer-form-col">
-            <h4>WhatsApp Us</h4>
+            <p className="footer-heading">WhatsApp Us</p>
             {/* One row per division: icon, name, who you reach, arrow. */}
             <ul className="footer-wa-list">
               {WHATSAPP_DIVISIONS.map((d) => (
@@ -196,11 +185,6 @@ export default function SiteFooter() {
             <Link to="/terms">Terms of Use</Link>
           </div>
         </div>
-        {seoKeywords && (
-          <div className="footer-seo-keywords" style={{ borderTop: '1px solid rgba(255,255,255,0.06)', paddingTop: '1.2rem', marginTop: '1.5rem', fontSize: '0.72rem', color: '#64748b', lineHeight: '1.6', textAlign: 'justify' }}>
-            <strong>Regional Product Distribution &amp; Coverage:</strong> {seoKeywords}
-          </div>
-        )}
       </div>
     </footer>
   );

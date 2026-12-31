@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { publicApi } from '../api/client';
+import { useInitialData } from '../lib/initialData';
 import BlogCard from '../components/blog/BlogCard';
 import SEO from '../components/common/SEO';
 import '../styles/blog.css';
@@ -15,9 +16,13 @@ export default function BlogPage() {
   const [search, setSearch]   = useState('');
   const [query, setQuery]     = useState('');   // debounced copy of `search`
   const [page, setPage]       = useState(1);
-  const [data, setData]       = useState({ posts: [], totalPages: 1 });
-  const [tags, setTags]       = useState([]);
-  const [loading, setLoading] = useState(true);
+  /* The first page of the list, when the site was pre-built with it. */
+  const initialList = useInitialData('blogList');
+  const initialTags = useInitialData('blogTags');
+  const startsFilled = Boolean(initialList) && !tag;
+  const [data, setData]       = useState(startsFilled ? initialList : { posts: [], totalPages: 1 });
+  const [tags, setTags]       = useState(initialTags || []);
+  const [loading, setLoading] = useState(!startsFilled);
   const [error, setError]     = useState('');
   const [menuOpen, setMenuOpen] = useState(false);
   const menuRef = useRef(null);
@@ -30,13 +35,19 @@ export default function BlogPage() {
 
   useEffect(() => {
     let alive = true;
-    setLoading(true);
+    /* Already showing this very list: refresh it quietly, and keep it if the
+       API cannot be reached. */
+    const quiet = startsFilled && page === 1 && !query;
+    if (!quiet) setLoading(true);
     setError('');
 
     publicApi
       .listPosts({ page, limit: PAGE_SIZE, tag, q: query })
       .then((res) => alive && setData(res))
-      .catch((ex) => alive && setError(ex.message))
+      .catch((ex) => {
+        if (!alive) return;
+        if (quiet) setData(initialList); else setError(ex.message);
+      })
       .finally(() => alive && setLoading(false));
 
     return () => { alive = false; };
@@ -83,7 +94,6 @@ export default function BlogPage() {
       <SEO
         title="Technical Engineering Blog & Guides"
         description="Read technical guides, comparisons, specifications, and installation tips on industrial FRP gratings, composite cable trays, and gearbox solutions."
-        keywords="engineering blog, FRP articles, composite materials guides, industrial power systems, gearbox specs, Transpower blog"
       />
 
       <section className="blog-hero">

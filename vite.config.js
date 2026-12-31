@@ -10,7 +10,7 @@ const proxy = {
   '/uploads': { target: API_TARGET, changeOrigin: true },
 };
 
-export default defineConfig({
+export default defineConfig(({ isSsrBuild }) => ({
   plugins: [react()],
   server: {
     port: 5173,
@@ -36,7 +36,12 @@ export default defineConfig({
     assetsInlineLimit: 4096,
     reportCompressedSize: false,
     chunkSizeWarningLimit: 700,
-    rollupOptions: {
+    /* The second build, for scripts/prerender.mjs, is one throw-away file that
+       only the build itself runs. */
+    copyPublicDir: !isSsrBuild,
+    /* Which files belong to which page; read and then removed by the same script. */
+    manifest: !isSsrBuild,
+    rollupOptions: isSsrBuild ? { output: { entryFileNames: 'entry-server.js' } } : {
       output: {
         /* Dependencies change far less often than the site's own code, so
            splitting them out means a content edit does not invalidate the
@@ -73,4 +78,4 @@ export default defineConfig({
       },
     },
   },
-});
+}));

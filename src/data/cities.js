@@ -1,14 +1,13 @@
 /* ==========================================================================
    City / service-area catalogue — drives the /locations SEO landing pages.
 
-   Every product is manufactured at, and supplied from, the Makarpura (Vadodara)
-   facility, so `products` below is the full range for every city. `focus` marks
+   Every product is supplied from the Makarpura (Vadodara) facility, so `products` below is the full range for every city. `focus` marks
    the lines that matter most to that city's dominant industry — it only changes
    the ordering and the on-page copy emphasis, never availability.
 
    NOTE FOR CONTENT REVIEW: `industries` and `areas` describe each city's
    well-known industrial estates. `distanceKm` is approximate road distance from
-   the Vadodara plant. No delivery-time or on-site-stock promises are made
+   the Vadodara office. No delivery-time or on-site-stock promises are made
    anywhere in this file — add them only once commercially confirmed.
    ========================================================================== */
 
@@ -308,11 +307,11 @@ export const cityFaqs = (city, productTitles) => [
   },
   {
     q: `Why choose FRP over galvanised or stainless steel in ${city.name}?`,
-    a: `FRP is non-conductive, immune to acid and chemical attack, roughly 75% lighter than structural steel, and needs no repainting or galvanising. In ${city.name}'s ${city.industries[0].toLowerCase()} settings that removes both the corrosion replacement cycle and the electrical ground-fault risk.`,
+    a: `FRP is non-conductive, immune to acid and chemical attack, roughly 75% lighter than structural steel, and needs no repainting or galvanising. In ${city.name}'s ${city.industries[0].toLowerCase()} settings that removes both the corrosion replacement cycle and much of the electrical ground-fault risk.`,
   },
   {
     q: `Can I get a quotation for a site in ${city.name}?`,
-    a: `Yes. Send your requirement — motor ratings, switchgear schedule, gearbox duty, or FRP span and load — through the enquiry form on this page, or call +91 98255 07517. Mention your ${city.name} site and we will confirm the selection and pricing.`,
+    a: `Yes. Send your requirement — motor ratings, switchgear schedule, gearbox duty, or FRP span and load — through the enquiry form on this page, or call +91 98255 07527. Mention your ${city.name} site and we will confirm the selection and pricing.`,
   },
   {
     q: `Are the products certified for industrial use?`,

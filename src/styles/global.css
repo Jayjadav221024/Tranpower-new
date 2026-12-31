@@ -1020,8 +1020,9 @@ img { max-width: 100%; height: auto; }
   animation: none !important;
 }
 
-.hero-left-content h1 {
+.hero-left-content .hero-slide-title {
   font-family: var(--font-display);
+  font-weight: 700;
   font-size: clamp(2.8rem, 4.5vw, 4.2rem);
   line-height: 0.95;
   letter-spacing: 0.02em;
@@ -1268,7 +1269,7 @@ img { max-width: 100%; height: auto; }
 
 .section-header { text-align: center; max-width: 700px; margin: 0 auto 3rem auto; }
 
-.section-header h2 {
+.section-header :is(h1, h2) {
   font-family: var(--font-display);
   font-size: clamp(2.2rem, 3.5vw, 3.4rem);
   text-transform: uppercase;
@@ -1280,7 +1281,7 @@ img { max-width: 100%; height: auto; }
 .section-header p { color: var(--text-muted); font-size: 0.98rem; margin-top: 0.6rem; }
 
 /* Standalone section heading, for sections that lay out their own header row
-   (home blog, about, related posts). Matches .section-header h2 so every
+   (home blog, about, related posts). Matches .section-header :is(h1, h2) so every
    section title on a page reads as the same level. */
 .section-title {
   font-family: var(--font-display);
@@ -1537,7 +1538,7 @@ img { max-width: 100%; height: auto; }
   display: flex; flex-direction: column; justify-content: flex-end;
 }
 
-.app-card-overlay h4 { font-size: 1.15rem; color: #fff; }
+.app-card-overlay h3 { font-size: 1.15rem; color: #fff; }
 .app-card-overlay p { font-size: 0.82rem; color: rgba(255, 255, 255, 0.82); }
 
 .cert-bar {
@@ -1687,7 +1688,7 @@ img { max-width: 100%; height: auto; }
    single weight, so the browser synthesised the bold — a smeared, heavier look
    that never matched "About Us", which fell outside the selector and rendered
    in the body face instead. */
-.site-footer-new h4 {
+.site-footer-new .footer-heading {
   font-family: var(--font-sans);
   font-size: 0.85rem;
   font-weight: 700;
@@ -2715,12 +2716,12 @@ input, select, textarea {
 /* Fluid heading text sizes & line-height balances.
    No !important here: these are page-level defaults, so component rules such as
    .blog-card h2 (1.2rem) and .post-body h2 keep their own scale. */
-h1, .hero-left-content h1 {
+h1, .hero-left-content .hero-slide-title {
   font-size: clamp(1.75rem, 6vw, 3.4rem);
   line-height: 1.15;
   text-wrap: balance;
 }
-h2, .section-header h2, .rfq-info-col h2 {
+h2, .section-header :is(h1, h2), .rfq-info-col h2 {
   font-size: clamp(1.5rem, 5vw, 2.65rem);
   line-height: 1.2;
   text-wrap: balance;
@@ -3010,9 +3011,9 @@ main > section:not([id]):not(:first-of-type):not(.f108-section) {
 
 /* Long unbroken strings — part numbers, emails, URLs — are the other way a
    fixed-width box appears out of nowhere. */
-.hero-left-content h1,
+.hero-left-content .hero-slide-title,
 .hero-left-content p,
-.section-header h2,
+.section-header :is(h1, h2),
 .product-body h3,
 .product-body p,
 .bar-spec-value,
@@ -3082,7 +3083,7 @@ main > section:not([id]):not(:first-of-type):not(.f108-section) {
      come from the CMS and vary a lot in length, so the hero gets its own scale
      with a real floor: ~21px at 360px, which fits the same title on two lines.
      Nothing here applies from 768px up, so the desktop size is untouched. */
-  .hero-left-content h1 {
+  .hero-left-content .hero-slide-title {
     font-size: clamp(1.3rem, 5.6vw, 2.6rem);
     line-height: 1.1;
   }

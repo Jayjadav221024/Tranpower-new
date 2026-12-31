@@ -1,5 +1,5 @@
 import { useEffect, lazy, Suspense } from 'react';
-import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
+import { Routes, Route, Navigate, useLocation, matchPath } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
 import PublicLayout from './layouts/PublicLayout';
 import ScrollToTop from './components/common/ScrollToTop';
@@ -9,25 +9,22 @@ import ScrollToTop from './components/common/ScrollToTop';
    (Only its hero and catalogue: the sections below them are a chunk of their
    own, see HomePage.jsx.) Everything else is split out and fetched on demand. */
 import HomePage from './pages/HomePage';
+import { lazyPage } from './lib/lazyPage';
+import { whenTakenOver } from './lib/takeover';
 
-/* Lazy, and it has to be: the home page now loads this section from its
-   below-the-fold chunk, and a static import here would pull it — and the UI
-   libraries only it uses — straight back into the main bundle. */
-const FeatureDemoPage = lazy(() => import('./components/ui/demo-feature108'));
-
-const AboutPage     = lazy(() => import('./pages/AboutPage'));
-const ProductsPage  = lazy(() => import('./pages/ProductsPage'));
-const ProductPage   = lazy(() => import('./pages/ProductPage'));
-const BlogPage      = lazy(() => import('./pages/BlogPage'));
-const PostPage      = lazy(() => import('./pages/PostPage'));
-const GalleryPage   = lazy(() => import('./pages/GalleryPage'));
-const LocationsPage = lazy(() => import('./pages/LocationsPage'));
-const CityPage      = lazy(() => import('./pages/CityPage'));
-const NotFoundPage  = lazy(() => import('./pages/NotFoundPage'));
-const ContactPage   = lazy(() => import('./pages/ContactPage'));
-const PrivacyPolicyPage = lazy(() => import('./pages/PrivacyPolicyPage'));
-const TermsPage     = lazy(() => import('./pages/TermsPage'));
-const OurTeamsPage   = lazy(() => import('./pages/OurTeamsPage'));
+const AboutPage     = lazyPage(() => import('./pages/AboutPage'));
+const ProductsPage  = lazyPage(() => import('./pages/ProductsPage'));
+const ProductPage   = lazyPage(() => import('./pages/ProductPage'));
+const BlogPage      = lazyPage(() => import('./pages/BlogPage'));
+const PostPage      = lazyPage(() => import('./pages/PostPage'));
+const GalleryPage   = lazyPage(() => import('./pages/GalleryPage'));
+const LocationsPage = lazyPage(() => import('./pages/LocationsPage'));
+const CityPage      = lazyPage(() => import('./pages/CityPage'));
+const NotFoundPage  = lazyPage(() => import('./pages/NotFoundPage'));
+const ContactPage   = lazyPage(() => import('./pages/ContactPage'));
+const PrivacyPolicyPage = lazyPage(() => import('./pages/PrivacyPolicyPage'));
+const TermsPage     = lazyPage(() => import('./pages/TermsPage'));
+const OurTeamsPage   = lazyPage(() => import('./pages/OurTeamsPage'));
 
 /* The admin panel is never touched by public traffic — keep all of it out of
    the visitor's download. */
@@ -41,9 +38,36 @@ const MediaPage      = lazy(() => import('./pages/admin/MediaPage'));
 const InquiriesPage  = lazy(() => import('./pages/admin/InquiriesPage'));
 const SettingsPage   = lazy(() => import('./pages/admin/SettingsPage'));
 const PagesPage      = lazy(() => import('./pages/admin/PagesPage'));
-const SEOKeywordPage = lazy(() => import('./pages/admin/SEOKeywordPage'));
 
 import { API_BASE } from './api/client';
+
+/* Which page an address opens, and the file its code starts from. main.jsx waits
+   for that code before taking over a pre-built page; scripts/prerender.mjs links
+   its stylesheets in the page's <head>, so the page is never seen unstyled.
+   (The home page itself is in the main bundle; its lower half is not.) */
+const ROUTE_PAGES = [
+  ['/', HomePage, 'src/components/site/HomeBelowFold.jsx'],
+  ['/about', AboutPage, 'src/pages/AboutPage.jsx'],
+  ['/products', ProductsPage, 'src/pages/ProductsPage.jsx'],
+  ['/product/:id', ProductPage, 'src/pages/ProductPage.jsx'],
+  ['/gallery', GalleryPage, 'src/pages/GalleryPage.jsx'],
+  ['/blog', BlogPage, 'src/pages/BlogPage.jsx'],
+  ['/blog/:slug', PostPage, 'src/pages/PostPage.jsx'],
+  ['/locations', LocationsPage, 'src/pages/LocationsPage.jsx'],
+  ['/locations/:citySlug', CityPage, 'src/pages/CityPage.jsx'],
+  ['/contact', ContactPage, 'src/pages/ContactPage.jsx'],
+  ['/our-teams', OurTeamsPage, 'src/pages/OurTeamsPage.jsx'],
+  ['/privacy-policy', PrivacyPolicyPage, 'src/pages/PrivacyPolicyPage.jsx'],
+  ['/terms', TermsPage, 'src/pages/TermsPage.jsx'],
+];
+
+const routeFor = (pathname) => ROUTE_PAGES.find(([pattern]) => matchPath(pattern, pathname));
+
+export const routeSource = (pathname) => routeFor(pathname)?.[2] ?? null;
+
+export async function preloadRoute(pathname) {
+  await routeFor(pathname)?.[1].preload?.();
+}
 
 const getPageKey = (path) => {
   if (path === '/') return 'homepage';
@@ -157,11 +181,14 @@ export default function App() {
       overrides = res.content.overrides;
       if (!overrides || Object.keys(overrides).length === 0) return;
 
-      applyPageOverrides(overrides);
+      whenTakenOver(() => {
+        if (cancelled) return;
+        applyPageOverrides(overrides);
 
-      /* Only start watching once there is actually something to re-apply. */
-      observer = new MutationObserver(schedule);
-      observer.observe(document.body, { childList: true, subtree: true });
+        /* Only start watching once there is actually something to re-apply. */
+        observer = new MutationObserver(schedule);
+        observer.observe(document.body, { childList: true, subtree: true });
+      });
     });
 
     return () => {
@@ -192,7 +219,6 @@ export default function App() {
             <Route path="/our-team" element={<Navigate to="/our-teams" replace />} />
             <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
             <Route path="/terms" element={<TermsPage />} />
-            <Route path="/feature-demo" element={<FeatureDemoPage />} />
             <Route path="*" element={<NotFoundPage />} />
           </Route>
 
@@ -213,7 +239,6 @@ export default function App() {
             <Route path="media" element={<MediaPage />} />
             <Route path="inquiries" element={<InquiriesPage />} />
             <Route path="pages" element={<PagesPage />} />
-            <Route path="seo-keywords" element={<SEOKeywordPage />} />
             <Route path="analytics" element={<AnalyticsPage />} />
             <Route path="settings" element={<SettingsPage />} />
           </Route>

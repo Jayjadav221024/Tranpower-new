@@ -381,14 +381,6 @@ export default function PagesPage() {
               >
                 Molded Gratings
               </button>
-              <button 
-                type="button" 
-                className={`btn btn-xs ${activeTab === 'productpage_pultruded-profiles' ? 'btn-primary' : 'btn-ghost'}`} 
-                onClick={() => setActiveTab('productpage_pultruded-profiles')}
-                style={{ fontSize: '0.7rem', padding: '0.2rem 0.5rem', height: 'auto', minHeight: 0 }}
-              >
-                Pultruded Profiles
-              </button>
             </div>
           )}
 

@@ -4,7 +4,7 @@ export default function TermsPage() {
   return (
     <>
       <SEO 
-        title="Terms of Use - Transpower Technologies Pvt. Ltd." 
+        title="Terms of Use" 
         description="Terms and conditions governing the use of the Transpower Technologies website."
       />
 

@@ -7,7 +7,7 @@ export default function PrivacyPolicyPage() {
   return (
     <>
       <SEO
-        title="Privacy Policy - Transpower Technologies Pvt. Ltd."
+        title="Privacy Policy"
         description="How Transpower Technologies Pvt. Ltd. collects, uses and protects personal information, and how to access, correct or delete yours."
       />
 
@@ -99,8 +99,8 @@ export default function PrivacyPolicyPage() {
           <address>
             <strong>Transpower Technologies Pvt. Ltd.</strong><br />
             346 GIDC, Makarpura, Vadodara – 390010, Gujarat, India<br />
-            Email: <a href="mailto:baroda@transpower.net.in">baroda@transpower.net.in</a><br />
-            Phone: <a href="tel:+919825507517">+91 98255 07517</a>
+            Email: <a href="mailto:sales@transpower.net.in">sales@transpower.net.in</a><br />
+            Phone: <a href="tel:+919825507527">+91 98255 07527</a>
           </address>
         </div>
       </section>

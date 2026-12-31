@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { prefersReducedMotion } from '../../utils/scroll';
 import '../../styles/timeline.css';
+import { imageSize } from '../../utils/imageSize';
 
 /* ==========================================================================
    Company Development Timeline (About page).
@@ -165,7 +166,7 @@ function Milestone({ item, index, isActive, isReached, onPick, onPreview }) {
           <h3>{item.name}</h3>
           <p>{item.desc}</p>
           {item.cert && (
-            <img className="tl-cert-thumb" src={item.cert} alt={item.certLabel} loading="lazy" decoding="async" />
+            <img className="tl-cert-thumb" src={item.cert} alt={item.certLabel} {...imageSize(item.cert)} loading="lazy" decoding="async" />
           )}
         </div>
       </div>
@@ -290,7 +291,7 @@ export default function CompanyTimeline() {
             </div>
             {current.cert && (
               <figure className="tl-card-cert">
-                <img src={current.cert} alt={current.certLabel} loading="lazy" decoding="async" />
+                <img src={current.cert} alt={current.certLabel} {...imageSize(current.cert)} loading="lazy" decoding="async" />
                 <figcaption>{current.certLabel}</figcaption>
               </figure>
             )}

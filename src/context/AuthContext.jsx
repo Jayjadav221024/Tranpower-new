@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useState, useCallback } from 'react';
 import { adminApi, onUnauthorized } from '../api/client';
+import { whenTakenOver } from '../lib/takeover';
 
 const AuthContext = createContext(null);
 
@@ -21,11 +22,14 @@ export function AuthProvider({ children }) {
   /* Resume an existing session on first mount — the cookie may still be valid. */
   useEffect(() => {
     let alive = true;
-    adminApi
-      .me()
-      .then(({ user: u }) => alive && setUser(u))
-      .catch(() => alive && setUser(null))
-      .finally(() => alive && setLoading(false));
+    /* After the takeover: a change this high up, half way through it, makes
+       React draw the whole page again. */
+    const finish = (u) => whenTakenOver(() => {
+      if (!alive) return;
+      setUser(u);
+      setLoading(false);
+    });
+    adminApi.me().then(({ user: u }) => finish(u), () => finish(null));
     return () => { alive = false; };
   }, []);
 

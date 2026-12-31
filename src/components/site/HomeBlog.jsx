@@ -1,12 +1,14 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { publicApi } from '../../api/client';
+import { useInitialData } from '../../lib/initialData';
 import BlogCard from '../blog/BlogCard';
 import '../../styles/blog.css';
 
 export default function HomeBlog() {
-  const [posts, setPosts] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const initial = useInitialData('latestPosts');
+  const [posts, setPosts] = useState(initial || []);
+  const [loading, setLoading] = useState(!initial);
 
   useEffect(() => {
     publicApi

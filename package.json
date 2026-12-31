@@ -6,8 +6,9 @@
   "description": "Transpower Technologies — React front end (site, blog, admin panel)",
   "scripts": {
     "dev": "vite",
-    "sitemap": "node scripts/generate-sitemap.mjs",
-    "build": "npm run sitemap && vite build && node scripts/precompress.mjs",
+    "sitemap": "node scripts/generate-sitemap.mjs && node scripts/image-sizes.mjs",
+    "build": "npm run sitemap && vite build && npm run prerender && node scripts/precompress.mjs",
+    "prerender": "vite build --ssr src/entry-server.jsx --outDir dist-ssr && node scripts/prerender.mjs",
     "preview": "vite preview"
   },
   "dependencies": {

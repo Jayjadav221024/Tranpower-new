@@ -3,6 +3,10 @@ import { HERO_PRODUCTS } from '../../data/products';
 import { requestQuote } from '../../utils/quote';
 import { assetUrl } from '../../api/client';
 
+/* React warns about useLayoutEffect while the page is pre-built on the server,
+   where neither kind of effect runs anyway. */
+const useIsoLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
+
 /* 3s was not long enough to read a product name, let alone the description
    under it — the slide changed while a visitor was still reaching for the chip
    row. Six gave the copy time to be read; the owner then asked for it a little
@@ -26,7 +30,7 @@ function copyFor(i, pageData) {
   const cmsTitle = isCmsSlide ? pageData?.heroTitle : null;
   return {
     product,
-    title: cmsTitle || `${product.accent} ${product.rest}`,
+    title: cmsTitle || `${product.accent} ${product.rest}`.trim(),
     prefix: cmsTitle ? 'FRP ' : (product.prefix ? `${product.prefix} ` : ''),
     desc: (isCmsSlide && pageData?.heroSubtitle) ? pageData.heroSubtitle : product.desc,
   };
@@ -50,9 +54,11 @@ function CopyLines({ copy, editable = false }) {
           The prefix has to stay outside this element: the admin inline
           editor writes back whatever is inside it, keyed on
           data-edit-key, and would save the "FRP " along with the title. */}
-      <h1>
+      {/* Not a heading: it changes every few seconds. The page's one <h1> is
+          the fixed line above it, in HeroCarousel. */}
+      <div className="hero-slide-title">
         {copy.prefix}<span className="text-orange" style={{ display: 'inline' }} {...edit('heroTitle')}>{copy.title}</span>
-      </h1>
+      </div>
       <p {...edit('heroSubtitle')}>{copy.desc}</p>
 
       <div className="hero-feature-pills">
@@ -78,8 +84,8 @@ export default function HeroCarousel({ pageData }) {
   const [copyOut, setCopyOut] = useState(false);   // the outgoing text is hidden, about to be swapped
   const [chipHover, setChipHover] = useState(false);   // a mouse is over the chip row
   const [chipFocus, setChipFocus] = useState(false);   // keyboard focus is on a chip
-  const [tabHidden, setTabHidden] = useState(() => typeof document !== 'undefined' && document.hidden);
-  const [sizing, setSizing]   = useState(true);    // the slides are mounted off-screen to be measured
+  const [tabHidden, setTabHidden] = useState(false);
+  const [sizing, setSizing]   = useState(false);   // the slides are mounted off-screen to be measured
   const [copyMinH, setCopyMinH] = useState(0);     // height of the tallest slide's text, in px
 
   const flight = useRef(null);        // { next, incoming } while a crossfade is in flight
@@ -156,6 +162,7 @@ export default function HeroCarousel({ pageData }) {
      nobody is looking. */
   useEffect(() => {
     const sync = () => setTabHidden(document.hidden);
+    sync();
     document.addEventListener('visibilitychange', sync);
     return () => document.removeEventListener('visibilitychange', sync);
   }, []);
@@ -177,7 +184,7 @@ export default function HeroCarousel({ pageData }) {
      measured, not written down: every slide's text is mounted for one layout
      pass in an invisible box of the same width (`sizing`), the tallest is
      recorded, and the box is gone again before the browser paints. */
-  useLayoutEffect(() => {
+  useIsoLayoutEffect(() => {
     if (!sizing) return;
     const box = measureRef.current;
     if (box) {
@@ -216,8 +223,11 @@ export default function HeroCarousel({ pageData }) {
     };
   }, []);
 
-  // The first slide's headline and description can come from the CMS.
-  useEffect(() => {
+  /* First measurement, and again when the CMS headline and description arrive.
+     A layout effect, so it still happens before the first paint; `sizing` itself
+     starts false so that the hidden copies are never written into the page's
+     pre-built HTML, where a search engine would read every slide twice. */
+  useIsoLayoutEffect(() => {
     setSizing(true);
   }, [pageData?.heroTitle, pageData?.heroSubtitle]);
 
@@ -284,6 +294,11 @@ export default function HeroCarousel({ pageData }) {
       >
         {/* ── Left: animated product copy ─────────────────────────────── */}
         <div className="hero-left-content" ref={leftRef}>
+          {/* What the company does and where, in words that never change. */}
+          <h1 className="hero-headline">
+            FRP Gratings, Cable Trays and Industrial Electrical Equipment in Vadodara, Gujarat
+          </h1>
+
           {/* Only the per-slide copy crossfades. The chip row and the stats sit
               outside it: they do not change between slides, and fading them
               meant the control a visitor was about to tap went invisible.
@@ -319,7 +334,7 @@ export default function HeroCarousel({ pageData }) {
                 className={`dot${i === imgIndex ? ' active' : ''}`}
                 role="tab"
                 aria-selected={i === imgIndex}
-                aria-label={`Show ${p.accent} ${p.rest}`}
+                aria-label={`Show ${p.accent} ${p.rest}`.trim()}
                 onClick={() => goTo(i)}
               >
                 <span className="dot-text">{p.accent} {p.rest}</span>
@@ -415,7 +430,7 @@ export default function HeroCarousel({ pageData }) {
             className="btn btn-primary"
             onClick={(e) => { e.preventDefault(); requestQuote(product.rfq); }}
           >
-            Request Factory Direct Quote
+            Request a Direct Quote
           </a>
         </div>
       </div>

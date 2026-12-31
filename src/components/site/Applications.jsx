@@ -22,7 +22,7 @@ export default function Applications() {
                 decoding="async" 
               />
               <div className="app-card-overlay">
-                <h4>{app.title}</h4>
+                <h3>{app.title}</h3>
                 <p>{app.desc}</p>
               </div>
             </div>

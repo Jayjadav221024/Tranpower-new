@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { imageSize } from '../utils/imageSize';
 import {
   ArrowRight, FileText, MessageCircle, ShieldCheck, PackageCheck,
   Wrench, Truck, Factory, Building2, Zap, Cog
@@ -60,9 +61,8 @@ export default function SiemensSwitchgearPage() {
   return (
     <>
       <SEO
-        title="Siemens Switchgear – Authorised Channel Partner in Gujarat"
+        title="Siemens Switchgear Channel Partner in Gujarat"
         description="Genuine Siemens low voltage switchgear from Transpower Technologies, Vadodara: contactors, MPCBs, ACBs, MCCBs, Sinoplus and MCBs. 50+ years as a Siemens partner, stock in Vadodara and Ahmedabad."
-        keywords="Siemens switchgear dealer Vadodara, Siemens channel partner Gujarat, Siemens ACB MCCB, Siemens contactor, Siemens MCB, Sinoplus, low voltage switchgear"
       />
 
       <header className="ss-hero">
@@ -128,7 +128,7 @@ export default function SiemensSwitchgearPage() {
             {SWITCHGEAR_RANGES.map((r) => (
               <article className="ss-range" key={r.id}>
                 <Link to={`/product/${r.id}`} className="ss-range-picture" tabIndex={-1} aria-hidden="true">
-                  <img src={r.image} alt="" loading="lazy" decoding="async" />
+                  <img src={r.image} alt="" {...imageSize(r.image)} loading="lazy" decoding="async" />
                 </Link>
                 <div className="ss-range-body">
                   <h3><Link to={`/product/${r.id}`}>{r.title}</Link></h3>
@@ -194,7 +194,7 @@ export default function SiemensSwitchgearPage() {
             {AWARDS.map((a) => (
               <li key={a.src}>
                 <div className="ss-award-picture">
-                  <img src={a.src} alt={a.alt} loading="lazy" decoding="async" />
+                  <img src={a.src} alt={a.alt} {...imageSize(a.src)} loading="lazy" decoding="async" />
                 </div>
                 <span>{a.title}</span>
               </li>

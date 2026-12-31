@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { Mail, MessageCircle } from 'lucide-react';
 import SEO from '../components/common/SEO';
+import { localBusinessLd } from '../config/schema';
+import { OPENING_HOURS } from '../config/site';
 import { publicApi } from '../api/client';
 import { GROUP_OFFICES, UNIVERSAL_EMAIL, WHATSAPP_DIVISIONS, whatsappLink, officeMapEmbed } from '../data/company';
 import { RFQ_PRODUCTS } from '../data/products';
@@ -48,9 +50,9 @@ export default function ContactPage() {
   return (
     <>
       <SEO 
-        title="Contact Us - Transpower Technologies Pvt. Ltd." 
+        title="Contact Us" 
         description="Contact our department representatives for switchgears, motors, and FRP composite solutions. Find Vadodara head office, Ankleshwar and Ahmedabad branch details."
-        keywords="Transpower contact, switchgear department Vadodara, motor division Gujarat, FRP products sales Ankleshwar"
+        jsonLd={localBusinessLd()}
       />
 
       <section className="contact-hero" style={{ padding: '8rem 1.5rem 4rem', background: '#090e18', color: '#fff', textAlign: 'center' }}>
@@ -156,6 +158,9 @@ export default function ContactPage() {
                 <p style={{ fontSize: '0.85rem', margin: '0.2rem 0', lineHeight: 1.4 }}>{office.address}, Pincode: {office.pincode}</p>
                 {office.phone.length > 0 && (<div style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>
                   <strong>Phone: </strong>{office.phone.join(', ')}
+                </div>)}
+                {office.isHeadOffice && (<div style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>
+                  <strong>Hours: </strong>{OPENING_HOURS.text}
                 </div>)}
                 {office.isSalesOffice && (
                   <div style={{ marginTop: '0.75rem', borderRadius: '8px', overflow: 'hidden', height: '150px', border: '1px solid var(--border)' }}>
